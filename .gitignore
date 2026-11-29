@@ -1,0 +1,37 @@
+node_modules
+dist
+*.local
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+artifacts/
+/public/movie2song/import-info.json
+
+# Raw individual human evaluation workbooks stay local.
+/public/movie2song/eval/
+
+# Keep ML runtimes, checkpoints and private analysis outside the website source.
+.venv/
+.venv-*/
+.deps/
+.deps-*/
+__pycache__/
+.pytest_cache/
+models/
+checkpoints/
+**/checkpoint-*/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.db
+*.db-shm
+*.db-wal
+*.pem
+*.key
+*.p12
+*.pfx

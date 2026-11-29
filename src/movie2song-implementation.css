@@ -1,0 +1,34 @@
+.under-the-hood{border-top:1px solid #ccc;padding:28px 0 30px;margin-top:0;min-width:0}
+.movie-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.movie-links a.system-button{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.source-github-icon{display:block;flex:none}
+.under-the-hood>header{max-width:780px;margin-bottom:12px}
+.implementation-link{display:inline-block;text-decoration:underline;text-underline-offset:3px;margin:4px 0 8px;min-height:32px}
+.implementation-link:hover{color:var(--pink)}
+.implementation-details>summary,.implementation-dependencies>summary,.implementation-evidence>summary,.implementation-pipeline>summary{min-height:44px;cursor:pointer;padding:9px 0;box-sizing:border-box}
+.implementation-details summary:focus-visible,.implementation-link:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.implementation-details{min-width:0}
+.implementation-details>p{max-width:850px}
+.movie-project .movie-research .implementation-access{color:#666}
+.implementation-excerpt{margin:20px 0;min-width:0;max-width:100%;background:#f2f1ec;border:1px solid #c6c4bb;padding:14px;box-sizing:border-box}
+.implementation-excerpt figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.implementation-excerpt .system-button{min-height:36px}
+.implementation-excerpt .copy-icon-button{width:44px;height:44px;min-height:44px;padding:0;flex:none}
+.copy-icon-button svg{display:block;flex:none}
+.movie-project .movie-research .implementation-source{overflow-wrap:anywhere;color:#666;margin:10px 0}
+.implementation-source a{text-decoration:underline;text-underline-offset:3px}
+.implementation-excerpt pre{box-sizing:border-box;max-width:100%;overflow-x:auto;background:#fff;border:1px solid #deddd6;padding:16px;margin:12px 0 0;tab-size:4;color:#222;white-space:pre;overscroll-behavior-x:contain}
+.implementation-excerpt pre:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.syntax-keyword{color:#a0004c}.syntax-string{color:#555}.syntax-comment{color:#777}
+.copy-feedback{display:block;min-height:20px;color:#444}
+.implementation-explanation{max-width:850px;margin:24px 0}
+.implementation-explanation ol,.implementation-explanation ul,.implementation-evidence ul{padding-left:22px;color:#444}
+.implementation-explanation li,.implementation-evidence li{margin:9px 0}
+.implementation-dependencies,.implementation-evidence,.implementation-pipeline{border-top:1px solid #ddd;margin-top:12px;padding-top:4px}
+.case-status{display:flex;flex-wrap:wrap;gap:12px 28px;margin:16px 0 20px;padding:12px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.case-status>div{display:grid;gap:4px;min-width:0}
+.case-status strong{color:#222}
+.case-status span{color:#666;overflow-wrap:anywhere}
+.movie-project .movie-research .earlier-study-status{color:#666}
+@media(max-width:650px){.implementation-excerpt{padding:10px}.implementation-excerpt pre{padding:12px}.implementation-excerpt .system-button{min-height:44px}.case-status{gap:12px 20px}}
+@media print{.implementation-excerpt{box-shadow:none}.implementation-excerpt pre{white-space:pre-wrap;overflow-wrap:anywhere}.implementation-excerpt .system-button,.copy-feedback{display:none}.syntax-keyword{color:#171717}}

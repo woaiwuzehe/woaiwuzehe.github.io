@@ -1,0 +1,31 @@
+LITTLE ORBITS / PUBLIC EVIDENCE SUMMARY
+Reviewed 2026-11-15. Source folder: jev-little-star (no Git metadata).
+
+Implementation: frontend/main.tsx (edit revisions, preview, polling),
+backend/services.py (membership, publish versions, idempotency, satellites),
+backend/mapper.py (deterministic validated-state mapping), backend/budget.py.
+
+Recorded validation: docs/satellites-and-round-humans.md reports 43 backend
+and 22 browser tests passed, plus typecheck/build. Browser captures are
+Chromium emulation, not physical iPhone evidence.
+
+Provider evidence: docs/jev-smoke-status.json and
+docs/jev-smoke-network-verified.json record one Jev 1.14.0 smoke case.
+The full language evaluation has not run. No provider call was made for
+this portfolio page.
+
+Assets copied unchanged from docs/screenshots:
+world.png = round-humans-planet-desktop.png (current characters, Demo)
+editor.png = iphone-web-input-390.png (fictional draft, manual controls)
+satellite.png = satellite-send-dialog-desktop.png (explicit Demo)
+mobile.png = satellite-mobile-received.png (explicit local Demo)
+All use fictional demonstration data, not private member updates.
+
+implementation.json is the complete send_satellite function, with source
+line numbers and full-file SHA-256. It includes the transaction boundary.
+No verified remote/source/demo URL exists in the reviewed folder.
+No credentials, database, invitations or private sessions were copied.
+
+Limitations: single-instance SQLite, polling, no account recovery.
+iOS: Capacitor/native bridge preparation only; Xcode, simulator, physical
+device, signing and TestFlight remain unverified. See source docs/ios.md.

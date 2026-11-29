@@ -1,0 +1,16 @@
+.shared-sky{height:100%;min-height:0;display:flex;flex-direction:column;color:#f2eadc;font:400 14px/1.4 Arial,sans-serif}
+.shared-sky-canvas{position:relative;flex:1;min-height:0;isolation:isolate}.shared-sky-orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shared-sky-world{position:absolute;width:74%;height:47%;min-height:44px}.shared-sky-world.world-0{top:0;left:0}.shared-sky-world.world-1{bottom:0;right:0}
+.shared-sky-planet{position:relative;width:100%;height:100%;min-height:44px;border:0;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;padding:0;cursor:pointer;box-shadow:none}
+.shared-sky-name{display:block;flex:none;font:400 16px/1.4 Arial,sans-serif;padding:0 8px;color:#edc58f;max-width:100%;overflow-wrap:anywhere}
+.shared-sky-planet .planet-art{display:block;width:100%;height:calc(100% - 26px);max-width:none;margin:0;flex:1;min-height:0}
+.shared-sky-dock{position:absolute;left:72%;top:56%;width:32px;height:32px;pointer-events:none}
+.shared-sky-actions{display:flex;gap:8px;flex:none;padding:8px 0 0}.shared-sky-actions>button{flex:1;min-width:0;min-height:44px;font:400 14px/1.4 Arial,sans-serif;white-space:normal}
+.shared-sky-notice{flex:none;min-height:20px;font:400 12px/1.4 Arial,sans-serif;color:#edc58f;padding:4px 0 0}
+.shared-sky button:focus-visible{outline:2px solid #edc58f;outline-offset:-2px}
+.sky-sheet-overlay{position:absolute;inset:0;z-index:20;background:#080d2080;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sky-sheet{position:relative;width:100%;max-width:660px;max-height:94%;overflow:auto;overscroll-behavior:contain;background:#202941;color:#f2eadc;border:1px solid #657087;border-radius:20px 20px 0 0;padding:44px 20px max(20px,env(safe-area-inset-bottom));font:400 16px/1.6 Arial,sans-serif;box-sizing:border-box}
+.sky-sheet-close{position:absolute;right:8px;top:4px;min-width:44px;min-height:44px;font:24px/1 Arial,sans-serif;color:#f2eadc;background:none;border:0;cursor:pointer;z-index:2}
+.sky-sheet .planet-art{display:block;max-width:200px;width:100%;height:auto;margin:0 auto}
+.sky-sheet p{overflow-wrap:anywhere}.sky-sheet :is(h2,h3){font:400 20px/1.3 Georgia,serif;margin:0 0 16px}.sky-sheet :is(button,select,input,textarea){font:inherit}
+@media(max-width:360px){.shared-sky-world{width:82%;height:48%}.shared-sky-actions>button{padding:8px 4px}.sky-sheet{padding-left:14px;padding-right:14px}}

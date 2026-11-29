@@ -1,0 +1,33 @@
+{
+  "source": "jev-little-star/frontend",
+  "verifiedAt": "2026-11-15",
+  "normalization": "LF and trim trailing whitespace only",
+  "files": [
+    {
+      "name": "Planet.tsx",
+      "sha256_normalized": "8fd27ab253150f6b298299a01dac4fac7e8e980328601343a19337a39fda595b"
+    },
+    {
+      "name": "Resident.tsx",
+      "sha256_normalized": "35aacf100b2db1be9335b39de2ce8b890e484d95b30bd2d380977fc12d787bc2"
+    },
+    {
+      "name": "ResidentShape.tsx",
+      "sha256_normalized": "b7fe9201867ce0baa4e96dfebf26412747acf52903d8c6f8113416c0396656d0"
+    },
+    {
+      "name": "LyingResident.tsx",
+      "sha256_normalized": "bc41ce09855ec9b5e16ee0ce391339bfc902f71a82c414836b64c59c6f276cea"
+    },
+    {
+      "name": "GoblinArt.tsx",
+      "sha256_normalized": "9031cf31dea28b3281aa01f2b8d6a1b3f02cc0f5ff24cc934077acfa7bc7ab88"
+    },
+    {
+      "name": "SatelliteArt.tsx",
+      "source": "Satellite.tsx: SatelliteArt",
+      "sha256_normalized": "61d06280884dc4818e71cd81a6489a2b2854ca806e4a6ec3458fb859a8f6224b"
+    }
+  ],
+  "note": "Pure product SVG components; no API client or private data. English labels use a minimal adapter from the original dictionary. Demo state and orchestration are portfolio-only."
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "scope": "Two-scene curated case study; not the formal 16-question pilot",
+  "participants": 5,
+  "total_judgments": 20,
+  "valid_answers": 19,
+  "explicit_song_answers": 19,
+  "fixed_human_mapping": {
+    "A": "fujii-kaze-kaerou",
+    "B": "harry-styles-as-it-was"
+  },
+  "scenes": [
+    {
+      "scene_id": "sentimental-value-2025--turning-down-the-role",
+      "counts": [
+        {
+          "dimension": "story",
+          "total": 5,
+          "votes": {
+            "fujii-kaze-kaerou": 2,
+            "harry-styles-as-it-was": 2,
+            "equal": 0,
+            "unable_to_judge": 1,
+            "missing": 0,
+            "not_listened": 0,
+            "unresolved": 0
+          },
+          "valid_answers": 4,
+          "agreement": {
+            "matching": 2,
+            "denominator": 4,
+            "model_choice": "harry-styles-as-it-was"
+          }
+        },
+        {
+          "dimension": "feeling",
+          "total": 5,
+          "votes": {
+            "fujii-kaze-kaerou": 2,
+            "harry-styles-as-it-was": 3,
+            "equal": 0,
+            "unable_to_judge": 0,
+            "missing": 0,
+            "not_listened": 0,
+            "unresolved": 0
+          },
+          "valid_answers": 5,
+          "agreement": {
+            "matching": 2,
+            "denominator": 5,
+            "model_choice": "fujii-kaze-kaerou"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "story": "fujii-kaze-kaerou",
+          "feeling": "harry-styles-as-it-was",
+          "count": 2
+        },
+        {
+          "story": "harry-styles-as-it-was",
+          "feeling": "fujii-kaze-kaerou",
+          "count": 1
+        },
+        {
+          "story": "harry-styles-as-it-was",
+          "feeling": "harry-styles-as-it-was",
+          "count": 1
+        },
+        {
+          "story": "unable_to_judge",
+          "feeling": "fujii-kaze-kaerou",
+          "count": 1
+        }
+      ],
+      "joint_agreement": {
+        "matching": 1,
+        "denominator": 4
+      }
+    },
+    {
+      "scene_id": "sentimental-value-2025--back-on-set",
+      "counts": [
+        {
+          "dimension": "story",
+          "total": 5,
+          "votes": {
+            "fujii-kaze-kaerou": 2,
+            "harry-styles-as-it-was": 3,
+            "equal": 0,
+            "unable_to_judge": 0,
+            "missing": 0,
+            "not_listened": 0,
+            "unresolved": 0
+          },
+          "valid_answers": 5,
+          "agreement": {
+            "matching": 3,
+            "denominator": 5,
+            "model_choice": "harry-styles-as-it-was"
+          }
+        },
+        {
+          "dimension": "feeling",
+          "total": 5,
+          "votes": {
+            "fujii-kaze-kaerou": 3,
+            "harry-styles-as-it-was": 2,
+            "equal": 0,
+            "unable_to_judge": 0,
+            "missing": 0,
+            "not_listened": 0,
+            "unresolved": 0
+          },
+          "valid_answers": 5,
+          "agreement": {
+            "matching": 3,
+            "denominator": 5,
+            "model_choice": "fujii-kaze-kaerou"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "story": "fujii-kaze-kaerou",
+          "feeling": "fujii-kaze-kaerou",
+          "count": 1
+        },
+        {
+          "story": "fujii-kaze-kaerou",
+          "feeling": "harry-styles-as-it-was",
+          "count": 1
+        },
+        {
+          "story": "harry-styles-as-it-was",
+          "feeling": "fujii-kaze-kaerou",
+          "count": 2
+        },
+        {
+          "story": "harry-styles-as-it-was",
+          "feeling": "harry-styles-as-it-was",
+          "count": 1
+        }
+      ],
+      "joint_agreement": {
+        "matching": 2,
+        "denominator": 5
+      }
+    }
+  ],
+  "analysis": {
+    "label": "Post-collection exploratory agreement",
+    "rule": "Per question: matching explicit song votes / all explicit song votes. Per scene: both choices matching / participants with explicit valid song choices in both dimensions. Same source listening-usability rule; ties, unable and blank are separate, excluded from these song-only denominators.",
+    "paired_scope": "Combination counts within each scene only; no participant identifiers or cross-scene tracking are published."
+  },
+  "consensus": {
+    "eligible": 0,
+    "total": 2,
+    "value": null,
+    "status": "Not computable: no eligible consensus cases"
+  },
+  "limitations": [
+    "Five convenience responses for two scenes from one film; no generalization.",
+    "All five respondents self-reported partial understanding of both songs; no translation source was supplied.",
+    "Human scene descriptions were shortened Chinese paraphrases; models received existing English descriptions and overview.",
+    "Human story judgments used their understanding of song content, not the exact model descriptions.",
+    "Human feeling judgments used recordings; models used written mood descriptions.",
+    "Fixed A/B order and unverified audio-master equivalence; no post-hoc majority gold or tie breaking."
+  ],
+  "recording_comparability": "Human link is Harry Styles - Topic (wa5gkHMqbls); project link is official video (H5v3kku4y6Q). Same audio master not independently verified.",
+  "provenance": {
+    "report_file": "artifacts/curated/evaluation/report.json",
+    "report_sha256": "e6d86bc80c49b0ea88a23076221d9018acd3ffe7199862028558429c95112e1c",
+    "normalized_answers_sha256": "02d034bbcbaf222262940111f032cb35026b74d9fb25759a4e53d6c3c2d5034d",
+    "predictions_hash": "1500d99fdfec721995a05dd0c1ca969994436adb73e3a70f66abd731a8a7fe18",
+    "export_snapshot_sha256": "0fd92f234521e0da19f451808cecc0210fd4cf320dc0a06e8e504d50ec2f28d7",
+    "mapping_verified": true,
+    "exporter": "scripts/export-movie2song-research.py",
+    "pairing_available": true
+  }
+}

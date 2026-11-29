@@ -1,0 +1,22 @@
+[
+  {
+    "path": "images/sentimental-value-2025--turning-down-the-role.svg",
+    "scene_id": "sentimental-value-2025--turning-down-the-role",
+    "sha256": "1b63dd16afd16795fb418ebc02a71465546b76b28e9f95defae21d7e3a6d7063",
+    "source_url": "repo:movie2song/pilot.py#illustration",
+    "attribution": "Movie2Song original vector illustration",
+    "usage_note": "Original code-generated abstract geometry, CC0; no film still or likeness. Label as scene illustration.",
+    "kind": "original_illustration",
+    "public_display": true
+  },
+  {
+    "path": "images/sentimental-value-2025--back-on-set.svg",
+    "scene_id": "sentimental-value-2025--back-on-set",
+    "sha256": "6c06a37e3e66dbe7f48a05394d72206ac273fe890c313c5626947dc34f48199c",
+    "source_url": "repo:movie2song/pilot.py#illustration",
+    "attribution": "Movie2Song original vector illustration",
+    "usage_note": "Original code-generated abstract geometry, CC0; no film still or likeness. Label as scene illustration.",
+    "kind": "original_illustration",
+    "public_display": true
+  }
+]

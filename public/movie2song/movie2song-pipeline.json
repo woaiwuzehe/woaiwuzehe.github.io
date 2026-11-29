@@ -1,0 +1,1081 @@
+{
+  "schema_version": 1,
+  "run_id": "live-4c246c4ef25b1ecb",
+  "input_hash": "4c246c4ef25b1ecb798fbbd91455996ca7beb2f99e48b5fa22d77c06cdecd4f9",
+  "started_at": "2026-11-13T04:40:48.553678+00:00",
+  "completed_at": "2026-11-13T04:41:22.004862+00:00",
+  "status": "success",
+  "movie_id": "sentimental-value-2025",
+  "execution": "live",
+  "audio_used": false,
+  "catalog": {
+    "size": 8,
+    "version": "22f331110b308ad5b39962d31da2e840413efe0dc20561abd52eeb9023d6c3db",
+    "source_file": "data/modern/songs.csv",
+    "manifest_file": "data/modern/songs_manifest.json",
+    "description_note": "User-supplied editorial descriptions, verbatim; not lyrics or measured audio features.",
+    "songs": [
+      {
+        "song_id": "fujii-kaze-kaerou",
+        "title": "帰ろう",
+        "artist": "Fujii Kaze",
+        "theme_description": "Letting go of what we hold onto and accepting that everything eventually ends.",
+        "mood_description": "Warm, reflective, and quietly accepting.",
+        "description_source": "User-supplied editorial descriptions, verbatim",
+        "source_urls": []
+      },
+      {
+        "song_id": "sunset-rollercoaster-my-jinji",
+        "title": "My Jinji",
+        "artist": "Sunset Rollercoaster",
+        "theme_description": "Romantic devotion and the desire to keep someone close.",
+        "mood_description": "Hazy, tender, and unhurried.",
+        "description_source": "User-supplied editorial descriptions, verbatim",
+        "source_urls": []
+      },
+      {
+        "song_id": "aespa-supernova",
+        "title": "Supernova",
+        "artist": "aespa",
+        "theme_description": "Self-assertion expressed through images of cosmic force and transformation.",
+        "mood_description": "Kinetic, futuristic, and confrontational.",
+        "description_source": "User-supplied editorial descriptions, verbatim",
+        "source_urls": []
+      },
+      {
+        "song_id": "billie-eilish-everything-i-wanted",
+        "title": "everything i wanted",
+        "artist": "Billie Eilish",
+        "theme_description": "A disturbing dream, the pressure of being seen, and reassurance from someone close.",
+        "mood_description": "Hushed, suspended, and uneasy.",
+        "description_source": "User-supplied editorial descriptions, verbatim",
+        "source_urls": []
+      },
+      {
+        "song_id": "lorde-ribs",
+        "title": "Ribs",
+        "artist": "Lorde",
+        "theme_description": "The fear of growing older and wanting to hold on to the closeness of youth.",
+        "mood_description": "Nostalgic and restless, building into a rush of energy.",
+        "description_source": "User-supplied editorial descriptions, verbatim",
+        "source_urls": []
+      },
+      {
+        "song_id": "harry-styles-as-it-was",
+        "title": "As It Was",
+        "artist": "Harry Styles",
+        "theme_description": "Coming to terms with change and the feeling that a familiar life has moved on.",
+        "mood_description": "Bright and brisk, with a lonely undertone.",
+        "description_source": "User-supplied editorial descriptions, verbatim",
+        "source_urls": []
+      },
+      {
+        "song_id": "mitski-my-love-mine-all-mine",
+        "title": "My Love Mine All Mine",
+        "artist": "Mitski",
+        "theme_description": "Holding on to love as something deeply personal and wanting it to outlast you.",
+        "mood_description": "Intimate, slow, and gently bittersweet.",
+        "description_source": "User-supplied editorial descriptions, verbatim",
+        "source_urls": []
+      },
+      {
+        "song_id": "billie-eilish-bury-a-friend",
+        "title": "bury a friend",
+        "artist": "Billie Eilish",
+        "theme_description": "A threatening presence, with blurred boundaries between fear and the self.",
+        "mood_description": "Eerie, percussive, and claustrophobic.",
+        "description_source": "User-supplied editorial descriptions, verbatim",
+        "source_urls": []
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "sentimental-value-2025--turning-down-the-role",
+      "scene_title": "Turning Down the Role",
+      "scene_description": "Gustav offers his daughter Nora the leading part in his new film. She refuses to work with him, exposing the distance between an absent father and the daughter he now wants to direct.",
+      "source_urls": [
+        "https://www.neonrated.com/film/sentimental-value",
+        "https://www.bfi.org.uk/sight-and-sound/features/masterclass-emotion-molly-haskell-sentimental-value"
+      ]
+    },
+    {
+      "scene_id": "sentimental-value-2025--back-on-set",
+      "scene_title": "Back on Set",
+      "scene_description": "Nora performs in Gustav's film on a soundstage. When the take ends, father and daughter look at one another across the set, finding a tentative way to communicate through their shared work.",
+      "source_urls": [
+        "https://www.filmindependent.org/blog/sculpting-the-emotional-scaffolding-of-generational-trauma-with-sentimental-value-editor-olivier-bugge-coutte/"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "scene_id": "sentimental-value-2025--turning-down-the-role",
+      "mode": "Story Themes",
+      "input_hash": "bccf56e68a5a8f4ccc3057e698313cd2c2d1026b7098069986a2db54d7949519",
+      "status": "success",
+      "original_scene": "Gustav offers his daughter Nora the leading part in his new film. She refuses to work with him, exposing the distance between an absent father and the daughter he now wants to direct.",
+      "query": "Match the scene narrative themes, goals, conflicts and relationships to the provided written song theme description. Do not use remembered lyrics or audio.\nthemes of family estrangement, confrontation, rejection, and emotional distance in cinematic narratives about returning parents and personal artistic projects",
+      "rewrite": {
+        "search_query": "themes of family estrangement, confrontation, rejection, and emotional distance in cinematic narratives about returning parents and personal artistic projects",
+        "facets": [
+          "family conflict",
+          "estrangement",
+          "father-daughter relationship",
+          "personal filmmaking",
+          "emotional confrontation"
+        ],
+        "scene_evidence": [
+          "Gustav, an estranged father and filmmaker, returns and offers his daughter Nora the lead role in his film.",
+          "Nora refuses to work with Gustav, highlighting their strained and distant relationship.",
+          "The interaction surfaces unresolved family issues centered on absence and attempts at reconnection.",
+          "The scene captures a pivotal emotional confrontation emphasizing personal boundaries and the complexities of artistic collaboration within a fractured family."
+        ]
+      },
+      "retrieve_k": 8,
+      "rerank_count": 8,
+      "final_k": 3,
+      "representation_field": "theme_description",
+      "retrieved": [
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 1,
+          "score": 0.456042551356161,
+          "tied": false,
+          "title": "As It Was",
+          "artist": "Harry Styles"
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 2,
+          "score": 0.4374916407305003,
+          "tied": false,
+          "title": "everything i wanted",
+          "artist": "Billie Eilish"
+        },
+        {
+          "song_id": "lorde-ribs",
+          "rank": 3,
+          "score": 0.40559279088365,
+          "tied": false,
+          "title": "Ribs",
+          "artist": "Lorde"
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 4,
+          "score": 0.39179246037535753,
+          "tied": false,
+          "title": "My Love Mine All Mine",
+          "artist": "Mitski"
+        },
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 5,
+          "score": 0.3888055000170259,
+          "tied": false,
+          "title": "帰ろう",
+          "artist": "Fujii Kaze"
+        },
+        {
+          "song_id": "billie-eilish-bury-a-friend",
+          "rank": 6,
+          "score": 0.38522720887061135,
+          "tied": false,
+          "title": "bury a friend",
+          "artist": "Billie Eilish"
+        },
+        {
+          "song_id": "aespa-supernova",
+          "rank": 7,
+          "score": 0.36482500009124164,
+          "tied": false,
+          "title": "Supernova",
+          "artist": "aespa"
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 8,
+          "score": 0.3429857180823064,
+          "tied": false,
+          "title": "My Jinji",
+          "artist": "Sunset Rollercoaster"
+        }
+      ],
+      "reranked": [
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 1,
+          "score": null,
+          "reason": "Nora's refusal to work with her estranged father symbolizes letting go of what she holds onto, directly matching the theme of accepting that everything eventually ends.",
+          "tied": false
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 2,
+          "score": null,
+          "reason": "Nora and Gustav's strained relationship and rejection of the offered role indicate coming to terms with change and feeling that a familiar family life has moved on.",
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 3,
+          "score": null,
+          "reason": "The pressure on Nora to accept the role and the emotional tension parallels themes of pressure of being seen and seeking reassurance from someone close.",
+          "tied": false
+        },
+        {
+          "song_id": "aespa-supernova",
+          "rank": 4,
+          "score": null,
+          "reason": "Nora's assertive rejection of her father's offer reflects self-assertion and a desire for transformation amidst a troubled family history.",
+          "tied": false
+        },
+        {
+          "song_id": "lorde-ribs",
+          "rank": 5,
+          "score": null,
+          "reason": "The scene's focus on family distance and emotional barriers resonates with fear of losing closeness, akin to wanting to hold on to the intimacy of youth.",
+          "tied": false
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 6,
+          "score": null,
+          "reason": null,
+          "tied": false
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 7,
+          "score": null,
+          "reason": null,
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-bury-a-friend",
+          "rank": 8,
+          "score": null,
+          "reason": null,
+          "tied": false
+        }
+      ],
+      "top3": [
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 1,
+          "score": null,
+          "reason": "Nora's refusal to work with her estranged father symbolizes letting go of what she holds onto, directly matching the theme of accepting that everything eventually ends.",
+          "tied": false
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 2,
+          "score": null,
+          "reason": "Nora and Gustav's strained relationship and rejection of the offered role indicate coming to terms with change and feeling that a familiar family life has moved on.",
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 3,
+          "score": null,
+          "reason": "The pressure on Nora to accept the role and the emotional tension parallels themes of pressure of being seen and seeking reassurance from someone close.",
+          "tied": false
+        }
+      ],
+      "stages": {
+        "scene": {
+          "status": "success",
+          "execution": "none",
+          "method": "existing scene description",
+          "audio_used": false
+        },
+        "rewrite": {
+          "status": "success",
+          "execution": "live",
+          "method": "LLM retrieval-query rewrite",
+          "requested_model": "gpt-4.1-mini",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "response_id": "resp_001545509f53f677006af694d1ac1487d1b370f91a977fdf85",
+          "started_at": "2026-11-13T04:40:48.556922+00:00",
+          "completed_at": "2026-11-13T04:40:52.033206+00:00",
+          "input_hash": "5dab820ced5afe07f719fc82cacc4509c5798cc3e0d031dd6f3ac3835667aaa1",
+          "cached": false,
+          "source_file": "requests/sentimental-value-2025--turning-down-the-role--story-themes--rewrite.json"
+        },
+        "retrieve": {
+          "status": "success",
+          "execution": "live",
+          "method": "cosine similarity",
+          "model": "text-embedding-3-small",
+          "score_definition": "Cosine similarity of query and mode-selected description vectors; not a probability.",
+          "tie_break": "Stable source catalog order for equal cosine scores",
+          "candidate_count": 8
+        },
+        "rerank": {
+          "status": "success",
+          "execution": "live",
+          "method": "LLM full-permutation rerank",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "score_definition": null,
+          "tie_break": null,
+          "requested_model": "gpt-4.1-mini",
+          "response_id": "resp_073c79a12f6ac865006af694daddf087d188d8e79701230803",
+          "started_at": "2026-11-13T04:40:58.742985+00:00",
+          "completed_at": "2026-11-13T04:41:01.576749+00:00",
+          "input_hash": "e0865233ffa3faf1d7f88068383346d11778c95bf4e07b96b7fa7c416dd6cb9a",
+          "cached": false,
+          "source_file": "requests/sentimental-value-2025--turning-down-the-role--story-themes--ranking.json"
+        }
+      }
+    },
+    {
+      "scene_id": "sentimental-value-2025--turning-down-the-role",
+      "mode": "Song Mood",
+      "input_hash": "16e4f217f691d949dfa643c0b3fa852883b528e7b5a053905d1a03c342c4fe1a",
+      "status": "success",
+      "original_scene": "Gustav offers his daughter Nora the leading part in his new film. She refuses to work with him, exposing the distance between an absent father and the daughter he now wants to direct.",
+      "query": "Match the scene emotional atmosphere to the provided written song mood description, not to remembered lyrics or inferred audio features.\nemotional atmosphere of a scene where an estranged father offers his daughter a leading role in his film, she refuses, highlighting family distance and unresolved tension",
+      "rewrite": {
+        "search_query": "emotional atmosphere of a scene where an estranged father offers his daughter a leading role in his film, she refuses, highlighting family distance and unresolved tension",
+        "facets": [
+          "estranged family",
+          "refusal",
+          "emotional distance",
+          "tension",
+          "parent-child conflict",
+          "film industry",
+          "dramatic confrontation"
+        ],
+        "scene_evidence": [
+          "Gustav offers his daughter Nora the leading part in his new film.",
+          "Nora refuses to work with him.",
+          "This refusal exposes the emotional distance between an absent father and his daughter.",
+          "The scene underlines the troubled family history and their strained relationship.",
+          "The father now wants to direct his daughter, but the daughter rejects collaboration due to past issues."
+        ]
+      },
+      "retrieve_k": 8,
+      "rerank_count": 8,
+      "final_k": 3,
+      "representation_field": "mood_description",
+      "retrieved": [
+        {
+          "song_id": "billie-eilish-bury-a-friend",
+          "rank": 1,
+          "score": 0.45761038259454645,
+          "tied": false,
+          "title": "bury a friend",
+          "artist": "Billie Eilish"
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 2,
+          "score": 0.4506103294928284,
+          "tied": false,
+          "title": "As It Was",
+          "artist": "Harry Styles"
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 3,
+          "score": 0.43433051698027053,
+          "tied": false,
+          "title": "everything i wanted",
+          "artist": "Billie Eilish"
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 4,
+          "score": 0.4250800109151017,
+          "tied": false,
+          "title": "My Love Mine All Mine",
+          "artist": "Mitski"
+        },
+        {
+          "song_id": "aespa-supernova",
+          "rank": 5,
+          "score": 0.3864250317470015,
+          "tied": false,
+          "title": "Supernova",
+          "artist": "aespa"
+        },
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 6,
+          "score": 0.38563109626027564,
+          "tied": false,
+          "title": "帰ろう",
+          "artist": "Fujii Kaze"
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 7,
+          "score": 0.37612346836358834,
+          "tied": false,
+          "title": "My Jinji",
+          "artist": "Sunset Rollercoaster"
+        },
+        {
+          "song_id": "lorde-ribs",
+          "rank": 8,
+          "score": 0.3295720262875616,
+          "tied": false,
+          "title": "Ribs",
+          "artist": "Lorde"
+        }
+      ],
+      "reranked": [
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 1,
+          "score": null,
+          "reason": "Nora's refusal exposes emotional distance yet suggests quiet acceptance of family estrangement, matching 'Warm, reflective, and quietly accepting.'",
+          "tied": false
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 2,
+          "score": null,
+          "reason": "The intimate and gently bittersweet mood aligns with the difficult personal confrontation and exposed vulnerabilities in the family dynamic.",
+          "tied": false
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 3,
+          "score": null,
+          "reason": "The scene's tender yet unhurried emotional pacing reflects the 'Hazy, tender, and unhurried' mood, emphasizing the slow unraveling of familial tension.",
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 4,
+          "score": null,
+          "reason": "The uneasy and suspended feeling parallels the discomfort and tension Nora feels in rejecting her father's offer, highlighting emotional conflict.",
+          "tied": false
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 5,
+          "score": null,
+          "reason": "The 'Bright and brisk, with a lonely undertone' mood connects with the scene's surface normality of an offer contrasted against the underlying loneliness and estrangement between father and daughter.",
+          "tied": false
+        },
+        {
+          "song_id": "lorde-ribs",
+          "rank": 6,
+          "score": null,
+          "reason": null,
+          "tied": false
+        },
+        {
+          "song_id": "aespa-supernova",
+          "rank": 7,
+          "score": null,
+          "reason": null,
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-bury-a-friend",
+          "rank": 8,
+          "score": null,
+          "reason": null,
+          "tied": false
+        }
+      ],
+      "top3": [
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 1,
+          "score": null,
+          "reason": "Nora's refusal exposes emotional distance yet suggests quiet acceptance of family estrangement, matching 'Warm, reflective, and quietly accepting.'",
+          "tied": false
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 2,
+          "score": null,
+          "reason": "The intimate and gently bittersweet mood aligns with the difficult personal confrontation and exposed vulnerabilities in the family dynamic.",
+          "tied": false
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 3,
+          "score": null,
+          "reason": "The scene's tender yet unhurried emotional pacing reflects the 'Hazy, tender, and unhurried' mood, emphasizing the slow unraveling of familial tension.",
+          "tied": false
+        }
+      ],
+      "stages": {
+        "scene": {
+          "status": "success",
+          "execution": "none",
+          "method": "existing scene description",
+          "audio_used": false
+        },
+        "rewrite": {
+          "status": "success",
+          "execution": "live",
+          "method": "LLM retrieval-query rewrite",
+          "requested_model": "gpt-4.1-mini",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "response_id": "resp_08684872f6d581f9006af694ddb2b887d1b01762cb6e77f2da",
+          "started_at": "2026-11-13T04:41:01.581694+00:00",
+          "completed_at": "2026-11-13T04:41:03.181851+00:00",
+          "input_hash": "ebab093dd184cf889ed07deb276fc9203c8ce4588f59fcc0c98d448f36b634a2",
+          "cached": false,
+          "source_file": "requests/sentimental-value-2025--turning-down-the-role--song-mood--rewrite.json"
+        },
+        "retrieve": {
+          "status": "success",
+          "execution": "live",
+          "method": "cosine similarity",
+          "model": "text-embedding-3-small",
+          "score_definition": "Cosine similarity of query and mode-selected description vectors; not a probability.",
+          "tie_break": "Stable source catalog order for equal cosine scores",
+          "candidate_count": 8
+        },
+        "rerank": {
+          "status": "success",
+          "execution": "live",
+          "method": "LLM full-permutation rerank",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "score_definition": null,
+          "tie_break": null,
+          "requested_model": "gpt-4.1-mini",
+          "response_id": "resp_0a99e142009a9571006af694e24f5887d1aaea682d0f32583c",
+          "started_at": "2026-11-13T04:41:06.093832+00:00",
+          "completed_at": "2026-11-13T04:41:09.661468+00:00",
+          "input_hash": "defb88ed8639e66d1e40ae2e6797ae064043c511f4bf16864abed1063ef48e57",
+          "cached": false,
+          "source_file": "requests/sentimental-value-2025--turning-down-the-role--song-mood--ranking.json"
+        }
+      }
+    },
+    {
+      "scene_id": "sentimental-value-2025--back-on-set",
+      "mode": "Story Themes",
+      "input_hash": "7890ac9b1b330e134b25773556bd6029d95b2f52970a8bec7dd6d1f1660b4440",
+      "status": "success",
+      "original_scene": "Nora performs in Gustav's film on a soundstage. When the take ends, father and daughter look at one another across the set, finding a tentative way to communicate through their shared work.",
+      "query": "Match the scene narrative themes, goals, conflicts and relationships to the provided written song theme description. Do not use remembered lyrics or audio.\nintense familial reconciliation, complex father-daughter relationship, emotional vulnerability, generational trauma, tentative communication, artistic collaboration, healing through creative work",
+      "rewrite": {
+        "search_query": "intense familial reconciliation, complex father-daughter relationship, emotional vulnerability, generational trauma, tentative communication, artistic collaboration, healing through creative work",
+        "facets": [
+          "family conflict",
+          "reconciliation",
+          "emotional expression",
+          "artistic process",
+          "father-daughter dynamics",
+          "generational trauma",
+          "tentative communication"
+        ],
+        "scene_evidence": [
+          "Nora performs in Gustav's film on a soundstage, indicating artistic collaboration.",
+          "The father and daughter look at one another across the set, suggesting a tentative way to communicate.",
+          "Their shared work serves as a medium for confronting troubled family history.",
+          "The scene embodies emotional vulnerability and attempts at reconciliation.",
+          "The context reveals underlying generational trauma and complex familial relationships."
+        ]
+      },
+      "retrieve_k": 8,
+      "rerank_count": 8,
+      "final_k": 3,
+      "representation_field": "theme_description",
+      "retrieved": [
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 1,
+          "score": 0.4615673661518893,
+          "tied": false,
+          "title": "everything i wanted",
+          "artist": "Billie Eilish"
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 2,
+          "score": 0.4466084172414943,
+          "tied": false,
+          "title": "As It Was",
+          "artist": "Harry Styles"
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 3,
+          "score": 0.422928259030519,
+          "tied": false,
+          "title": "My Love Mine All Mine",
+          "artist": "Mitski"
+        },
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 4,
+          "score": 0.39201818613741846,
+          "tied": false,
+          "title": "帰ろう",
+          "artist": "Fujii Kaze"
+        },
+        {
+          "song_id": "lorde-ribs",
+          "rank": 5,
+          "score": 0.39045150836634196,
+          "tied": false,
+          "title": "Ribs",
+          "artist": "Lorde"
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 6,
+          "score": 0.38605399064554097,
+          "tied": false,
+          "title": "My Jinji",
+          "artist": "Sunset Rollercoaster"
+        },
+        {
+          "song_id": "aespa-supernova",
+          "rank": 7,
+          "score": 0.3758393529922172,
+          "tied": false,
+          "title": "Supernova",
+          "artist": "aespa"
+        },
+        {
+          "song_id": "billie-eilish-bury-a-friend",
+          "rank": 8,
+          "score": 0.3733448518691989,
+          "tied": false,
+          "title": "bury a friend",
+          "artist": "Billie Eilish"
+        }
+      ],
+      "reranked": [
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 1,
+          "score": null,
+          "reason": "The tentative communication between father and daughter suggests letting go of past conflicts and accepting the family history's end, aligning with 'Letting go of what we hold onto and accepting that everything eventually ends.",
+          "tied": false
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 2,
+          "score": null,
+          "reason": "The scene's theme of confronting change in family dynamics and a familiar life moving on matches 'Coming to terms with change and the feeling that a familiar life has moved on.",
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 3,
+          "score": null,
+          "reason": "The emotional pressure and tentative interaction between father and daughter reflects 'The pressure of being seen, and reassurance from someone close.",
+          "tied": false
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 4,
+          "score": null,
+          "reason": "Their shared work and the fragile attempt to communicate can be seen as a form of devotion and desire to keep connection close, matching 'Romantic devotion and the desire to keep someone close.",
+          "tied": false
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 5,
+          "score": null,
+          "reason": "The scene's focus on family history and personal connection aligns with 'Holding on to love as something deeply personal and wanting it to outlast you.",
+          "tied": false
+        },
+        {
+          "song_id": "lorde-ribs",
+          "rank": 6,
+          "score": null,
+          "reason": null,
+          "tied": false
+        },
+        {
+          "song_id": "aespa-supernova",
+          "rank": 7,
+          "score": null,
+          "reason": null,
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-bury-a-friend",
+          "rank": 8,
+          "score": null,
+          "reason": null,
+          "tied": false
+        }
+      ],
+      "top3": [
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 1,
+          "score": null,
+          "reason": "The tentative communication between father and daughter suggests letting go of past conflicts and accepting the family history's end, aligning with 'Letting go of what we hold onto and accepting that everything eventually ends.",
+          "tied": false
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 2,
+          "score": null,
+          "reason": "The scene's theme of confronting change in family dynamics and a familiar life moving on matches 'Coming to terms with change and the feeling that a familiar life has moved on.",
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 3,
+          "score": null,
+          "reason": "The emotional pressure and tentative interaction between father and daughter reflects 'The pressure of being seen, and reassurance from someone close.",
+          "tied": false
+        }
+      ],
+      "stages": {
+        "scene": {
+          "status": "success",
+          "execution": "none",
+          "method": "existing scene description",
+          "audio_used": false
+        },
+        "rewrite": {
+          "status": "success",
+          "execution": "live",
+          "method": "LLM retrieval-query rewrite",
+          "requested_model": "gpt-4.1-mini",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "response_id": "resp_07efade2bd9d04c1006af694e5c1dc87d1a0cdfffe8b857186",
+          "started_at": "2026-11-13T04:41:09.664471+00:00",
+          "completed_at": "2026-11-13T04:41:11.627336+00:00",
+          "input_hash": "0688f4d7e91e0957b0c6e654e484aad2e1a3aa5ba0e9353680190834ea9c36c9",
+          "cached": false,
+          "source_file": "requests/sentimental-value-2025--back-on-set--story-themes--rewrite.json"
+        },
+        "retrieve": {
+          "status": "success",
+          "execution": "live",
+          "method": "cosine similarity",
+          "model": "text-embedding-3-small",
+          "score_definition": "Cosine similarity of query and mode-selected description vectors; not a probability.",
+          "tie_break": "Stable source catalog order for equal cosine scores",
+          "candidate_count": 8
+        },
+        "rerank": {
+          "status": "success",
+          "execution": "live",
+          "method": "LLM full-permutation rerank",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "score_definition": null,
+          "tie_break": null,
+          "requested_model": "gpt-4.1-mini",
+          "response_id": "resp_0b14ab5a1593f57f006af694e8523c87d1b8d46d07ee6e9be0",
+          "started_at": "2026-11-13T04:41:12.155857+00:00",
+          "completed_at": "2026-11-13T04:41:16.058408+00:00",
+          "input_hash": "f54239c527667c71b7c174cef43dcae2f11c9eba4db7cee179dc5ed408de53e9",
+          "cached": false,
+          "source_file": "requests/sentimental-value-2025--back-on-set--story-themes--ranking.json"
+        }
+      }
+    },
+    {
+      "scene_id": "sentimental-value-2025--back-on-set",
+      "mode": "Song Mood",
+      "input_hash": "956fcd657cb5ea3c1a1a1a1ecdf6a13afd72d8d421825f605116b0c163f71e60",
+      "status": "success",
+      "original_scene": "Nora performs in Gustav's film on a soundstage. When the take ends, father and daughter look at one another across the set, finding a tentative way to communicate through their shared work.",
+      "query": "Match the scene emotional atmosphere to the provided written song mood description, not to remembered lyrics or inferred audio features.\ntentative reconciliation, emotional restraint, delicate familial connection, hope mixed with unresolved tension",
+      "rewrite": {
+        "search_query": "tentative reconciliation, emotional restraint, delicate familial connection, hope mixed with unresolved tension",
+        "facets": [
+          "tentative communication",
+          "family dynamics",
+          "emotional restraint",
+          "hopeful yet unresolved"
+        ],
+        "scene_evidence": [
+          "Nora performs in Gustav's film on a soundstage, indicating a professional yet personal context",
+          "Father and daughter look at one another across the set, showing a subtle emotional exchange",
+          "They find a tentative way to communicate through their shared work, highlighting cautious rebuilding of their relationship"
+        ]
+      },
+      "retrieve_k": 8,
+      "rerank_count": 8,
+      "final_k": 3,
+      "representation_field": "mood_description",
+      "retrieved": [
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 1,
+          "score": 0.5548984367034496,
+          "tied": false,
+          "title": "My Love Mine All Mine",
+          "artist": "Mitski"
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 2,
+          "score": 0.54449682720055,
+          "tied": false,
+          "title": "everything i wanted",
+          "artist": "Billie Eilish"
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 3,
+          "score": 0.5116807284132581,
+          "tied": false,
+          "title": "My Jinji",
+          "artist": "Sunset Rollercoaster"
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 4,
+          "score": 0.5085801188023631,
+          "tied": false,
+          "title": "As It Was",
+          "artist": "Harry Styles"
+        },
+        {
+          "song_id": "billie-eilish-bury-a-friend",
+          "rank": 5,
+          "score": 0.5004592808967914,
+          "tied": false,
+          "title": "bury a friend",
+          "artist": "Billie Eilish"
+        },
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 6,
+          "score": 0.4997370137897316,
+          "tied": false,
+          "title": "帰ろう",
+          "artist": "Fujii Kaze"
+        },
+        {
+          "song_id": "lorde-ribs",
+          "rank": 7,
+          "score": 0.3990615773524069,
+          "tied": false,
+          "title": "Ribs",
+          "artist": "Lorde"
+        },
+        {
+          "song_id": "aespa-supernova",
+          "rank": 8,
+          "score": 0.35821813505182737,
+          "tied": false,
+          "title": "Supernova",
+          "artist": "aespa"
+        }
+      ],
+      "reranked": [
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 1,
+          "score": null,
+          "reason": "The scene shows tentative communication and shared work between father and daughter, matching the song's warm, reflective, and quietly accepting mood.",
+          "tied": false
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 2,
+          "score": null,
+          "reason": "The tentative and gentle reconnection in the scene aligns with the song's hazy, tender, and unhurried atmosphere.",
+          "tied": false
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 3,
+          "score": null,
+          "reason": "The intimate and bittersweet nature of the scene between family members fits the song's intimate, slow, and gently bittersweet mood.",
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-everything-i-wanted",
+          "rank": 4,
+          "score": null,
+          "reason": "The scene’s cautious and suspended emotional atmosphere corresponds to the song's hushed, suspended, and uneasy mood.",
+          "tied": false
+        },
+        {
+          "song_id": "harry-styles-as-it-was",
+          "rank": 5,
+          "score": null,
+          "reason": "The scene’s tentative, somewhat lonely father-daughter interaction resonates with the song's bright and brisk mood with a lonely undertone.",
+          "tied": false
+        },
+        {
+          "song_id": "lorde-ribs",
+          "rank": 6,
+          "score": null,
+          "reason": null,
+          "tied": false
+        },
+        {
+          "song_id": "aespa-supernova",
+          "rank": 7,
+          "score": null,
+          "reason": null,
+          "tied": false
+        },
+        {
+          "song_id": "billie-eilish-bury-a-friend",
+          "rank": 8,
+          "score": null,
+          "reason": null,
+          "tied": false
+        }
+      ],
+      "top3": [
+        {
+          "song_id": "fujii-kaze-kaerou",
+          "rank": 1,
+          "score": null,
+          "reason": "The scene shows tentative communication and shared work between father and daughter, matching the song's warm, reflective, and quietly accepting mood.",
+          "tied": false
+        },
+        {
+          "song_id": "sunset-rollercoaster-my-jinji",
+          "rank": 2,
+          "score": null,
+          "reason": "The tentative and gentle reconnection in the scene aligns with the song's hazy, tender, and unhurried atmosphere.",
+          "tied": false
+        },
+        {
+          "song_id": "mitski-my-love-mine-all-mine",
+          "rank": 3,
+          "score": null,
+          "reason": "The intimate and bittersweet nature of the scene between family members fits the song's intimate, slow, and gently bittersweet mood.",
+          "tied": false
+        }
+      ],
+      "stages": {
+        "scene": {
+          "status": "success",
+          "execution": "none",
+          "method": "existing scene description",
+          "audio_used": false
+        },
+        "rewrite": {
+          "status": "success",
+          "execution": "live",
+          "method": "LLM retrieval-query rewrite",
+          "requested_model": "gpt-4.1-mini",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "response_id": "resp_03ec516934409931006af694ec3f4487d182d70f9536703c62",
+          "started_at": "2026-11-13T04:41:16.062425+00:00",
+          "completed_at": "2026-11-13T04:41:17.781281+00:00",
+          "input_hash": "f8315a33778d18df782b5584a28ee48c316eb85a2c568664e11ee3cf7f7f3ca7",
+          "cached": false,
+          "source_file": "requests/sentimental-value-2025--back-on-set--song-mood--rewrite.json"
+        },
+        "retrieve": {
+          "status": "success",
+          "execution": "live",
+          "method": "cosine similarity",
+          "model": "text-embedding-3-small",
+          "score_definition": "Cosine similarity of query and mode-selected description vectors; not a probability.",
+          "tie_break": "Stable source catalog order for equal cosine scores",
+          "candidate_count": 8
+        },
+        "rerank": {
+          "status": "success",
+          "execution": "live",
+          "method": "LLM full-permutation rerank",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "score_definition": null,
+          "tie_break": null,
+          "requested_model": "gpt-4.1-mini",
+          "response_id": "resp_001da57f76d98482006af694ee41bc87d18e289eed403c3aa7",
+          "started_at": "2026-11-13T04:41:18.026745+00:00",
+          "completed_at": "2026-11-13T04:41:22.001863+00:00",
+          "input_hash": "2adf9691a419bc10122ff70db877198ec2df79e2114711685780b2f24456e961",
+          "cached": false,
+          "source_file": "requests/sentimental-value-2025--back-on-set--song-mood--ranking.json"
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "engine": "movie2song.core.Engine",
+    "runner": "movie2song.pipeline",
+    "source_repository": "https://github.com/woaiwuzehe/movie2song",
+    "stage_order": [
+      "scene",
+      "rewrite",
+      "retrieve",
+      "rerank"
+    ],
+    "human_answers_used": false,
+    "source_run_file": "artifacts/pipeline/live-v2/run.json",
+    "source_run_sha256": "9b3d0244f4ce55a1522f948213bf72fead73ad355ccdf9bd19e40d948ed19cb9"
+  },
+  "public_resources": {
+    "covers": {
+      "fujii-kaze-kaerou": {
+        "path": "covers/fujii-kaze-kaerou.jpg",
+        "source_url": "https://music.apple.com/jp/album/%E5%B8%B0%E3%82%8D%E3%81%86/1505498769?i=1505498795&uo=4",
+        "credit": "Apple music catalog artwork; copyright belongs to the respective rights holders.",
+        "release": "HELP EVER HURT NEVER"
+      },
+      "sunset-rollercoaster-my-jinji": {
+        "path": "covers/sunset-rollercoaster-my-jinji.jpg",
+        "source_url": "https://music.apple.com/us/album/my-jinji/1753222324?i=1753222327&uo=4",
+        "credit": "Apple music catalog artwork; copyright belongs to the respective rights holders.",
+        "release": "JINJI KIKKO - Single"
+      },
+      "aespa-supernova": {
+        "path": "covers/aespa-supernova.jpg",
+        "source_url": "https://music.apple.com/us/album/supernova/1773694541?i=1773694544&uo=4",
+        "credit": "Apple music catalog artwork; copyright belongs to the respective rights holders.",
+        "release": "Armageddon - The 1st Album"
+      },
+      "billie-eilish-everything-i-wanted": {
+        "path": "covers/billie-eilish-everything-i-wanted.jpg",
+        "source_url": "https://music.apple.com/us/album/everything-i-wanted/1487502456?i=1487502476&uo=4",
+        "credit": "Apple music catalog artwork; copyright belongs to the respective rights holders.",
+        "release": "everything i wanted - Single"
+      },
+      "lorde-ribs": {
+        "path": "covers/lorde-ribs.jpg",
+        "source_url": "https://music.apple.com/us/album/ribs/1440818584?i=1440818666&uo=4",
+        "credit": "Apple music catalog artwork; copyright belongs to the respective rights holders.",
+        "release": "Pure Heroine"
+      },
+      "harry-styles-as-it-was": {
+        "path": "covers/harry-styles-as-it-was.jpg",
+        "source_url": "https://music.apple.com/us/album/as-it-was/1615584999?i=1615585008&uo=4",
+        "credit": "Apple music catalog artwork; copyright belongs to the respective rights holders.",
+        "release": "Harry's House"
+      },
+      "mitski-my-love-mine-all-mine": {
+        "path": "covers/mitski-my-love-mine-all-mine.jpg",
+        "source_url": "https://music.apple.com/us/album/my-love-mine-all-mine/1697335341?i=1697335814&uo=4",
+        "credit": "Apple music catalog artwork; copyright belongs to the respective rights holders.",
+        "release": "The Land Is Inhospitable and So Are We"
+      },
+      "billie-eilish-bury-a-friend": {
+        "path": "covers/billie-eilish-bury-a-friend.jpg",
+        "source_url": "https://music.apple.com/us/album/bury-a-friend/1450695723?i=1450695881&uo=4",
+        "credit": "Apple music catalog artwork; copyright belongs to the respective rights holders.",
+        "release": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?"
+      }
+    },
+    "scenes": {
+      "sentimental-value-2025--turning-down-the-role": {
+        "path": "sentimental-value-2025--back-on-set.svg.png",
+        "source": "User-supplied local PNG; a single landscape frame, not a two-panel collage. No lower panel is present to crop.",
+        "source_url": null,
+        "verification_status": "User-identified restaurant frame; exact film timestamp not independently verified.",
+        "usage_status": "Selected by the portfolio owner for both development and production. Original frame source, timestamp and reuse permission have not been independently established."
+      },
+      "sentimental-value-2025--back-on-set": {
+        "path": "sentimental-value-2025--turning-down-the-role.png",
+        "source": "User-supplied local PNG. The visible corridor and blue backdrop are consistent with the request, but are not proof of scene identity.",
+        "source_url": "https://www.filmindependent.org/blog/sculpting-the-emotional-scaffolding-of-generational-trauma-with-sentimental-value-editor-olivier-bugge-coutte/",
+        "verification_status": "The editor interview confirms the ending soundstage sequence, but does not authenticate this exact corridor frame as the ending. Unverified.",
+        "usage_status": "Selected by the portfolio owner for both development and production. Exact scene identity and reuse status remain unverified; no claim of CC0 or independent frame authentication."
+      }
+    },
+    "cover_manifest": "covers-manifest.json",
+    "scene_manifest": "scene-media.json"
+  }
+}

@@ -1,0 +1,52 @@
+@font-face{font-family:Archive Terminal;src:url('/fonts/VT323-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+:root{--terminal:'Archive Terminal',monospace}
+.map-frame{background-image:linear-gradient(#ddddd6 1px,transparent 1px),linear-gradient(90deg,#ddddd6 1px,transparent 1px),linear-gradient(#ecece8 1px,transparent 1px),linear-gradient(90deg,#ecece8 1px,transparent 1px)}
+.project-window{background:#d6d6d2;border:1px solid #171717;padding:2px;box-shadow:inset 1px 1px white,inset -1px -1px #6c6c65,3px 3px 0 #343630;height:auto;display:block;min-width:0}
+.window-bar{font:16px/18px var(--terminal);min-height:24px;padding:3px 5px;display:flex;align-items:center;gap:6px;background:#171717}
+.window-bar>span:last-child{min-width:0;overflow-wrap:normal}.file-number{flex:none}
+.file-icon{width:12px;height:14px;flex:none;shape-rendering:crispEdges}
+.window-body{padding:5px 6px 3px;background:#d6d6d2;box-shadow:none;display:block}
+.window-body p{font:16px/18px var(--terminal);margin:0 0 5px;min-height:0}
+.window-status{display:flex;justify-content:space-between;align-items:center;gap:5px;border-top:1px solid #8a8b81;padding-top:4px;font:16px/18px var(--terminal)}
+.window-type{font:14px/16px var(--terminal);color:#4a4c43}
+.window-link,.motion-toggle{font:16px/18px var(--terminal);background:#d6d6d2;border:1px solid #343630;box-shadow:inset 1px 1px #fff,inset -1px -1px #77796e;border-radius:0;text-decoration:none;color:#171717;min-height:28px;padding:3px 7px;white-space:nowrap}
+.window-link:active,.motion-toggle:active{box-shadow:inset 1px 1px #77796e,inset -1px -1px #fff;transform:translate(1px,1px)}
+.motion-toggle[aria-pressed=false]{box-shadow:inset 1px 1px #77796e,inset -1px -1px white}
+.project-index th{font:16px/18px var(--terminal)}
+.project-index .type-col{width:98px}.type-tag{font:14px/16px var(--terminal);border:1px solid #999c90;padding:1px 4px;background:#d6d6d2;box-shadow:inset 1px 1px #fff;color:#343630}
+.atlas-footer{font:14px/16px var(--terminal)}
+.punch-tape{padding:3px;border:1px solid #71746a;background:#d6d6d2;box-shadow:inset 1px 1px white,inset -1px -1px #8a8c81}
+.tape-caption{font:12px/14px var(--terminal);margin:0 0 3px;padding:1px 4px;color:#343630;border-bottom:1px solid #8a8b81}
+.tape-reader{height:27px;border-top:1px solid #64675c;border-left:1px solid #64675c;border-bottom:1px solid white;border-right:1px solid white;background:#fafaf7}
+.tape-number{font:12px var(--terminal)}
+@media(min-width:1151px){
+  .islands{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(20,minmax(0,1fr));gap:0;align-items:stretch}
+  .island{width:auto;max-width:none;height:auto;min-height:0;margin:0;padding:0;display:grid;grid-template-rows:minmax(90px,1fr) auto;transform:none!important}
+  .island-0{grid-column:2/7;grid-row:1/9}.island-1{grid-column:8/13;grid-row:3/11}
+  .island-2{grid-column:1/6;grid-row:10/19}.island-3{grid-column:7/12;grid-row:12/21}
+  .island-entry{min-height:0;height:100%}
+  .illustration-region{width:90%;height:100%;max-width:280px;margin:0 auto;min-height:0}
+  .island-1 .illustration-region{width:80%;margin-right:0}.island-2 .illustration-region{width:88%;margin-left:0}.island-3 .illustration-region{width:79%;margin-left:6%}
+  .project-window{width:min(320px,100%);margin:0;justify-self:start;align-self:end}
+  .island-0 .project-window{justify-self:end;width:min(320px,100%)}
+  .island-1 .project-window{justify-self:end;width:min(290px,100%)}
+  .island-2 .project-window{width:min(280px,100%)}
+  .island-3 .project-window{margin-left:12px;width:min(305px,calc(100% - 12px))}
+  .island-coord{font-size:7px;left:0;top:18%}
+  .map-frame{padding-top:78px;padding-bottom:30px}
+}
+@media(min-width:761px) and (max-width:1150px){
+  .islands{display:flex;gap:32px;flex-direction:column}.island{width:100%;max-width:none;transform:none!important}
+  .project-window{max-width:320px;margin:6px auto 0}
+}
+@media(min-width:1151px) and (max-height:800px){
+  .island-2 .illustration-region .device,.island-3 .illustration-region .device{max-height:128px}
+}
+@media(max-width:760px){
+  .window-bar{font:16px/18px var(--terminal)}.window-body p{font:16px/18px var(--terminal)}
+  .window-link{font:16px/18px var(--terminal);min-height:40px}
+  .project-window{width:min(320px,100%);margin-top:6px}
+  .atlas-footer{font:14px/16px var(--terminal);flex-wrap:wrap}
+  .project-index th{font-size:16px}.project-index .type-col{width:98px}
+  .type-tag{font-size:14px}.window-status{gap:4px}
+}

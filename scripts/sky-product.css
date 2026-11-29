@@ -1,0 +1,14 @@
+/* Shared-sky product shell. Loaded after existing product CSS. */
+.sky-product{height:100svh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.sky-product>header{flex:none;height:auto;min-height:54px;width:100%;padding:max(4px,env(safe-area-inset-top)) 12px 4px;gap:8px}
+.sky-product .brand{font-size:18px;letter-spacing:0;gap:6px;white-space:nowrap}.sky-product .brand-symbol,.sky-product .brand small{display:none}
+.sky-product>header nav{gap:0}.sky-product>header nav button{min-height:44px;padding:4px 6px;font-size:12px}
+.sky-product>main{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;max-width:1000px;width:100%;padding:0 12px max(4px,env(safe-area-inset-bottom));margin:auto}
+.sky-product .demo-banner{flex:none;margin:0;padding:4px 0;font-size:11px;line-height:1.3;border:0;max-width:none}.sky-product .demo-banner button{min-height:32px;padding:2px 6px;font-size:11px}
+.sky-product .shared-sky{flex:1;min-height:0}.sky-product .shared-sky-actions .primary{padding:8px;gap:4px;border-radius:4px}
+.sky-product .shared-sky-planet{background:none;box-shadow:none;padding:0}.sky-product .planet-body{animation:none}
+.sky-product main>footer{display:none}.sky-product .page-error{margin:4px;font-size:12px}
+.sky-product .sky-sheet-overlay{position:fixed;top:var(--dialog-top,0);height:var(--dialog-height,100svh);bottom:auto;padding:0;align-items:flex-end}
+.sky-product .sky-sheet{width:100%;max-width:660px;max-height:94%;border-radius:20px 20px 0 0;margin:0;padding:44px 20px max(20px,env(safe-area-inset-bottom))}
+.sky-product .sky-sheet .close{top:4px;right:8px}.sky-product .editor-grid{display:block}.sky-product .preview-panel{margin-top:16px}.sky-product .sky-sheet .planet-art{max-width:200px}
+@media(max-width:360px){.sky-product .brand{font-size:15px}.sky-product>header{padding-left:8px;padding-right:8px}.sky-product>main{padding-left:8px;padding-right:8px}}

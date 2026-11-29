@@ -1,0 +1,159 @@
+/* Single source of typography for Project 04. Layout and surfaces live separately. */
+.movie-project{
+  --m2s-sans:Arial,Helvetica,'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;
+  --m2s-serif:Georgia,'Times New Roman',serif;
+  --m2s-pixel:var(--terminal);
+  --m2s-mono:Consolas,'Liberation Mono',Menlo,monospace;
+  --m2s-hero:4rem;
+  --m2s-section:2rem;
+  --m2s-heading:1.25rem;
+  --m2s-body:1rem;
+  --m2s-help:.875rem;
+  --m2s-meta:.75rem;
+  --m2s-code:.875rem;
+  --m2s-subtitle:1.5rem;
+  --m2s-regular:400;
+  --m2s-emphasis:600;
+  --m2s-lh-hero:1.1;
+  --m2s-lh-section:1.2;
+  --m2s-lh-heading:1.3;
+  --m2s-lh-body:1.6;
+  --m2s-lh-label:1.4;
+  --m2s-space-1:.5rem;
+  --m2s-space-2:1rem;
+  --m2s-space-3:1.5rem;
+  --m2s-space-4:2rem;
+  --m2s-space-6:3rem;
+  --m2s-space-8:4rem;
+  --m2s-ink:#171717;
+  --m2s-muted:#595959;
+  font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-body) var(--m2s-sans);
+  letter-spacing:normal;
+  color:var(--m2s-ink);
+}
+
+/* Base roles: no em-sized descendants and no module-specific font declarations. */
+.movie-project :is(p,li,dl,dt,dd,table,caption,figcaption,legend,summary){
+  font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-body) var(--m2s-sans);
+  letter-spacing:normal;
+}
+.movie-project :is(h1,h2,h3,h4,h5){
+  font:var(--m2s-emphasis) var(--m2s-heading)/var(--m2s-lh-heading) var(--m2s-sans);
+  letter-spacing:normal;
+  margin:0 0 var(--m2s-space-2);
+}
+.movie-project p{margin:0 0 var(--m2s-space-2)}
+.movie-project :is(strong,b){font-weight:var(--m2s-emphasis)}
+.movie-project .movie-hero h1{
+  font:var(--m2s-regular) var(--m2s-hero)/var(--m2s-lh-hero) var(--m2s-sans);
+  letter-spacing:normal;
+  margin:0 0 var(--m2s-space-2);
+}
+.movie-project .movie-hero .project-summary{
+  font:italic var(--m2s-regular) var(--m2s-subtitle)/var(--m2s-lh-heading) var(--m2s-serif);
+  margin:0 0 var(--m2s-space-2);
+}
+.movie-project :is(.relationship-module h2,.results-section-header h2,.project-note h3,.formal-study h2,.cross-scene-comparison h2){
+  font:var(--m2s-regular) var(--m2s-section)/var(--m2s-lh-section) var(--m2s-serif);
+  margin:0 0 var(--m2s-space-2);
+}
+.movie-project :is(.scene-content h3,.storyboards h3,.human-panel h3,.flow-panel>h3,.model-note>h4,.movie-film,.pair-question legend,.pair-reveal>h3,.model-comparison>h3,.run-details h3,.results-run-details h5,.model-notes h3,.under-the-hood h2,.research-method h3,.implementation-explanation h3){
+  font:var(--m2s-emphasis) var(--m2s-heading)/var(--m2s-lh-heading) var(--m2s-sans);
+}
+.movie-project :is(.storyboards h3,.scene-content h3,.model-note>h4){margin:0 0 var(--m2s-space-1)}
+.movie-project :is(.human-panel h3,.flow-panel>h3){margin:0}
+.movie-project :is(.movie-deck,.scene-description,.storyboards p,.project-note p,.result-finding,.model-result-rows p,.model-comparison p,.results-run-details p,.results-run-details dl,.implementation-explanation ol,.implementation-evidence ul,.implementation-details>p){
+  font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-body) var(--m2s-sans);
+}
+.movie-project .project-note{max-width:65ch;margin:var(--m2s-space-6) 0 var(--m2s-space-4)}
+.movie-project .project-note p{margin:0 0 var(--m2s-space-2)}
+.movie-project .storyboards p{margin:0}
+.movie-project :is(.movie-kicker,.question-progress,.chart-scene-number){
+  font:var(--m2s-regular) var(--m2s-meta)/var(--m2s-lh-label) var(--m2s-pixel);
+  letter-spacing:.04em;
+  color:var(--m2s-muted);
+}
+.movie-project .movie-kicker{margin:0 0 var(--m2s-space-1)}
+.movie-project :is(.system-button,.implementation-link,.pair-options label){
+  font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-pixel);
+  letter-spacing:normal;
+}
+.movie-project .movie-window>.window-bar{
+  font:var(--m2s-regular) var(--m2s-help)/var(--m2s-lh-label) var(--m2s-pixel);
+  letter-spacing:normal;
+}
+.movie-project :is(summary,.text-results-button){
+  font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-sans);
+  letter-spacing:normal;
+  min-height:2.75rem;
+}
+.movie-project :is(.song-artist,.pair-release,.listen-pending,.pair-intro,.question-guide,.local-note,.scene-figure figcaption,.movie-source,.movie-source p,.movie-source li,.comparison-source,.curator-note p,.cohort-stats,.results-legend,.flow-legend,.vote-dimension h4>span,.model-mark,.other-votes>div,.model-run-meta,.model-run-meta time,.no-audio,.results-data-table caption,.agreement-table caption,.results-limitations p,.results-limitations li,.consensus-note,.implementation-source,.implementation-access,.copy-feedback,.case-status span,.case-status strong,.earlier-study-status,.project-top,.project-bottom,.pipeline-status,.pipeline-caption,.pipeline-song-artist,.pipeline-rank-label small,.pipeline-table-scroll caption){
+  font:var(--m2s-regular) var(--m2s-help)/var(--m2s-lh-label) var(--m2s-sans);
+  letter-spacing:normal;
+  color:var(--m2s-muted);
+}
+.movie-project :is(.case-status strong,.vote-dimension h4,.model-result-rows h5,.model-choices h4){font-weight:var(--m2s-emphasis)}
+.movie-project :is(.vote-dimension h4,.model-result-rows h5,.model-choices h4,.model-choices strong,.visitor-choices strong){
+  font-family:var(--m2s-sans);
+  font-size:var(--m2s-body);
+  line-height:var(--m2s-lh-label);
+}
+.movie-project :is(.model-result-rows h5,.model-choices h4){margin:0 0 var(--m2s-space-1)}
+.movie-project .vote-dimension h4{margin:0 0 var(--m2s-space-1);flex-wrap:wrap}
+.movie-project .vote-label{
+  font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-sans);
+  flex-wrap:wrap;
+}
+.movie-project :is(.vote-label strong,.agreement-table td strong){
+  font:var(--m2s-emphasis) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-sans);
+  font-variant-numeric:tabular-nums;
+}
+.movie-project .state-symbol{font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-sans)}
+.movie-project .flow-state-labels{font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-sans)}
+.movie-project :is(.flow-axis,.visitor-choices span){font:var(--m2s-emphasis) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-sans)}
+.movie-project :is(.method-branches span,.method-branches p,.method-branches strong,.method-output,.implementation-excerpt figcaption){
+  font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-sans);
+}
+.movie-project .method-branches strong{font-weight:var(--m2s-emphasis)}
+.movie-project :is(pre,code){
+  font:var(--m2s-regular) var(--m2s-code)/var(--m2s-lh-body) var(--m2s-mono);
+  letter-spacing:normal;
+}
+.movie-project :is(.syntax-keyword,.syntax-number){font-weight:var(--m2s-emphasis)}
+.movie-project .syntax-comment{font-style:italic}
+
+/* The Two Records row has a compact title role; it is not a card heading. */
+.movie-project .songs-window .pair-song-copy h3{font:var(--m2s-emphasis) var(--m2s-body)/var(--m2s-lh-heading) var(--m2s-sans)}
+.movie-project .songs-window .pair-song-copy .song-artist{font:var(--m2s-regular) var(--m2s-help)/var(--m2s-lh-label) var(--m2s-sans)}
+.movie-project .songs-window .pair-letter{font:var(--m2s-regular) var(--m2s-meta)/var(--m2s-lh-label) var(--m2s-pixel)}
+
+/* Tables scroll within their own container. Ordinary words never break mid-letter. */
+.movie-project :is(.results-data-table,.agreement-table-wrap,.cross-scene-table-wrap){max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.movie-project :is(.results-data-table table,.agreement-table,.cross-scene-comparison table){
+  table-layout:auto;
+  min-width:30rem;
+  font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-sans);
+  font-variant-numeric:tabular-nums;
+}
+.movie-project :is(th,td){font:inherit;word-break:normal;overflow-wrap:normal}
+.movie-project thead th{font-weight:var(--m2s-emphasis)}
+.movie-project .results-data-table thead th{white-space:nowrap}
+.movie-project .results-data-table table :is(th,td):first-child{min-width:6rem}
+
+@media(max-width:650px){
+  .movie-project{--m2s-hero:2.5rem;--m2s-section:1.75rem;--m2s-subtitle:1.25rem}
+}
+
+/* Only compact pieces stay together. Open tables/code and whole result areas may split. */
+@media print{
+  .movie-project :is(.movie-results,.movie-results>section,.results-panel-grid,.human-panel,.flow-panel,.model-note,.research-method,.implementation-excerpt,.results-data-table,.project-note){break-inside:auto}
+  .movie-project .movie-results .results-panel-grid{display:block}
+  .movie-project .human-panel:has(.vote-dimension){display:block;grid-row:auto}
+  .movie-project :is(.human-panel,.flow-panel,.model-note){margin-bottom:var(--m2s-space-3)}
+  .movie-project :is(.vote-dimension,.choice-flow,.storyboards article){break-inside:avoid}
+  .movie-project :is(.results-data-table,.agreement-table-wrap,.cross-scene-table-wrap){overflow:visible;max-width:none}
+  .movie-project :is(.results-data-table table,.agreement-table,.cross-scene-comparison table){min-width:0;table-layout:auto;break-inside:auto}
+  .movie-project thead{display:table-header-group}
+  .movie-project tr{break-inside:avoid}
+  .movie-project .results-data-table thead th{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+}

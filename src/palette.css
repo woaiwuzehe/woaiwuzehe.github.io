@@ -1,0 +1,11 @@
+/* Solid surface colors only; layout, artwork and workstation controls stay intact. */
+:root{background-color:#fff}
+body,.atlas,.sidebar,.map,.map-toolbar,.atlas-footer{background-color:#fff}
+.map-frame{
+  background-color:#fff;
+  background-image:linear-gradient(#ddddd6 1px,transparent 1px),linear-gradient(90deg,#ddddd6 1px,transparent 1px),linear-gradient(#ecece8 1px,transparent 1px),linear-gradient(90deg,#ecece8 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+}
+.map-title,.map-title h2,.map-title p,.halftone-terrain,.feedback-loop{background-color:transparent}
+.terrain{fill:none;stroke:#d3d5cf}
+.feedback-route{stroke:#b9bcb1}

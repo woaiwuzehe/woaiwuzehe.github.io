@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "year": null,
+  "cases": [
+    {
+      "id": "dev-1003-align",
+      "label": "Alignment",
+      "request": "Align the top edge of efea38 with the top edge of eb850a.",
+      "kind": "model",
+      "source_label": "Direct smoke adapter · NF4",
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "precision": "NF4",
+      "run_source": "artifacts/stage-3/v2/smoke-eval/adapter/dev-1003-align/round-1/result.json",
+      "operations": {
+        "status": "edited",
+        "operations": [
+          {
+            "op": "set_attribute",
+            "element_id": "efea38",
+            "attribute": "y",
+            "value": 43
+          }
+        ]
+      },
+      "success": true,
+      "protected_changes": [],
+      "assets": {
+        "before_svg": "dev-1003-align-before-svg.svg",
+        "after_svg": "dev-1003-align-after-svg.svg",
+        "before_png": "dev-1003-align-before-png.png",
+        "after_png": "dev-1003-align-after-png.png"
+      }
+    },
+    {
+      "id": "dev-1004-spacing",
+      "label": "Edge spacing",
+      "request": "Move ed79da to the right of e3671d with a horizontal edge-to-edge gap of 9.",
+      "kind": "reference",
+      "source_label": "Reference solution",
+      "model": null,
+      "precision": null,
+      "run_source": "artifacts/dev/dev-1004-spacing/report.json",
+      "operations": {
+        "status": "edited",
+        "operations": [
+          {
+            "op": "set_attribute",
+            "element_id": "ed79da",
+            "attribute": "x",
+            "value": 163
+          }
+        ]
+      },
+      "success": true,
+      "protected_changes": [],
+      "assets": {
+        "before_svg": "dev-1004-spacing-before-svg.svg",
+        "after_svg": "dev-1004-spacing-after-svg.svg",
+        "before_png": "dev-1004-spacing-before-png.png",
+        "after_png": "dev-1004-spacing-after-png.png"
+      }
+    },
+    {
+      "id": "dev-1005-overlap",
+      "label": "Overlap repair",
+      "request": "Remove the overlap between ef75a3 and ecc5c0 by moving ef75a3 horizontally. Edge contact is allowed.",
+      "kind": "model",
+      "source_label": "Direct smoke adapter · NF4",
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "precision": "NF4",
+      "run_source": "artifacts/stage-3/v2/smoke-eval/adapter/dev-1005-overlap/round-1/result.json",
+      "operations": {
+        "status": "edited",
+        "operations": [
+          {
+            "op": "translate",
+            "element_id": "ef75a3",
+            "dx": 100,
+            "dy": 0
+          }
+        ]
+      },
+      "success": true,
+      "protected_changes": [],
+      "assets": {
+        "before_svg": "dev-1005-overlap-before-svg.svg",
+        "after_svg": "dev-1005-overlap-after-svg.svg",
+        "before_png": "dev-1005-overlap-before-png.png",
+        "after_png": "dev-1005-overlap-after-png.png"
+      }
+    },
+    {
+      "id": "dev-1007-compound",
+      "label": "Compound edit",
+      "request": "Align the top of e107f6 to e591b4 and recolor e107f6 to #e29c28.",
+      "kind": "reference",
+      "source_label": "Reference solution",
+      "model": null,
+      "precision": null,
+      "run_source": "artifacts/dev/dev-1007-compound/report.json",
+      "operations": {
+        "status": "edited",
+        "operations": [
+          {
+            "op": "set_attribute",
+            "element_id": "e107f6",
+            "attribute": "y",
+            "value": 48
+          },
+          {
+            "op": "set_attribute",
+            "element_id": "e107f6",
+            "attribute": "fill",
+            "value": "#e29c28"
+          }
+        ]
+      },
+      "success": true,
+      "protected_changes": [],
+      "assets": {
+        "before_svg": "dev-1007-compound-before-svg.svg",
+        "after_svg": "dev-1007-compound-after-svg.svg",
+        "before_png": "dev-1007-compound-before-png.png",
+        "after_png": "dev-1007-compound-after-png.png"
+      }
+    }
+  ],
+  "baseline": [
+    {
+      "method": "Basic",
+      "cases": 20,
+      "strict_json": 0,
+      "fence_success": 12,
+      "final_success": 12
+    },
+    {
+      "method": "Optimized",
+      "cases": 20,
+      "strict_json": 0,
+      "fence_success": 12,
+      "final_success": 12
+    }
+  ],
+  "smoke": [
+    {
+      "method": "NF4 base",
+      "cases": 6,
+      "strict_json": 0,
+      "success": 2
+    },
+    {
+      "method": "Direct smoke adapter",
+      "cases": 6,
+      "strict_json": 6,
+      "success": 4
+    }
+  ],
+  "stage4": {
+    "status": "In progress",
+    "direct_training_complete": true,
+    "direct_optimizer_steps": 125,
+    "direct_input_tokens": 617026,
+    "direct_supervised_tokens": 34743,
+    "mixed_completion_verified": false,
+    "mixed_optimizer_steps": null,
+    "checkpoint_selection": "Not completed in the reviewed report",
+    "held_out_evaluation": "Not completed in the reviewed report",
+    "human_review": "No submitted records in the reviewed report"
+  },
+  "sources": {
+    "artifacts/dev/cases.json": "8767ed263f0a2e504508b1842187eda94b0e2f731a32c9ebfec4032f04f19c15",
+    "artifacts/stage-3/v2/smoke-eval/results.jsonl": "76d8b25b02b58dca3fcd5d1de550396dde937bb1094244eecb668aec2cc30c50",
+    "artifacts/stage-3/v2/smoke/run-config.json": "242c590d39b83c705c3c7f90817e69105c1fd140efce925191394cab74b4030a",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1003-align/round-1/parsed.json": "33915bc0ad1ab0b20465a7b347afaa44059a8ed8e492348583887ccddbf1757f",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1003-align/round-1/input.svg": "5d539265b344148fa804a23c72c5fe560e0cd2272176c597383952d59f191d2a",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1003-align/round-1/output.svg": "88d3ae7826aee404ae25342a56ebcdb116aa5cd6643c79d52559d43cb3861c4c",
+    "artifacts/dev/dev-1003-align/before.png": "06e8be4756d5727f7e9d9f58376846f4e0e6e58202a0b24c39169a59140833d1",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1003-align/round-1/output.png": "44af460d3b48ea5ef390ef54f1194a86737a5c352e76d4bc4d989250c9c6f23b",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1003-align/round-1/result.json": "780c72bb748ffe47b6043be3870cf0236c8cc89340bfd0dcf4da1c652ae0d4f3",
+    "artifacts/dev/dev-1004-spacing/operations.json": "7f95b4d7190707f5dc9a9746cec643b5c8d31f8e49a4d47dd79cb1569f51a32b",
+    "artifacts/dev/dev-1004-spacing/report.json": "3e4dd1aa14925b8c734b300fd053118a885488100786d10f03d59eee01ff5a51",
+    "artifacts/dev/dev-1004-spacing/before.svg": "f34a16b7537a3f91b81cde98d48088638d90632a7a2b55fda6633daa1f614729",
+    "artifacts/dev/dev-1004-spacing/after.svg": "af6037360033cad25f0fcd38de99c657ecc89c6fece5ce0655009060b199583c",
+    "artifacts/dev/dev-1004-spacing/before.png": "d667f7bee5bc6ffc4ef5dba8c09ff3ad4ae1c5c84fda860edee039b56391b4e8",
+    "artifacts/dev/dev-1004-spacing/after.png": "fc5b44c75cfae50e605b54b3f4005b67cbc1d2f402a3ab0a1b06beb76e913a1d",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1005-overlap/round-1/parsed.json": "96367cea38007036153736b93afc5f3900a6c83e88c844c843644e74bb0acd7c",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1005-overlap/round-1/input.svg": "063cc50628ae96b6c354f45608e7f50ae63cb6570c993c7dfcc623d6a498f73b",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1005-overlap/round-1/output.svg": "8e6026bdc16847d04a9eafa0fa2bd614179d54311272d0182c842af6b0f2bf10",
+    "artifacts/dev/dev-1005-overlap/before.png": "03d192f6fae7187142839bcd906d46e7692740bb30544a4880767a95dd3ce569",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1005-overlap/round-1/output.png": "fb9e494d7dd6f417497b73f566dff3cd460e0c1f16f29158219f98f211658ed1",
+    "artifacts/stage-3/v2/smoke-eval/adapter/dev-1005-overlap/round-1/result.json": "373528aa102b23555b8c66743a77026c7569a6633a086cbb75ea882b9d848741",
+    "artifacts/dev/dev-1007-compound/operations.json": "ad4accf9c24a292b8d36e6ce0ed84f045cadaa4882bdaf1016405cdebdbf55b3",
+    "artifacts/dev/dev-1007-compound/report.json": "ed3f292ba37b0a7b01645ce828341b5a3a6dce45c58a70013e7e26f34f1baa4e",
+    "artifacts/dev/dev-1007-compound/before.svg": "764172563055fc893bad12280a3b93357209e6f4ed8444a47c04225a485be7ff",
+    "artifacts/dev/dev-1007-compound/after.svg": "6cb862921ee9e28bd7ff22b22f5a33eb930203a15b5f5a317bdadfcdd57371cd",
+    "artifacts/dev/dev-1007-compound/before.png": "c374f24f2dccd77b99d203b6930382ff6be8c41b75946abaf281712258c66a95",
+    "artifacts/dev/dev-1007-compound/after.png": "4597ef81c78c7163500cb40b02f61a5a0890a3f6ed9173b7771091258a6d5d0b",
+    "artifacts/stage-2/summary.json": "089655d5972aad5a2f18a6df283d96f0d4ddcc1c6b0ab6e2843e730f50273896",
+    "artifacts/stage-2-fence/summary.json": "4f7d46a9b4fc1898108cc7c72ec1ccd6a564fa711dcf6440b676199c66dd6471",
+    "artifacts/stage-3/v2/smoke-eval/summary.json": "c07bce7c8b71e53b169a64661e3aa16386a41ff2d48a91a49865dcf2cd02f9a0",
+    "artifacts/stage-4/training/direct/metrics.json": "fa86e4b1ec03f6cf8187ca6093eaf4e9a6100fdafa8cc61246f721ee89866aee",
+    "reports/stage-2.md": "8d18b327c4f35cf86c2bc44c3a61d859ff96c28af8bb0b515281747458dc6418",
+    "reports/stage-3.md": "402e739383b731a16a10ac9f3c1405f26e497374b6437bc7bcd57a6cc2e7b195",
+    "reports/stage-4.md": "9993142431b4c3ba0051d7712a4e2719581ba621eeba3ab4cbc8bb7ae862ebb0"
+  },
+  "note": "Only selected public case assets and aggregate metrics. No weights, training datasets or human review records. SVG code and text are model inputs; images are previews, not model inputs."
+}

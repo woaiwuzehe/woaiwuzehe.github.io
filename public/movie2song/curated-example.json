@@ -1,0 +1,11 @@
+{
+  "id": "turning-down-the-role-curated-v1",
+  "scene_id": "sentimental-value-2025--turning-down-the-role",
+  "label": "Curated example",
+  "source": "Song pair selected by the portfolio owner for this interactive example; not selected by a model and not part of the formal blind pilot.",
+  "songs": [
+    { "song_id": "fujii-kaze-kaerou", "title": "帰ろう", "artist": "Fujii Kaze" },
+    { "song_id": "harry-styles-as-it-was", "title": "As It Was", "artist": "Harry Styles" }
+  ],
+  "afterword": "Both songs can be read through accepting change. In this curated example, 帰ろう feels restrained, while As It Was feels brisk. That contrast invites a choice; it is not an answer key or a model finding."
+}

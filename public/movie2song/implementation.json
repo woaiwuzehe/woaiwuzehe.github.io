@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/woaiwuzehe/movie2song",
+  "repository_private": true,
+  "remote_commit": "9c01f812c911044f3aa61a622627d5804ea2797f",
+  "local_commit": "9c01f812c911044f3aa61a622627d5804ea2797f",
+  "remote_verified": true,
+  "tracked_source_matches_commit": true,
+  "verification": "Authenticated GitHub Contents API; remote blob efa494b611f6c6714ae1d8cb69fd28ea1218463c matched pinned commit",
+  "implementation_url": "https://github.com/woaiwuzehe/movie2song/blob/9c01f812c911044f3aa61a622627d5804ea2797f/movie2song/curated_evaluation.py#L41-L47",
+  "distinction": "The ML repository supplies mapping, validity and the original strict consensus metric. Exploratory paired agreement is exported by the homepage script, not implemented in that ML commit.",
+  "snippets": [
+    {
+      "title": "Exploratory paired agreement",
+      "path": "scripts/export-movie2song-research.py",
+      "function": "Module-level paired export block (no standalone function)",
+      "version": "Homepage exporter · SHA-256 3e21a24a36664f629f948b4a1b098525f0b751468fc39719aba4288d41ba7450",
+      "start_line": 83,
+      "end_line": 97,
+      "code": "    transitions = None\n    joint = None\n    if rows is not None:\n        paired = Counter()\n        matching = denominator = 0\n        for person in people:\n            a = next(r for r in rows if r['annotator']==person and r['scene_id']==sid and r['dimension']=='story')\n            b = next(r for r in rows if r['annotator']==person and r['scene_id']==sid and r['dimension']=='feeling')\n            story, feeling = classify(a), classify(b)\n            paired[story,feeling] += 1\n            if story in song_ids and feeling in song_ids:\n                denominator += 1\n                matching += int(story==results[sid].get('story',{}).get('choice') and feeling==results[sid].get('feeling',{}).get('choice'))\n        transitions = [dict(story=a,feeling=b,count=count) for (a,b),count in sorted(paired.items())]\n        joint = dict(matching=matching,denominator=denominator)",
+      "code_sha256": "05b8cfb6a805c38e94f922fe29e6cfb3f9331101e6ee2129cbe9f493858aa25a"
+    },
+    {
+      "title": "Fixed survey letters → song IDs",
+      "path": "movie2song/curated_evaluation.py",
+      "function": "answer",
+      "version": "9c01f812c911044f3aa61a622627d5804ea2797f",
+      "start_line": 41,
+      "end_line": 47,
+      "code": "def answer(value):\n    value=value.strip()\n    if value=='A':return CURATED_PAIR[0]\n    if value=='B':return CURATED_PAIR[1]\n    if value in {'一样合适','Equally fitting'}:return EQUAL\n    if value in {'','无法判断'}:return None\n    raise ValueError(f'Unexpected annotation choice: {value!r}')",
+      "code_sha256": "35d50e8806ce2ed7daffc4ad698ef45ddd43446a93aa029ca504b021c1d38f10",
+      "url": "https://github.com/woaiwuzehe/movie2song/blob/9c01f812c911044f3aa61a622627d5804ea2797f/movie2song/curated_evaluation.py#L41-L47",
+      "function_signature": "def answer(value):"
+    },
+    {
+      "title": "Human response validity",
+      "path": "movie2song/curated_evaluation.py",
+      "function": "evaluate_case_study",
+      "version": "9c01f812c911044f3aa61a622627d5804ea2797f",
+      "start_line": 99,
+      "end_line": 101,
+      "code": "            selected=[r for r in rows if r['scene_id']==scene and r['dimension']==dimension]\n            usable=[r for r in selected if r['choice'] is not None and (dimension=='story' or r['listened_both'])]\n            votes=Counter(r['choice'] for r in usable)",
+      "code_sha256": "634eb989d1cb63fabf2891c7cc98dbd1d93980b5941dcc56b5bddcb7d05a60fb",
+      "url": "https://github.com/woaiwuzehe/movie2song/blob/9c01f812c911044f3aa61a622627d5804ea2797f/movie2song/curated_evaluation.py#L99-L101",
+      "function_signature": "def evaluate_case_study(rows,sources,results,output):"
+    }
+  ],
+  "pipeline": {
+    "source_url": "https://github.com/woaiwuzehe/movie2song",
+    "published": false,
+    "source_sha256": "648695220daee814427b22a2e8054e424d63e9b34919f6237259d1594aef78fd",
+    "note": "The bounded runner is a local, unpushed ML change. The original Engine validation is in the verified remote commit. No new model request is made to display this code.",
+    "snippets": [
+      {
+        "title": "Rewrite → retrieve → rerank",
+        "path": "movie2song/pipeline.py",
+        "function": "run_pipeline",
+        "function_signature": "def run_pipeline(data='data/modern', output='artifacts/pipeline/live', live=True, retrieve_k=8, final_k=3,\n                 cache='.cache/embeddings', client=None, movie_id=MOVIE):",
+        "version": "Local ML source · SHA-256 648695220daee814427b22a2e8054e424d63e9b34919f6237259d1594aef78fd",
+        "location": "ml-local",
+        "published": false,
+        "start_line": 133,
+        "end_line": 148,
+        "code": "            rewrite=engine.rewrite(scene,mode)\n            row['rewrite']=rewrite.model_dump();row['query']=mode_instructions(mode,'song_descriptions')+'\\n'+rewrite.search_query\n            row['stages'][stage].update(engine.saved.get('Rewrite',{}) if live else dict(status='success',model=None))\n            row['stages'][stage]['method']='LLM retrieval-query rewrite' if live else 'identity query (offline preset)'\n            write(target,bundle)\n            stage='retrieve';row['stages'][stage].update(execution='live' if live else 'offline',method='cosine similarity',model=embedding,score_definition='Cosine similarity of query and mode-selected description vectors; not a probability.',tie_break='Stable source catalog order for equal cosine scores')\n            engine.events.clear()\n            if mode not in matrices: matrices[mode]=engine.embed([representation_text(s,mode,'song_descriptions') for s in songs])\n            query=engine.embed([row['query']])[0];matrix=matrices[mode]\n            scores=matrix@query/np.maximum(np.linalg.norm(matrix,axis=1)*np.linalg.norm(query),1e-12)\n            ordered=cosine_order(matrix,query,ids)[:retrieve_k]\n            row['retrieved']=[dict(song_id=sid,rank=i+1,score=float(scores[ids.index(sid)]),tied=any(np.isclose(scores[ids.index(sid)],scores[ids.index(other)],rtol=0,atol=1e-12) for other in ordered if other!=sid)) for i,sid in enumerate(ordered)]\n            row['stages'][stage].update(status='success',embedding_events=list(engine.events),candidate_count=len(ordered))\n            write(target,bundle)\n            stage='rerank';row['stages'][stage].update(execution='live' if live else 'offline',method='LLM full-permutation rerank' if live else 'lexical overlap rerank',model=model,score_definition=None if live else 'Count of shared content terms after existing stop-word filtering; not a probability.',tie_break=None if live else 'Equal lexical scores retain retrieval order')\n            ranking=engine.rerank(scene,mode,ordered,songs);reasons={r.song_id:r.reason for r in ranking.top5_reasons}",
+        "code_sha256": "7091339966b38cb5ccf91e6c4fd84569dd9bf06848ce6a6e0a4464dd7e386a07"
+      },
+      {
+        "title": "Candidate IDs stay an exact permutation",
+        "path": "movie2song/core.py",
+        "function": "Ranking.check",
+        "function_signature": "def check(self, candidates):",
+        "version": "9c01f812c911044f3aa61a622627d5804ea2797f",
+        "start_line": 92,
+        "end_line": 100,
+        "code": "    def check(self, candidates):\n        if len(self.song_ids) != len(candidates) or set(self.song_ids) != set(candidates) or len(set(self.song_ids)) != len(self.song_ids):\n            raise ValueError('Ranking must be an exact permutation of candidate IDs')\n        reason_ids = [r.song_id for r in self.top5_reasons]\n        if len(reason_ids) != min(5, len(candidates)) or set(reason_ids) != set(self.song_ids[:5]):\n            raise ValueError('Reasons must cover exactly the Top 5')\n        if any(not r.reason.strip() for r in self.top5_reasons):\n            raise ValueError('Empty ranking reason')\n        return self",
+        "code_sha256": "4dd76891f3d52d57377c9c505bb2de741d0dcbd60f7ef1bb08432f5114a88ae5",
+        "published": true,
+        "url": "https://github.com/woaiwuzehe/movie2song/blob/9c01f812c911044f3aa61a622627d5804ea2797f/movie2song/core.py#L92-L100"
+      }
+    ]
+  }
+}

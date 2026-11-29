@@ -1,0 +1,47 @@
+.personal-bio{font:19px/1.4 Arial,Helvetica,sans-serif;white-space:pre-line;margin:16px 0 0;color:#252622}
+.intro{margin-bottom:20px}
+.map-title h2{font-size:52px}.map-title{gap:18px}
+.map-title p{font-size:10px;white-space:normal;max-width:200px}
+.map-toolbar{justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.map-toolbar .motion-toggle{margin:0}
+.system-button{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:3px 9px;font:16px/20px var(--terminal);background:#d6d6d2;color:#171717;border:1px solid #343630;box-shadow:inset 1px 1px #fff,inset -1px -1px #77796e;border-radius:0;text-decoration:none;cursor:pointer}
+.system-button:hover{color:var(--pink);border-color:var(--pink)}
+.system-button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.system-button:active{box-shadow:inset 1px 1px #77796e,inset -1px -1px #fff;transform:translate(1px,1px)}
+.motion-paused .device{transform:none!important;transition:none!important}
+/* Apply interaction feedback to the SVG as a whole, including replacement devices. */
+@media(prefers-reduced-motion:no-preference){
+  .atlas.motion-running .island.highlight .device{transform:translateY(-5px)}
+  .atlas.motion-running .island-entry:active .device{transform:translateY(-2px) scale(.985);transition-duration:.1s}
+}
+.personal-dialog{width:min(620px,calc(100vw - 32px));max-width:620px;max-height:calc(100dvh - 32px);padding:3px;border:1px solid #171717;background:#d6d6d2;box-shadow:inset 1px 1px white,inset -1px -1px #77796e,3px 3px #343630;overflow:visible}
+.personal-dialog::backdrop{background:rgb(0 0 0 / .22);backdrop-filter:none}
+.personal-dialog-shell{display:flex;flex-direction:column;max-height:calc(100dvh - 40px);min-height:0}
+.personal-dialog-bar{display:flex;align-items:center;justify-content:space-between;background:#171717;color:#fff;font:18px/22px var(--terminal);padding:3px 5px 3px 9px;gap:15px;flex:none}
+.dialog-close{padding:0 6px;min-height:26px;font-size:22px;line-height:22px}
+.personal-dialog-body{overflow-y:auto;overscroll-behavior:contain;padding:24px;min-height:0;font:16px/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+.personal-dialog-body h2{font-size:30px;font-weight:500;margin:0 0 22px;letter-spacing:-.8px}
+.personal-dialog-body h3{font-size:19px;font-weight:500;margin:26px 0 10px}
+.personal-dialog-body p{margin:8px 0}.personal-dialog-body a:not(.system-button){text-decoration:underline;text-underline-offset:3px}
+.missing-info{color:#65675d}.contact-list{margin:0}.contact-list>div{padding:14px 0;border-top:1px solid #a6a89c}
+.contact-list dt{font:18px var(--terminal);margin-bottom:6px}.contact-list dd{margin:0;font-size:15px}.contact-list .system-button{margin:8px 0 0 14px}
+.copy-feedback{min-height:24px;font-size:14px;color:var(--pink)}.pdf-actions{display:flex;gap:12px;flex-wrap:wrap}
+.resume-entry h4{margin:15px 0 5px}.resume-entry p{margin:4px 0}
+@media(min-width:1151px){.atlas{height:auto;min-height:100svh;grid-template-rows:minmax(770px,1fr) auto}.map{height:calc(100svh - 40px);min-height:700px;align-self:start}.map-title h2{font-size:52px}.sidebar-bottom{padding-top:8px}.punch-tape{margin-top:10px}}
+@media(min-width:1151px) and (max-height:800px){.intro{margin-top:10px;margin-bottom:12px}.personal-bio{margin-top:12px}.sidebar{padding-top:16px}.mini-axis{height:22px}}
+@media(max-width:760px){.personal-bio{font-size:19px;line-height:1.5}.map-toolbar{justify-content:flex-end;gap:7px}.map-toolbar .system-button{min-height:38px}.map-title h2{font-size:42px}.map-title p{max-width:none}.map-frame{padding-top:135px}.personal-dialog-body{padding:19px}.contact-list .system-button{display:flex;margin-left:0;width:max-content}}
+@media(max-width:360px){.map-title h2{font-size:37px}.map-toolbar{gap:5px}.system-button{padding-left:7px;padding-right:7px}}
+@media(pointer:fine) and (hover:hover){
+  html,body,.atlas{cursor:url('/cursors/arrow.svg') 1 1,auto}
+  a,button,.system-button,.window-link,.motion-toggle{cursor:url('/cursors/hand.svg') 7 1,pointer}
+  p,h1,h2,h3,h4,dt,dd,.personal-bio,.window-bar,.window-type{cursor:text}
+}
+/* An explicit On selection may override the initial reduced-motion default. */
+@media(prefers-reduced-motion:reduce){
+  .atlas.motion-running .loop-dot{animation:feedback-orbit 18s linear infinite!important}
+  .atlas.motion-running .feedback-loop.has-selection .loop-dot{animation-play-state:paused!important}
+  .atlas.motion-running .signal-dot{animation:feedback-orbit .9s ease-out 1 both!important}
+  .atlas.motion-running .tape-head.reading{animation:read-column .8s steps(1,end) 1!important}
+}
+@media(max-width:760px){.atlas.motion-running .loop-dot,.atlas.motion-running .signal-dot{animation:none!important}}
+.atlas .feedback-loop.has-selection .loop-dot{animation-play-state:paused!important}

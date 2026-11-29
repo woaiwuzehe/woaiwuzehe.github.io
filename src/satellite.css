@@ -1,0 +1,14 @@
+.orbit-launch{position:relative;display:inline;font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0;vertical-align:baseline}
+.orbit-launch:hover,.orbit-launch:focus-visible{color:var(--pink)}
+.orbit-launch:focus-visible{outline:1px solid var(--pink);outline-offset:3px}
+.orbit-launch::after{content:'';position:absolute;left:calc(100% + 5px);top:5px;width:9px;height:9px;background:var(--pink);clip-path:polygon(33% 0,66% 0,66% 33%,100% 33%,100% 66%,66% 66%,66% 100%,33% 100%,33% 66%,0 66%,0 33%,33% 33%);opacity:0;pointer-events:none}
+.orbit-launch:hover::after,.orbit-launch:focus-visible::after{opacity:1}
+.orbit-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.satellite-guide{position:absolute;width:0;height:0;pointer-events:none;visibility:hidden}
+.satellite{position:absolute;z-index:5;width:44px;height:44px;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;border:0;border-radius:0;background:transparent;color:#171717;touch-action:manipulation}
+.satellite:focus-visible,.satellite-highlight{outline:1px solid var(--pink);outline-offset:0}
+.satellite-hint{position:absolute;top:100%;right:0;width:max-content;max-width:120px;font:14px/18px var(--terminal);color:#333;background:#fff;padding:1px 4px;border:1px solid #777;opacity:0;pointer-events:none}
+.satellite:hover .satellite-hint,.satellite:focus .satellite-hint,.satellite-hint.always-visible{opacity:1}
+.transmission-body{font:20px/1.4 var(--terminal);margin:0!important}
+.personal-dialog.transmission-dialog{max-width:360px}
+@media(pointer:fine) and (hover:hover){.orbit-launch,.satellite{cursor:url('/cursors/hand.svg') 7 1,pointer}}

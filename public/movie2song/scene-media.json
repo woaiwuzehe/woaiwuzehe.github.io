@@ -1,0 +1,18 @@
+{
+  "sentimental-value-2025--turning-down-the-role": {
+    "path": "sentimental-value-2025--back-on-set.svg.png",
+    "label": "Restaurant frame · supplied image",
+    "verification_status": "User-identified restaurant frame; exact film timestamp not independently verified.",
+    "source": "User-supplied local PNG; a single landscape frame, not a two-panel collage. No lower panel is present to crop.",
+    "source_url": null,
+    "usage_status": "Selected by the portfolio owner for both development and production. Original frame source, timestamp and reuse permission have not been independently established."
+  },
+  "sentimental-value-2025--back-on-set": {
+    "path": "sentimental-value-2025--turning-down-the-role.png",
+    "label": "Corridor frame · exact scene unverified",
+    "verification_status": "The editor interview confirms the ending soundstage sequence, but does not authenticate this exact corridor frame as the ending. Unverified.",
+    "source": "User-supplied local PNG. The visible corridor and blue backdrop are consistent with the request, but are not proof of scene identity.",
+    "source_url": "https://www.filmindependent.org/blog/sculpting-the-emotional-scaffolding-of-generational-trauma-with-sentimental-value-editor-olivier-bugge-coutte/",
+    "usage_status": "Selected by the portfolio owner for both development and production. Exact scene identity and reuse status remain unverified; no claim of CC0 or independent frame authentication."
+  }
+}
