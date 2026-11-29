@@ -24,6 +24,8 @@ import { profile } from './profile';
 import { Movie2Song } from './Movie2Song';
 import { LittleOrbits } from './LittleOrbits';
 import { DesignRepair } from './DesignRepair';
+import { GoalMode } from './GoalMode';
+import { MobileConstellation } from './MobileConstellation';
 import { currentRoute, siteUrl } from './site-paths';
 
 const SCROLL = 'atlas-scroll';
@@ -54,7 +56,8 @@ function Atlas() {
   useEffect(() => () => clearTimeout(leaveTimer.current), []);
   const [hover, setHover] = useState<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
-  const active = hover ?? focus;
+  const [mobileActive,setMobileActive]=useState<number|null>(null);
+  const active = mobileActive ?? hover ?? focus;
   const interaction = (i: number) => ({
     onMouseEnter: () => { clearTimeout(leaveTimer.current); setHover(i); },
     onMouseLeave: () => { clearTimeout(leaveTimer.current); leaveTimer.current = setTimeout(() => setHover(null), 220); },
@@ -65,7 +68,7 @@ function Atlas() {
     <aside className="sidebar">
       <header className="profile-heading"><h1>Zeheng Wu<span>.</span></h1>{avatarMissing ? <div className="avatar-placeholder" role="img" aria-label="Pixel portrait asset pending">PORTRAIT<br />ASSET PENDING</div> : <img className="avatar" src={siteUrl(profile.avatar)} alt={profile.avatarAlt} width="150" height="150" onError={() => setAvatarMissing(true)} />}</header>
       <div className="intro">{personal.biography.map(paragraph=><p className="personal-bio" key={paragraph}>{paragraph.includes('in orbit')?<>{paragraph.slice(0,paragraph.indexOf('in orbit'))}<button type="button" className="orbit-launch" aria-describedby="orbit-launch-help" onClick={()=>setLaunch(value=>value+1)}>in orbit</button>{paragraph.slice(paragraph.indexOf('in orbit')+'in orbit'.length)}</>:paragraph}</p>)}<span className="orbit-help" id="orbit-launch-help">Launch a small satellite</span></div>
-      <nav aria-label="Project index"><table className="project-index"><colgroup><col className="date-col"/><col className="name-col"/><col className="type-col"/></colgroup><thead><tr><th scope="col">#date</th><th scope="col">#name</th><th scope="col">#type</th></tr></thead><tbody>{projects.map((p, i) => <tr key={p.slug} className={active === i ? 'highlight' : ''} {...interaction(i)}><td>{p.year || '—'}</td><td><Link id={`index-${p.slug}`} href={projectUrl(p)} className={`index-link ${active === i ? 'highlight' : ''}`} aria-describedby={`intro-${p.slug}`}>{p.title}</Link></td><td><span className={p.type ? `type-tag has-type ${p.slug==='project-01'?'research-type':''}` : 'type-tag'}>{p.type || '—'}</span></td></tr>)}</tbody></table></nav>
+      <nav aria-label="Project index"><table className="project-index"><colgroup><col className="date-col"/><col className="name-col"/><col className="type-col"/></colgroup><thead><tr><th scope="col">#date</th><th scope="col">#name</th><th scope="col">#type</th></tr></thead><tbody>{projects.map((p, i) => <tr key={p.slug} className={active === i ? 'highlight' : ''} {...interaction(i)}><td>{p.year || '—'}</td><td><Link id={`index-${p.slug}`} href={projectUrl(p)} className={`index-link ${active === i ? 'highlight' : ''}`} aria-describedby={`intro-${p.slug}`}>{p.title}</Link></td><td><span className={p.type ? `type-tag has-type ${['project-01','project-02'].includes(p.slug)?'research-type':''}` : 'type-tag'}>{p.type || '—'}</span></td></tr>)}</tbody></table></nav>
       <PunchTape active={active}/>
       <div className="sidebar-bottom"><div className="mini-axis"><svg viewBox="0 0 80 65" fill="none" stroke="currentColor" aria-hidden="true"><path d="M35 36V7m0 29L8 51m27-15 29 15M32 12l3-5 3 5M13 46l-5 5 7 0m43 0h6l-3-5" /><circle cx="35" cy="36" r="3" fill="#df0069" stroke="none" /></svg><span>ALWAYS UNDER CONSTRUCTION</span></div></div>
     </aside>
@@ -79,6 +82,7 @@ function Atlas() {
         <div className="islands">{projects.map((p, i) => <article className={`island island-${i} ${active === i ? 'highlight' : ''}`} key={p.slug} {...interaction(i)}><Link id={`island-${p.slug}`} className="island-entry" href={projectUrl(p)} aria-label={`View ${p.title}`} aria-describedby={`intro-${p.slug}`}><span className="illustration-region" role="img" aria-label={p.illustrationAlt}><span className="island-coord" aria-hidden="true">PROJECT / {projectNumber(i)} · {p.coordinate}</span><Device kind={p.illustration} /></span></Link><ArchiveWindow project={p} link={<Link className="window-link" href={projectUrl(p)}>Open project ↗</Link>}/></article>)}</div>
         <div className="scale"><span>0</span><span>25</span><span>50 M</span><i /></div><span className="drawing-note">ISOMETRIC PROJECTION<br />ILLUSTRATIVE STUDIES / NOT TO SCALE</span>
       </div>
+      <MobileConstellation onSelect={setMobileActive} projectLink={p=><Link className="window-link" href={projectUrl(p)}>Open project ↗</Link>} satellite={launch>0?<Satellite launch={launch} motion={motion.running} dialogOpen={personalDialog!==null} onOpen={()=>setPersonalDialog('transmission')} onRoute={setSafeRoute}/>:undefined}/>
     </section>
     <footer className="atlas-footer sidebar-footer"><span>© {new Date().getFullYear()} Zeheng Wu</span><span>PORTFOLIO / V.02</span></footer>
     <footer className="atlas-footer map-footer"><span><i /> OPEN FOR EXPLORATION</span><span>HOVER TO DISCOVER · CLICK TO ENTER ↗</span><span>ZW — 001</span></footer>
@@ -89,12 +93,13 @@ function ProjectPage({ project, index }: { project: Project; index: number }) {
   const movie = project.slug === 'project-04';
   const little = project.slug === 'project-05';
   const repair = project.slug === 'project-01';
+  const goal = project.slug === 'project-02';
   const next = projects[(index + 1) % projects.length];
   const previous = projects[(index - 1 + projects.length) % projects.length];
-  return <div className={`project-page ${movie ? 'movie-project' : little ? 'little-project' : repair ? 'research-project' : 'placeholder-project'}`}>
-    <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair ? '← Back to Constellation' : '← Back to Atlas'}</Link><span>{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span></nav>
+  return <div className={`project-page ${movie ? 'movie-project' : little ? 'little-project' : repair || goal ? 'research-project' : 'placeholder-project'}`}>
+    <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal ? '← Back to Constellation' : '← Back to Atlas'}</Link><span>{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span></nav>
     <main id="main-content" tabIndex={-1}>
-      {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : <header className="project-hero"><h1>{project.title}</h1><p className="project-summary">{project.summary}</p><Link className="system-button" href="/">Back to Atlas</Link></header>}
+      {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : goal ? <GoalMode/> : <header className="project-hero"><h1>{project.title}</h1><p className="project-summary">{project.summary}</p><Link className="system-button" href="/">Back to Atlas</Link></header>}
     </main>
     <footer className="project-bottom"><Link className="previous-project" href={projectUrl(previous)}>← Previous: {previous.title}</Link><Link className="next-project" href={projectUrl(next)}>Next: {next.title} →</Link></footer>
   </div>;

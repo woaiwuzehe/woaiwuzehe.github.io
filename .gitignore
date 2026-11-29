@@ -8,6 +8,7 @@ playwright-report
 !.env.example
 *.tsbuildinfo
 artifacts/
+GOAL_MODE_IMPLEMENTATION.md
 /public/movie2song/import-info.json
 
 # Raw individual human evaluation workbooks stay local.

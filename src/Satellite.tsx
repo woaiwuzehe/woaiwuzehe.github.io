@@ -45,7 +45,7 @@ export function Satellite({launch,motion,dialogOpen,onOpen,onRoute}:{launch:numb
     return()=>{a.removeEventListener('change',change);b.removeEventListener('change',change);};
   },[]);
   useLayoutEffect(()=>{
-    const frame=button.current?.closest<HTMLElement>('.map-frame');if(!frame)return;
+    const frame=button.current?.closest<HTMLElement>('.map-frame,.mobile-map-viewport');if(!frame)return;
     let pending=0;const update=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{const value=safeOrbit(frame);setOrbit(value);if(value)onRoute(value.normalized);});};
     const observer=new ResizeObserver(update);observer.observe(frame);frame.querySelectorAll('.project-window,.island-entry,.map-title').forEach(n=>observer.observe(n));update();
     return()=>{observer.disconnect();cancelAnimationFrame(pending);};

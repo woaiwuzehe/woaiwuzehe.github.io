@@ -12,8 +12,9 @@ const html=await readFile(path.join(root,'index.html'),'utf8');
 for(let i=1;i<=5;i++){
   const number=String(i).padStart(2,'0'),directory=path.join(root,'projects',`project-${number}`);
   await mkdir(directory,{recursive:true});
-  const title=i===1?'DesignRepair':i===4?'Movie2Song':i===5?'Little Orbits':`Project ${number}`;
+  const title=i===1?'DesignRepair':i===2?'Goal Mode':i===4?'Movie2Song':i===5?'Little Orbits':`Project ${number}`;
   let entry=html.replace(/<title>.*?<\/title>/,`<title>${title} — Zeheng Wu</title>`);
+  if(i===2)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Goal Mode: An interruptible coding agent with versioned goals and evidence-checked completion.">');
   if(i===5)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Little Orbits — A small world for staying close.">');
   if(i===1)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="DesignRepair — A post-training study of reliable SVG editing.">');
   await writeFile(path.join(directory,'index.html'),entry);

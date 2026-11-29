@@ -23,7 +23,7 @@ export function HalftoneTerrain(){
       const context=canvas.getContext('2d');if(!context)return;
       context.imageSmoothingEnabled=false;context.fillStyle='#252525';
       const zones:Zone[]=[];
-      sheet.querySelectorAll<HTMLElement>('.illustration-region,.project-window,.map-title,.island-coord,.scale,.drawing-note').forEach(node=>{
+      sheet.querySelectorAll<HTMLElement>('.illustration-region,.project-window,.map-title,.island-coord,.scale,.drawing-note,.mobile-map-node').forEach(node=>{
         if(!node.getClientRects().length)return;
         const rect=node.getBoundingClientRect(),ellipse=node.classList.contains('illustration-region');
         if(ellipse){

@@ -86,3 +86,23 @@ With Vite serving port 5173, run `npx.cmd playwright test --workers=4`. Tests us
 Vite supports direct route access and refresh. The production build provides static directory-index entry files for every known project and a friendly `404.html` for unknown URLs; GitHub Pages requires no SPA rewrite.
 
 For GitHub Pages, `npm.cmd run build` now generates a real directory-index entry for each of the five project routes, so Pages does not need a rewrite. The deployment prefix is configured by `PAGES_BASE_PATH` and automatically discovered in `.github/workflows/pages.yml`. Run `npm.cmd run test:pages` to verify the built site on strict static hosting, including a repository subpath. See [deployment setup and verification](DEPLOYMENT.md). The final public URL and branch must come from the actual target GitHub repository, which was not present in this checkout's original Git metadata.
+# Goal Mode / Project 02
+
+Project 02 reads only the curated public `public/goal-mode/goal-mode-preview.json`.
+It distinguishes the historical real run (07, with a subsequently identified regression),
+the scripted stale-evidence acceptance test, the separate manual repair, and a new
+real demo that has not run. No browser model calls or workspace access are made.
+
+To refresh the public record after running the source offline tests and the scripted
+stale-evidence acceptance test, use:
+
+```powershell
+python scripts/export-goal-mode.py --source "E:\coding agent" --fake artifacts/goal-mode-fake-current
+npm.cmd run build
+npm.cmd run test:pages
+```
+
+The exporter allowlists event summaries; it does not copy raw conversations,
+credentials, source configuration, ZIPs or machine paths. Local screenshots and
+test transcripts stay in ignored `artifacts/`.
+

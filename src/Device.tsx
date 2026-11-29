@@ -1,9 +1,11 @@
 import { DesignRepairDevice } from './DesignRepairDevice';
+import { GoalModeDevice } from './GoalModeDevice';
 
 function Box({x,y,w=45,h=50,d=27}: {x:number;y:number;w?:number;h?:number;d?:number}) {
  return <g><path d={`M${x},${y} l${w},${-w/2} ${d},${d/2} -${w},${w/2} Z`} fill="url(#hatch)"/><path d={`M${x},${y} v${h} l${d},${d/2} v-${h} Z`} fill="#dddeda" strokeWidth="1.4"/><path d={`M${x+d},${y+d/2} l${w},${-w/2} v${h} l-${w},${w/2} Z`} fill="url(#lines)" strokeWidth="1.4"/></g>;
 }
 export function Device({kind}: {kind:number}) {
+ if(kind===7)return <GoalModeDevice/>;
  if(kind===6)return <DesignRepairDevice/>;
  if(kind===5)return <svg className="device" viewBox="20 12 280 246" fill="none" stroke="#171717" strokeWidth="1.05" strokeLinejoin="round" aria-hidden="true">
    {/* Same two 1:2 axes and down-right lighting as the adjacent devices; a thin reference sheet, not a plinth. */}

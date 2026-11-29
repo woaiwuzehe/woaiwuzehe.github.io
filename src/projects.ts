@@ -32,6 +32,7 @@ Object.assign(projects[0], {
   illustrationAlt: 'DesignRepair — isometric SVG editing artboard with a selected rectangle, its previous position, movement arrow and measured spacing.',
 });
 export const projectUrl = (project: Project) => `/projects/${project.slug}`;
+Object.assign(projects[1], {title:'Goal Mode',year:'2026',type:'Agent Engineering / Developer Tools',summary:'An interruptible coding agent with evidence-checked completion.',illustration:7,illustrationAlt:'Goal Mode — an isometric task tape connecting execution nodes to a versioned test-evidence gate.'});
 Object.assign(projects[4], {
   title: 'Little Orbits', year: '2026', type: 'Full-stack / AI',
   summary: 'A small world for staying close.', illustration: 5,

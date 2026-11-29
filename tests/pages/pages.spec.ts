@@ -41,7 +41,7 @@ test('Pages home, copied direct URL, refresh, all routes and complete two-scene 
   const copied=await context.newPage();
   for(let i=1;i<=5;i++){
     const response=await copied.goto(site(`projects/project-0${i}`));expect(response?.status()).toBe(200);
-    await expect(copied.getByRole('heading',{level:1})).toHaveText(i===1?'DesignRepair':i===4?'Two songs. One scene.':i===5?'Little Orbits':`Project 0${i}`);
+    await expect(copied.getByRole('heading',{level:1})).toHaveText(i===1?'DesignRepair':i===2?'Goal Mode':i===4?'Two songs. One scene.':i===5?'Little Orbits':`Project 0${i}`);
   }
   await copied.goto(site('projects/project-01'));await copied.reload();
   await expect(copied.locator('.dr-source')).toContainText('Saved model output');
