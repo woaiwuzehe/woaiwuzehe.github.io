@@ -25,7 +25,7 @@ export function ProjectSections({slug}:{slug:string}){
  },[slug]);
  useEffect(()=>{
   if(entries.length<4)return;
-  let frame=0,hashFrame=0;
+  let frame=0;
   const update=()=>{
    const headings=entries.map(e=>document.getElementById(e.id)).filter((h):h is HTMLElement=>!!h);
    let id=headings[0]?.id||'';for(const heading of headings)if(heading.getBoundingClientRect().top<=120)id=heading.id;
@@ -38,15 +38,15 @@ export function ProjectSections({slug}:{slug:string}){
    if(!id)return;
    const target=document.getElementById(id);if(!target||!marker.current?.closest('.project-layout')?.querySelector('main')?.contains(target))return;
    for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement)parent.open=true;
-   cancelAnimationFrame(hashFrame);hashFrame=requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'auto'});schedule();});
+   target.scrollIntoView({block:'start',behavior:'auto'});schedule();
   };
   const change=()=>{if(location.hash)hash();else window.scrollTo({top:0,behavior:'auto'});};
   const observer=new IntersectionObserver(schedule,{rootMargin:'-80px 0px -65% 0px'});
   entries.forEach(e=>{const node=document.getElementById(e.id);if(node)observer.observe(node);});
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('hashchange',change);
-  hash();schedule();return()=>{observer.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(hashFrame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',change);};
+  hash();schedule();return()=>{observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',change);};
  },[entries]);
- const links=(mobile:boolean)=><nav aria-label={mobile?'On this page':'Project sections'}>{entries.map((entry,i)=><a key={entry.id} href={`#${entry.id}`} aria-current={active===entry.id?'location':undefined} onClick={()=>{setOpen(false);requestAnimationFrame(()=>document.getElementById(entry.id)?.scrollIntoView({block:'start',behavior:'auto'}));}}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{entry.label}</a>)}</nav>;
+ const links=(mobile:boolean)=><nav aria-label={mobile?'On this page':'Project sections'}>{entries.map((entry,i)=><a key={entry.id} href={`#${entry.id}`} aria-current={active===entry.id?'location':undefined} onClick={()=>setOpen(false)}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{entry.label}</a>)}</nav>;
  return <><div ref={marker} className="section-navigation-marker"/>{entries.length>=4&&<>
   <aside className="project-section-rail"><div className="project-section-sticky"><p>ON THIS PAGE</p>{links(false)}</div></aside>
   {slot&&createPortal(<div className="project-section-fold"><button type="button" className="section-fold-button" aria-expanded={open} aria-controls={`${slug}-contents`} onClick={()=>setOpen(v=>!v)}>On this page <span aria-hidden="true">{open?'−':'+'}</span></button><div id={`${slug}-contents`} hidden={!open}>{links(true)}</div></div>,slot)}

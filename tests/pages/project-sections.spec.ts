@@ -12,7 +12,8 @@ test('Project contents, direct hashes, history and responsive layout',async({pag
   await expect(button).toHaveAttribute('aria-expanded','false');expect(new URL(page.url()).hash).toBe(href);
   await expect(fold.locator(`a[href="${href}"]`)).toHaveAttribute('aria-current','location');
   await page.reload();await expect.poll(async()=>page.locator(href!).evaluate(e=>Math.round(e.getBoundingClientRect().top))).toBeLessThan(125);
-  await button.click();await links.nth(1).click();await page.goBack();await expect.poll(()=>new URL(page.url()).hash).toBe(href);await page.goForward();
+  await button.click();const forward=await links.nth(1).getAttribute('href');await links.nth(1).click();await page.goBack();await expect.poll(()=>new URL(page.url()).hash).toBe(href);await page.goForward();
+  await expect.poll(async()=>page.locator(forward!).evaluate(e=>Math.round(e.getBoundingClientRect().top))).toBeLessThan(125);
   for(const width of info.project.name==='desktop'?[1440,1280]:[768,390]){
    await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
