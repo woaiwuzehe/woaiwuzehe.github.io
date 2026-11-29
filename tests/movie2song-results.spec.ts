@@ -42,10 +42,10 @@ test('actual counts, states, paired lines, four model judgments, agreement and s
   await page.locator('.results-main').screenshot({path:`artifacts/movie2song-cinema-${info.project.name}-votes.png`});
   await page.locator('.results-transitions').screenshot({path:`artifacts/movie2song-cinema-${info.project.name}-flow.png`});
   const projectNote=page.locator('.project-note'),noteSummary=projectNote.locator('summary');
-  await expect(projectNote.getByText('Choosing a song is already an interpretation.',{exact:false})).toBeHidden();
+  await expect(projectNote.getByText('The interaction above uses the same two recordings for both scenes.',{exact:false})).toBeHidden();
   await noteSummary.focus();await page.keyboard.press('Enter');await expect(projectNote.locator('details')).toHaveAttribute('open');
-  await expect(projectNote.locator('.project-note-question')).toHaveText('What are we hearing when we say a song belongs?');
-  await expect(projectNote).toContainText('I want to make these choices visible—the agreements, the hesitations, and the moments when the same scene becomes something different to another person.');
+  await expect(projectNote.locator('.project-note-question')).toHaveText('I am interested in where these judgments agree, and where they do not.');
+  await expect(projectNote).toContainText('The case study compares five people’s answers with saved model judgments.');
   await projectNote.screenshot({path:`artifacts/movie2song-cinema-${info.project.name}-note-expanded.png`});
   await noteSummary.click();
   const flows=await page.locator('.choice-flow').evaluateAll(elements=>elements.map(el=>({height:el.getBoundingClientRect().height,viewBox:el.getAttribute('viewBox')})));expect(flows[0]).toEqual(flows[1]);

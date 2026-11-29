@@ -9,8 +9,8 @@ test('all five index, building and window routes, refresh, next/previous cycles 
     await expect(page.locator(`#island-${p.slug}`).locator('..')).toHaveClass(/highlight/);
     await index.press('Enter');await expect(page).toHaveURL(projectUrl(p));
     await page.reload();await expect(page).toHaveTitle(`${p.title} — Zeheng Wu`);
-    await expect(page.getByRole('heading',{level:1})).toHaveText(p.slug==='project-04'?'Two songs. One scene.':p.title);
-    await expect(page.locator('.project-summary')).toHaveText(p.slug==='project-04'?'The same songs. Two different moments.':p.summary);
+    await expect(page.getByRole('heading',{level:1})).toHaveText(p.title);
+    await expect(page.locator('.project-summary')).toHaveText(p.slug==='project-04'?'What song fits this scene?':p.summary);
     await expect(page.locator('.project-top span')).toHaveText(`${String(i+1).padStart(2,'0')} / 05`);
     await expect(page.locator('.project-meta,.project-figure,.reading-section')).toHaveCount(0);
     await page.locator('.next-project').click();await expect(page).toHaveURL(projectUrl(projects[(i+1)%projects.length]));

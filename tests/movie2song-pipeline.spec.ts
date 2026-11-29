@@ -47,7 +47,7 @@ test('pending, failed, offline and tie fixtures are explicit; missing data keeps
   const pending=structuredClone(data);for(const row of pending.cases){row.status='not_run';row.top3=[];row.retrieved=[];row.reranked=[];row.rerank_count=0;for(const value of Object.values(row.stages) as any[]){value.status='not_run';value.execution='none';}}pending.status='failed';pending.cases[0].status='failed';pending.cases[0].stages.rewrite.status='failed';pending.cases[0].stages.rewrite.error={type:'FixtureError',code:'fixture_failure',message:'Synthetic browser fixture'};
   await page.route('**/movie2song/movie2song-pipeline.json',r=>r.fulfill({json:pending}));await page.reload();await expect(page.locator('.pipeline-empty')).toContainText('failed');await page.locator('.pipeline-explore>summary').click();await page.getByRole('button',{name:'02 Rewrite',exact:true}).click();await expect(page.locator('.pipeline-step-panel')).toContainText('fixture_failure');
   await page.getByRole('button',{name:'04 Rerank',exact:true}).click();await expect(page.locator('.pipeline-rank-chart')).toHaveCount(0);
-  await page.route('**/movie2song/movie2song-pipeline.json',r=>r.fulfill({status:404}));await page.reload();await expect(page.locator('.movie-pipeline')).toContainText('Saved recommendation unavailable');await expect(page.locator('.pair-song')).toHaveCount(2);
+  await page.route('**/movie2song/movie2song-pipeline.json',r=>r.fulfill({status:404}));await page.reload();await expect(page.locator('.movie-pipeline')).toContainText('The saved recommendation could not be loaded.');await expect(page.locator('.pair-song')).toHaveCount(2);
 });
 
 test('sync only copies the public whitelist and rejects invalid exports without replacing the last good snapshot',async({},info)=>{

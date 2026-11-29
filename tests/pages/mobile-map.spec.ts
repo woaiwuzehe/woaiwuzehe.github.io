@@ -42,7 +42,7 @@ test('Mobile constellation overview, touch exploration, selection and reset',asy
  await page.getByRole('button',{name:'Close project information'}).click();await expect(page.locator('[data-mobile-project="1"]')).toBeFocused();
  await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Zoom in',exact:true}).click();await expect(page.locator('.mobile-map-controls')).toContainText('135%');
  await page.getByRole('button',{name:'Overview / Reset'}).click();
- await page.locator('[data-mobile-project="3"]').tap();await infoPanel.locator('a').click();await expect(page.getByRole('heading',{level:1})).toHaveText('Two songs. One scene.');
+ await page.locator('[data-mobile-project="3"]').tap();await infoPanel.locator('a').click();await expect(page.getByRole('heading',{level:1})).toHaveText('Movie2Song');
  await page.getByRole('link',{name:'Back to Constellation',exact:false}).first().click();await expect(map).toBeVisible();
  await page.setViewportSize({width:740,height:390});await map.scrollIntoViewIfNeeded();await page.locator('.mobile-constellation').screenshot({path:'artifacts/mobile-constellation-landscape.png'});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);

@@ -11,9 +11,9 @@ async function answerBoth(page:Page,story='A',feeling='B'){
 const orderOf=async(page:Page)=>{await expect(page.locator('.pair-song')).toHaveCount(2);return page.locator('.pair-song').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-song-id')));};
 test('two complete scenes: synced frames, stable A/B, independent answers, gated cross-scene table and restoration',async({page},info)=>{
   const data=await fixture(),errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');await expect(page.locator('.island-3 .window-body p')).toHaveText('Two songs. One scene.');
+  await page.goto('/');await expect(page.locator('.island-3 .window-body p')).toHaveText('Matching film scenes to songs by story and mood.');
   await page.locator('#index-project-04').click();await page.reload();await expect(page).toHaveTitle('Movie2Song — Zeheng Wu');
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Two songs. One scene.');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Movie2Song');
   await expect(chooser(page,data.scenes[0].title)).toHaveAttribute('aria-pressed','true');
   const order=await orderOf(page);expect(new Set(order)).toEqual(new Set(data.pair.map((s:any)=>s.song_id)));
   await expect(page.locator('.cross-scene-comparison,.pair-reveal,.run-details')).toHaveCount(0);await expect(page.locator('.case-votes')).toHaveCount(0);

@@ -14,9 +14,10 @@ for(let i=1;i<=5;i++){
   await mkdir(directory,{recursive:true});
   const title=i===1?'DesignRepair':i===2?'Goal Mode':i===4?'Movie2Song':i===5?'Little Orbits':`Project ${number}`;
   let entry=html.replace(/<title>.*?<\/title>/,`<title>${title} — Zeheng Wu</title>`);
-  if(i===2)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Goal Mode: An interruptible coding agent with versioned goals and evidence-checked completion.">');
-  if(i===5)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Little Orbits — A small world for staying close.">');
-  if(i===1)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="DesignRepair — A post-training study of reliable SVG editing.">');
+  if(i===4)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Movie2Song: Matching film scenes to songs by story and mood.">');
+  if(i===2)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Goal Mode: A coding-agent runtime with goal controls and completion checks.">');
+  if(i===5)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Little Orbits — A shared space for two people to post how they’re doing.">');
+  if(i===1)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="DesignRepair — Training a model to make precise SVG edits.">');
   await writeFile(path.join(directory,'index.html'),entry);
 }
 await writeFile(path.join(root,'404.html'),html);

@@ -1,3 +1,4 @@
+import {ProjectConceptImage} from './ProjectConceptImage';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Device } from './Device';
@@ -78,7 +79,7 @@ function Atlas() {
         <svg className="terrain" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path d="m145 155 94-53 132 12 72-21 110 45 138 4 122 47 83 76-32 80 25 81-101 46-58 79-147 25-94-34-133 37-84-42-132-9-61-68 29-94-21-101Z" /></svg>
         <MapFeedback active={active} orbit={safeRoute}/>
         {launch>0&&<Satellite launch={launch} motion={motion.running} dialogOpen={personalDialog!==null} onOpen={()=>setPersonalDialog('transmission')} onRoute={setSafeRoute}/>}
-        <span className="map-note note-a">FIELD NOTES<br />Independent objects,<br />interconnected ideas.</span><span className="map-note note-b">N ↑<br />EXPLORATION HAS<br />NO FIXED DIRECTION</span>
+        <span className="map-note note-a">FIELD NOTES<br />Software, tools,<br />and studies.</span><span className="map-note note-b">N ↑<br />PROJECT POSITIONS<br />ARE ILLUSTRATIVE</span>
         <div className="islands">{projects.map((p, i) => <article className={`island island-${i} ${active === i ? 'highlight' : ''}`} key={p.slug} {...interaction(i)}><Link id={`island-${p.slug}`} className="island-entry" href={projectUrl(p)} aria-label={`View ${p.title}`} aria-describedby={`intro-${p.slug}`}><span className="illustration-region" role="img" aria-label={p.illustrationAlt}><span className="island-coord" aria-hidden="true">PROJECT / {projectNumber(i)} · {p.coordinate}</span><Device kind={p.illustration} /></span></Link><ArchiveWindow project={p} link={<Link className="window-link" href={projectUrl(p)}>Open project ↗</Link>}/></article>)}</div>
         <div className="scale"><span>0</span><span>25</span><span>50 M</span><i /></div><span className="drawing-note">ISOMETRIC PROJECTION<br />ILLUSTRATIVE STUDIES / NOT TO SCALE</span>
       </div>
@@ -99,7 +100,7 @@ function ProjectPage({ project, index }: { project: Project; index: number }) {
   return <div className={`project-page ${movie ? 'movie-project' : little ? 'little-project' : repair || goal ? 'research-project' : 'placeholder-project'}`}>
     <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal ? '← Back to Constellation' : '← Back to Atlas'}</Link><span>{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span></nav>
     <main id="main-content" tabIndex={-1}>
-      {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : goal ? <GoalMode/> : <header className="project-hero"><h1>{project.title}</h1><p className="project-summary">{project.summary}</p><Link className="system-button" href="/">Back to Atlas</Link></header>}
+      {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : goal ? <GoalMode/> : <><header className="project-hero"><h1>{project.title}</h1><p className="project-summary">{project.summary}</p><Link className="system-button" href="/">Back to Atlas</Link></header><ProjectConceptImage slug={project.slug}/></>}
     </main>
     <footer className="project-bottom"><Link className="previous-project" href={projectUrl(previous)}>← Previous: {previous.title}</Link><Link className="next-project" href={projectUrl(next)}>Next: {next.title} →</Link></footer>
   </div>;
@@ -126,7 +127,7 @@ function App() {
     document.title = path === '/' ? 'Zeheng Wu — Constellation' : project ? `${project.title} — Zeheng Wu` : 'Project not found — Zeheng Wu';
     let description=document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if(!description){description=document.createElement('meta');description.name='description';document.head.append(description);}
-    description.content=project?.summary || 'Selected explorations by Zeheng Wu.';
+    description.content=project?.summary || 'Selected software and AI engineering projects by Zeheng Wu.';
     const first = initial.current; initial.current = false;
     if (path === '/') {
       const id = sessionStorage.getItem(FOCUS);
@@ -137,6 +138,6 @@ function App() {
       if (!first) document.getElementById('main-content')?.focus({ preventScroll: true });
     }
   }, [path, project]);
-  return <><a className="skip-link" href="#main-content">Skip to content</a>{path === '/' ? <Atlas /> : project ? <ProjectPage key={project.slug} project={project} index={index} /> : <div className="not-found"><nav className="project-top"><Link href="/">← Back to Atlas</Link><span>404 / UNMAPPED</span></nav><main id="main-content" tabIndex={-1}><p className="eyebrow">OUTSIDE THE CONSTELLATION</p><h1>Project not found.</h1><p>This location is not on the map. Explore the {projects.length} projects in the atlas.</p><Link href="/">Return to Atlas →</Link></main></div>}</>;
+  return <><a className="skip-link" href="#main-content">Skip to content</a>{path === '/' ? <Atlas /> : project ? <ProjectPage key={project.slug} project={project} index={index} /> : <div className="not-found"><nav className="project-top"><Link href="/">← Back to Atlas</Link><span>404 / UNMAPPED</span></nav><main id="main-content" tabIndex={-1}><p className="eyebrow">OUTSIDE THE CONSTELLATION</p><h1>Project not found.</h1><p>This project address does not exist. The index lists all {projects.length} projects.</p><Link href="/">Return to Atlas →</Link></main></div>}</>;
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

@@ -17,7 +17,7 @@ test('Local demo isolation, draft/publish, reset and step controls',async({page}
   await sky.getByRole('button',{name:'Send a satellite',exact:true}).click();await expect(sky.getByRole('button',{name:'Satellite sent'})).toHaveAttribute('aria-disabled','true');
   await page.reload();await expect(demo.locator('.lo-flight')).toHaveCSS('visibility','hidden');await expect(sky.getByRole('button',{name:'Satellite sent'})).toHaveCount(1);
   await page.getByRole('button',{name:'Reset demo'}).click();await expect(sky.locator('.resident').first()).toHaveAttribute('data-pose','sitting');
-  await page.getByRole('navigation',{name:'Demo steps'}).getByRole('button',{name:/Make it yours/}).click();
+  await page.getByRole('navigation',{name:'Demo steps'}).getByRole('button',{name:/Adjust the scene/}).click();
   await expect(sheet).toBeVisible();await sheet.getByRole('button',{name:'Lying down'}).click();await sheet.getByRole('button',{name:'Cancel',exact:true}).click();
   await expect(sky.locator('.resident').first()).toHaveAttribute('data-pose','sitting');
   await page.locator('.lo-hero').scrollIntoViewIfNeeded();await page.screenshot({path:`artifacts/little-orbits-refined-${info.project.name}-full.png`,fullPage:true});expect(requests).toEqual([]);

@@ -13,7 +13,7 @@ test('Pages home, copied direct URL, refresh, all routes and complete two-scene 
   const css=await page.locator('link[rel=stylesheet]').evaluate(async(link:HTMLLinkElement)=>(await fetch(link.href)).text());
   expect(css).toContain(`${metadata.base}fonts/VT323-Regular.ttf`);expect(css).toContain(`${metadata.base}cursors/hand.svg`);
   await index.click();await expect(page).toHaveURL(new RegExp(site('projects/project-04')+'$'));
-  const response=await page.reload();expect(response?.status()).toBe(200);await expect(page.getByRole('heading',{level:1})).toHaveText('Two songs. One scene.');
+  const response=await page.reload();expect(response?.status()).toBe(200);await expect(page.getByRole('heading',{level:1})).toHaveText('Movie2Song');
   const order=await page.locator('.pair-song').evaluateAll(ns=>ns.map(n=>n.getAttribute('data-song-id')));
   for(let i=0;i<2;i++){
     if(i===1)await page.getByRole('button',{name:'Try the same songs on the next scene →'}).click();
@@ -41,7 +41,7 @@ test('Pages home, copied direct URL, refresh, all routes and complete two-scene 
   const copied=await context.newPage();
   for(let i=1;i<=5;i++){
     const response=await copied.goto(site(`projects/project-0${i}`));expect(response?.status()).toBe(200);
-    await expect(copied.getByRole('heading',{level:1})).toHaveText(i===1?'DesignRepair':i===2?'Goal Mode':i===4?'Two songs. One scene.':i===5?'Little Orbits':`Project 0${i}`);
+    await expect(copied.getByRole('heading',{level:1})).toHaveText(i===1?'DesignRepair':i===2?'Goal Mode':i===4?'Movie2Song':i===5?'Little Orbits':`Project 0${i}`);
   }
   await copied.goto(site('projects/project-01'));await copied.reload();
   await expect(copied.locator('.dr-source')).toContainText('Saved model output');

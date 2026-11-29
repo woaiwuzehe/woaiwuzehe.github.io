@@ -26,7 +26,7 @@ export function MobileConstellation({onSelect,satellite,projectLink}:{onSelect:(
    <div className="mobile-map-touch" onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={e=>{points.current.delete(e.pointerId);gesture.current.moved=true;}}>
     <div className="mobile-map-world" style={{transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}>
      <MapFeedback active={selected}/><svg className="mobile-map-outline" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><path d="M35 82 140 28 326 65 377 196 337 394 218 507 40 428 18 250Z"/></svg>
-     {projects.map((p,i)=><button key={p.slug} data-mobile-project={i} className={`mobile-map-node ${selected===i?'selected':''}`} style={{left:`${positions[i][0]}%`,top:`${positions[i][1]}%`}} aria-label={`Explore ${p.title}`} aria-expanded={selected===i} aria-controls="mobile-map-info" onClick={e=>{if(e.detail===0)select(i);}}><Device kind={p.illustration}/><span className="mobile-node-label"><span>{projectNumber(i)} <i/></span><strong>{p.title}</strong></span></button>)}
+     {projects.map((p,i)=><button key={p.slug} data-mobile-project={i} className={`mobile-map-node ${selected===i?'selected':''}`} style={{left:`${positions[i][0]}%`,top:`${positions[i][1]}%`}} aria-label={`View information about ${p.title}`} aria-expanded={selected===i} aria-controls="mobile-map-info" onClick={e=>{if(e.detail===0)select(i);}}><Device kind={p.illustration}/><span className="mobile-node-label"><span>{projectNumber(i)} <i/></span><strong>{p.title}</strong></span></button>)}
     </div>
    </div>
    {satellite}
