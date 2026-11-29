@@ -98,14 +98,14 @@ function ProjectPage({ project, index }: { project: Project; index: number }) {
   const goal = project.slug === 'project-02';
   const next = projects[(index + 1) % projects.length];
   const previous = projects[(index - 1 + projects.length) % projects.length];
-  return <div className={`project-page ${movie ? 'movie-project' : little ? 'little-project' : repair || goal ? 'research-project' : 'placeholder-project'}`}>
-    <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal ? '← Back to Constellation' : '← Back to Atlas'}</Link><span>{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span></nav>
+  return <div className={`project-page ${movie ? 'movie-project' : little ? 'little-project' : repair || goal ? 'research-project' : 'placeholder-project'}`}><div className="project-layout">
+    <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal ? '← Back to Constellation' : '← Back to Atlas'}</Link><span>{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span></nav><div className="project-top-rule" aria-hidden="true"/>
+    <ProjectSections slug={project.slug}/>
     <main id="main-content" tabIndex={-1}>
-      <ProjectSections slug={project.slug}/>
       {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : goal ? <GoalMode/> : <><header className="project-hero"><h1>{project.title}</h1><p className="project-summary">{project.summary}</p><Link className="system-button" href="/">Back to Atlas</Link></header><ProjectConceptImage slug={project.slug}/></>}
     </main>
     <footer className="project-bottom"><Link className="previous-project" href={projectUrl(previous)}>← Previous: {previous.title}</Link><Link className="next-project" href={projectUrl(next)}>Next: {next.title} →</Link></footer>
-  </div>;
+  </div></div>;
 }
 function App() {
   const [path, setPath] = useState(currentRoute);

@@ -14,7 +14,7 @@ export function ProjectContentsSlot(){return <div className="project-contents-sl
 export function ProjectSections({slug}:{slug:string}){
  const marker=useRef<HTMLDivElement>(null),[entries,setEntries]=useState<Entry[]>([]),[slot,setSlot]=useState<Element|null>(null),[active,setActive]=useState(''),[open,setOpen]=useState(false);
  useEffect(()=>{
-  const root=marker.current?.closest('main'),selector=selectors[slug];if(!root||!selector)return;
+  const root=marker.current?.closest('.project-layout')?.querySelector('main'),selector=selectors[slug];if(!root||!selector)return;
   const scan=()=>{
    const headings=[...root.querySelectorAll<HTMLElement>(selector)];
    const next=headings.map((heading,i)=>{if(!heading.id)heading.id=`${slug}-section-${i+1}`;heading.dataset.sectionAnchor='';return {id:heading.id,label:heading.textContent?.trim()||''};});
@@ -36,7 +36,7 @@ export function ProjectSections({slug}:{slug:string}){
   const hash=()=>{
    let id='';try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
    if(!id)return;
-   const target=document.getElementById(id);if(!target||!marker.current?.closest('main')?.contains(target))return;
+   const target=document.getElementById(id);if(!target||!marker.current?.closest('.project-layout')?.querySelector('main')?.contains(target))return;
    for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement)parent.open=true;
    cancelAnimationFrame(hashFrame);hashFrame=requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'auto'});schedule();});
   };

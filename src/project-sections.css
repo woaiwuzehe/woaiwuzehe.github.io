@@ -1,4 +1,6 @@
-.project-page>main{position:relative}
+.project-layout>main{position:relative;min-width:0}
+.project-layout>.project-top{border-bottom:0}
+.project-top-rule{height:1px;background:var(--line)}
 .section-navigation-marker{display:none}
 .project-section-rail{display:none}
 .project-contents-slot{grid-column:1/-1;min-width:0;width:100%;align-self:stretch}
@@ -16,8 +18,15 @@
 .project-page :is(.project-section-fold,.project-section-rail) :is(a,button):focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 [data-section-anchor]{scroll-margin-top:32px}
 @media(min-width:1600px){
+ .project-page:has(>.project-layout){--project-body-width:calc(min(100vw,1440px) - 2 * clamp(24px,6vw,100px));max-width:none;padding:0}
+ .project-page.movie-project:has(>.project-layout){--project-body-width:calc(min(100vw,1400px) - 2 * clamp(24px,6vw,100px))}
+ .project-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--project-body-width)) minmax(0,1fr);grid-template-rows:auto 1px auto auto}
+ .project-layout>.project-top{grid-column:2;grid-row:1}
+ .project-top-rule{grid-column:2;grid-row:2}
+ .project-layout>main{grid-column:2;grid-row:3}
+ .project-layout>.project-bottom{grid-column:2;grid-row:4}
  .project-section-fold{display:none}
- .project-section-rail{display:block;position:absolute;top:3rem;bottom:0;left:-164px;width:140px;pointer-events:none}
+ .project-section-rail{display:block;grid-column:1;grid-row:2/4;width:140px;margin-right:24px;justify-self:end;min-width:0;pointer-events:none}
  .project-section-sticky{position:sticky;top:32px;pointer-events:auto}
  .project-section-sticky>p{font:.75rem/1.4 var(--mono);color:#666;margin:0 0 1rem;padding-top:.5rem;border-top:1px solid var(--line)}
  .project-page .project-section-rail a{font-size:.75rem;position:relative}
