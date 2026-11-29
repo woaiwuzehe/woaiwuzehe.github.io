@@ -40,11 +40,24 @@ export function ProjectSections({slug}:{slug:string}){
    for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent instanceof HTMLDetailsElement)parent.open=true;
    target.scrollIntoView({block:'start',behavior:'auto'});schedule();
   };
-  const change=()=>{if(location.hash)hash();else window.scrollTo({top:0,behavior:'auto'});};
+  // Restore a deep link after asynchronous public snapshots and fonts settle.
+  // Any user input cancels this one-shot restoration; it never follows scrolling.
+  const root=marker.current?.closest('.project-layout')?.querySelector('main');
+  let alive=true,waiting=false;
+  const settle=()=>{
+   if(!alive||!waiting||!root)return;
+   const loading=[...root.querySelectorAll('[role="status"]')].some(node=>/^Loading\b/i.test(node.textContent?.trim()||''));
+   if(!loading&&document.fonts.status==='loaded'){waiting=false;settlement.disconnect();hash();}
+  };
+  const settlement=new MutationObserver(settle);
+  const restore=()=>{waiting=!!location.hash;if(waiting&&root){settlement.observe(root,{childList:true,subtree:true,characterData:true});settle();void document.fonts.ready.then(settle);}};
+  const interrupt=()=>{waiting=false;settlement.disconnect();};
+  const change=()=>{interrupt();if(location.hash){hash();restore();}else window.scrollTo({top:0,behavior:'auto'});};
   const observer=new IntersectionObserver(schedule,{rootMargin:'-80px 0px -65% 0px'});
   entries.forEach(e=>{const node=document.getElementById(e.id);if(node)observer.observe(node);});
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('hashchange',change);
-  hash();schedule();return()=>{observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',change);};
+  window.addEventListener('wheel',interrupt,{passive:true});window.addEventListener('pointerdown',interrupt,{passive:true});window.addEventListener('keydown',interrupt);
+  hash();restore();schedule();return()=>{alive=false;interrupt();observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',change);window.removeEventListener('wheel',interrupt);window.removeEventListener('pointerdown',interrupt);window.removeEventListener('keydown',interrupt);};
  },[entries]);
  const links=(mobile:boolean)=><nav aria-label={mobile?'On this page':'Project sections'}>{entries.map((entry,i)=><a key={entry.id} href={`#${entry.id}`} aria-current={active===entry.id?'location':undefined} onClick={()=>setOpen(false)}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{entry.label}</a>)}</nav>;
  return <><div ref={marker} className="section-navigation-marker"/>{entries.length>=4&&<>
