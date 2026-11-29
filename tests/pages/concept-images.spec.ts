@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('Concept collages use the original full frame and deployment base',async({page},info)=>{
- for(const [number,name] of [['01','designrepair'],['04','movie2song']]){
+ for(const [number,name] of [['01','designrepair'],['04','movie2song'],['05','littleorbits']]){
   await page.goto(`./projects/project-${number}/`);
   const figure=page.locator('.project-concept'),image=figure.locator('img');
   await expect(figure).toHaveCount(1);await expect(image).toBeVisible();
@@ -11,11 +11,11 @@ test('Concept collages use the original full frame and deployment base',async({p
   const r=await image.boundingBox();expect(r!.width/r!.height).toBeCloseTo(2400/1350,2);
   expect(await image.evaluate(e=>getComputedStyle(e).filter)).toBe('none');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  const header=await page.locator(number==='01'?'.dr-hero':'.results-entry').boundingBox();expect(r!.y).toBeGreaterThanOrEqual(header!.y+header!.height);
+  const header=await page.locator(number==='01'?'.dr-hero':number==='05'?'.lo-hero':'.results-entry').boundingBox();expect(r!.y).toBeGreaterThanOrEqual(header!.y+header!.height);
   await page.screenshot({path:`artifacts/${name}-concept-${info.project.name}.png`,fullPage:true});
   await figure.screenshot({path:`artifacts/${name}-concept-frame-${info.project.name}.png`});
  }
- for(const number of ['02','03','05']){
+ for(const number of ['02','03']){
   await page.goto(`./projects/project-${number}/`);await expect(page.locator('.project-concept')).toHaveCount(0);
  }
 });

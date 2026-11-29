@@ -1,0 +1,26 @@
+.project-page>main{position:relative}
+.section-navigation-marker{display:none}
+.project-section-rail{display:none}
+.project-contents-slot{grid-column:1/-1;min-width:0;width:100%;align-self:stretch}
+.project-contents-slot:empty{display:none}
+.project-section-fold{margin:1.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project-page .section-fold-button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:.5rem 0;background:none;border:0;border-radius:0;color:#333;font:1rem/1.4 var(--terminal);cursor:pointer}
+.project-section-fold nav{padding:.5rem 0 1rem}
+.lo-opening>.project-contents-slot .project-section-fold{margin:0}
+.lo-opening>.project-contents-slot+.project-concept{margin-top:0}
+.lo-opening:has(>.project-concept) .lo-meta{margin-bottom:0}
+.project-page :is(.project-section-fold,.project-section-rail) a{display:flex;gap:.5rem;padding:.5rem 0;min-height:44px;color:#595959;font:400 .875rem/1.4 var(--mono);text-decoration:none;overflow-wrap:anywhere}
+.project-page :is(.project-section-fold,.project-section-rail) a span{color:#777;font-size:.75rem;flex:none;padding-top:2px}
+.project-page :is(.project-section-fold,.project-section-rail) a[aria-current]{color:var(--pink);font-weight:600}
+.project-page :is(.project-section-fold,.project-section-rail) a:hover{color:var(--pink)}
+.project-page :is(.project-section-fold,.project-section-rail) :is(a,button):focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+[data-section-anchor]{scroll-margin-top:32px}
+@media(min-width:1600px){
+ .project-section-fold{display:none}
+ .project-section-rail{display:block;position:absolute;top:3rem;bottom:0;left:-164px;width:140px;pointer-events:none}
+ .project-section-sticky{position:sticky;top:32px;pointer-events:auto}
+ .project-section-sticky>p{font:.75rem/1.4 var(--mono);color:#666;margin:0 0 1rem;padding-top:.5rem;border-top:1px solid var(--line)}
+ .project-page .project-section-rail a{font-size:.75rem;position:relative}
+ .project-section-rail a[aria-current]:before{content:'';width:10px;height:1px;position:absolute;left:-16px;top:18px;background:var(--pink)}
+}
+@media print{.project-section-rail,.project-section-fold{display:none!important}}

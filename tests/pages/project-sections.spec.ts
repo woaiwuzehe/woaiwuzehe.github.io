@@ -1,0 +1,34 @@
+import {test,expect} from '@playwright/test';
+test('Project contents, direct hashes, history and responsive layout',async({page},info)=>{
+ test.setTimeout(60000);
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ for(const number of ['01','02','04','05']){
+  await page.goto(`./projects/project-${number}/`);
+  const fold=page.locator('.project-section-fold'),button=fold.getByRole('button',{name:'On this page',exact:true});
+  await expect(button).toBeVisible();await expect(button).toHaveAttribute('aria-expanded','false');
+  expect((await button.boundingBox())!.width).toBeGreaterThan((await page.locator('main').boundingBox())!.width*.9);
+  await button.click();const links=fold.locator('a');expect(await links.count()).toBeGreaterThanOrEqual(4);expect(await links.count()).toBeLessThanOrEqual(6);
+  const href=await links.nth(2).getAttribute('href');await links.nth(2).click();
+  await expect(button).toHaveAttribute('aria-expanded','false');expect(new URL(page.url()).hash).toBe(href);
+  await expect(fold.locator(`a[href="${href}"]`)).toHaveAttribute('aria-current','location');
+  await page.reload();await expect.poll(async()=>page.locator(href!).evaluate(e=>Math.round(e.getBoundingClientRect().top))).toBeLessThan(125);
+  await button.click();await links.nth(1).click();await page.goBack();await expect.poll(()=>new URL(page.url()).hash).toBe(href);await page.goForward();
+  for(const width of info.project.name==='desktop'?[1440,1280]:[768,390]){
+   await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await expect(fold.locator('a').last()).toHaveAttribute('aria-current','location');
+  const duplicates=await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.filter((id,i)=>ids.indexOf(id)!==i);});expect(duplicates).toEqual([]);
+ }
+ await page.goto('./projects/project-05/');await page.locator('.project-concept img').waitFor();
+ await page.locator('.section-fold-button').focus();await page.keyboard.press('Enter');await expect(page.locator('.section-fold-button')).toHaveAttribute('aria-expanded','true');
+ await page.screenshot({path:`artifacts/littleorbits-sections-${info.project.name}.png`,fullPage:true});
+ await page.emulateMedia({reducedMotion:'reduce'});await page.locator('.project-section-fold a').nth(1).click();
+ await page.goto('./projects/project-01/');
+ if(info.project.name==='desktop'){
+  await page.setViewportSize({width:1920,height:1080});const rail=page.locator('.project-section-rail');await expect(rail).toBeVisible();
+  await rail.locator('a').nth(2).click();await expect(rail.locator('a').nth(2)).toHaveAttribute('aria-current','location');
+  expect((await rail.boundingBox())!.x).toBeGreaterThanOrEqual(0);await page.screenshot({path:'artifacts/designrepair-sections-wide.png'});
+ }
+ expect(errors).toEqual([]);
+});

@@ -35,6 +35,7 @@ Object.assign(projects[0], {
 export const projectUrl = (project: Project) => `/projects/${project.slug}`;
 projects[0].conceptImage={src:'/images/projects/designrepair-concept.jpg',alt:'Concept collage of computer graphics, a light pen and face-drawing components.',width:2400,height:1350,caption:'Concept collage'};
 projects[3].conceptImage={src:'/images/projects/movie2song-concept.jpg',alt:'Concept collage of a cassette player, cinema audience, sheet music and a patterned background.',width:2400,height:1350,caption:'Concept collage'};
+projects[4].conceptImage={src:'/images/projects/littleorbits-concept.jpg',alt:'Concept collage of a golden record, engraved diagrams and a geometric pattern.',width:2400,height:1350,caption:'Concept collage'};
 Object.assign(projects[1], {title:'Goal Mode',year:'2026',type:'Agent Engineering / Developer Tools',summary:'A coding-agent runtime with goal controls and completion checks.',illustration:7,illustrationAlt:'Goal Mode — an isometric task tape connecting execution nodes to a versioned test-evidence gate.'});
 Object.assign(projects[4], {
   title: 'Little Orbits', year: '2026', type: 'Full-stack / AI',
