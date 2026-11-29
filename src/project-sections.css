@@ -8,9 +8,6 @@
 .project-section-fold{margin:1.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .project-page .section-fold-button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:.5rem 0;background:none;border:0;border-radius:0;color:#333;font:1rem/1.4 var(--terminal);cursor:pointer}
 .project-section-fold nav{padding:.5rem 0 1rem}
-.lo-opening>.project-contents-slot .project-section-fold{margin:0}
-.lo-opening>.project-contents-slot+.project-concept{margin-top:0}
-.lo-opening:has(>.project-concept) .lo-meta{margin-bottom:0}
 .project-page :is(.project-section-fold,.project-section-rail) a{display:flex;gap:.5rem;padding:.5rem 0;min-height:44px;color:#595959;font:400 .875rem/1.4 var(--mono);text-decoration:none;overflow-wrap:anywhere}
 .project-page :is(.project-section-fold,.project-section-rail) a span{color:#777;font-size:.75rem;flex:none;padding-top:2px}
 .project-page :is(.project-section-fold,.project-section-rail) a[aria-current]{color:var(--pink);font-weight:600}

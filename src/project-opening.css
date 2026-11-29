@@ -1,0 +1,6 @@
+.project-opening-group{width:100%;min-width:0}
+.project-page .project-opening{padding-bottom:0}
+.project-page .project-opening>:last-child{margin-bottom:0}
+.project-opening-label{font:.75rem/1.4 var(--terminal);color:var(--pink)}
+.project-introduction{min-width:0}
+@media(max-width:1599px){.project-layout>main:has(>.project-contents-slot:not(:empty)) .project-opening{padding-top:1rem}}

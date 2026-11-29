@@ -4,9 +4,10 @@ test('Little Orbits rows and shared directory baseline remain separate',async({p
  for(const width of info.project.name==='desktop'?[1440,1280,1024]:[768,390]){
   await page.setViewportSize({width,height:1000});await page.goto('./projects/project-05/');await page.locator('.project-concept img').waitFor();await page.evaluate(()=>document.fonts.ready);
   const r=await page.locator('.lo-hero,.lo-meta,.project-concept,.lo-demo-layout,.lo-demo-guide,.lo-demo-phone,.lo-section').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {className:e.className,top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width};}));
-  const by=(name:string)=>r.find(e=>e.className===name)!;
-  expect(by('project-concept').top).toBeGreaterThanOrEqual(by('lo-meta').bottom);
-  expect(by('lo-demo-layout').top).toBeGreaterThanOrEqual(by('project-concept').bottom);
+  const by=(name:string)=>r.find(e=>e.className.split(' ').includes(name))!;
+  expect(by('project-concept').top).toBeGreaterThanOrEqual(by('lo-hero').bottom);
+  expect(by('lo-meta').top).toBeGreaterThanOrEqual(by('project-concept').bottom);
+  expect(by('lo-demo-layout').top).toBeGreaterThanOrEqual(by('lo-meta').bottom);
   expect(by('lo-demo-phone').top).toBeGreaterThanOrEqual(by('lo-demo-layout').top);
   expect(by('lo-demo-phone').right).toBeLessThanOrEqual(by('lo-demo-layout').right+1);
   expect(by('lo-demo-phone').width).toBeLessThanOrEqual(400);

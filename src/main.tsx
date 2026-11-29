@@ -1,5 +1,5 @@
-import {ProjectSections} from './ProjectSections';
-import {ProjectConceptImage} from './ProjectConceptImage';
+import {ProjectSections,ProjectContentsSlot} from './ProjectSections';
+import {ProjectOpening} from './ProjectOpening';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Device } from './Device';
@@ -102,7 +102,8 @@ function ProjectPage({ project, index }: { project: Project; index: number }) {
     <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal ? '← Back to Constellation' : '← Back to Atlas'}</Link><span>{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span></nav><div className="project-top-rule" aria-hidden="true"/>
     <ProjectSections slug={project.slug}/>
     <main id="main-content" tabIndex={-1}>
-      {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : goal ? <GoalMode/> : <><header className="project-hero"><h1>{project.title}</h1><p className="project-summary">{project.summary}</p><Link className="system-button" href="/">Back to Atlas</Link></header><ProjectConceptImage slug={project.slug}/></>}
+      <ProjectContentsSlot/>
+      {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : goal ? <GoalMode/> : <ProjectOpening slug={project.slug} heroClass="project-hero" subtitleClass="project-summary" subtitle={project.summary}><Link className="system-button" href="/">Back to Atlas</Link></ProjectOpening>}
     </main>
     <footer className="project-bottom"><Link className="previous-project" href={projectUrl(previous)}>← Previous: {previous.title}</Link><Link className="next-project" href={projectUrl(next)}>Next: {next.title} →</Link></footer>
   </div></div>;
