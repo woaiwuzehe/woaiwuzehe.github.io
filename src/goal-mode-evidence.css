@@ -42,4 +42,10 @@
 .gm-validation-list{padding-left:24px}.gm-validation-list li{margin-bottom:8px}
 @media(max-width:1100px){.gm-architecture{grid-template-columns:minmax(0,1fr) 80px minmax(0,1.25fr) 80px minmax(0,1fr);padding:16px;gap:0}.gm-arch-node{padding:12px}.gm-design-notes{grid-template-columns:1fr;gap:16px}}
 @media(max-width:760px){.gm-diff-grid,.gm-check-grid{grid-template-columns:1fr;gap:24px}.gm-scenarios{gap:8px}.gm-scenarios button{white-space:normal}.gm-architecture{display:flex;flex-direction:column;align-items:stretch;padding:16px;gap:16px}.gm-arch-cli{order:0}.gm-arch-control{order:1}.gm-arch-runtime{order:2}.gm-arch-request{order:3}.gm-arch-model{order:4}.gm-arch-dispatch{order:5}.gm-arch-tools{order:6}.gm-arch-files-edge{order:7}.gm-arch-files{order:8}.gm-arch-ledger-edge{order:9}.gm-arch-ledger{order:10}.gm-connection{padding:0}.gm-desktop-flow{display:none}.gm-mobile-flow{display:block}.gm-connection svg{max-width:72px}.gm-terminal-steps li{gap:8px}.gm-design-notes{padding-left:20px}}
-@media print{.goal-mode h2,.goal-mode h3{break-after:avoid}.gm-diff-grid>div,.gm-check-grid>article,.gm-terminal-steps li,.gm-arch-node{break-inside:avoid}.gm-architecture{break-inside:avoid}.gm-section,.gm-recording,.gm-walkthrough{break-inside:auto}.gm-event-list{max-height:none;overflow:visible}.goal-mode pre{white-space:pre-wrap;overflow-wrap:anywhere}.gm-scenarios,.gm-buttons{display:none}}
+@media print{
+ .goal-mode{--theme-ink-171717:#171717;--theme-ink-595959:#595959;--theme-surface-ffffff:#fff;--theme-surface-f2f1ec:#f2f1ec;--theme-line-bcbcb5:#bcbcb5;--theme-line-d1d1ca:#d1d1ca;--theme-line-171717:#171717;--line:#bcbcb5;--pink:#b80059;color:#171717;background:#fff}
+ .goal-mode h2,.goal-mode h3{break-after:avoid}
+ .gm-diff-grid>div,.gm-check-grid>article,.gm-terminal-steps li,.gm-arch-node{break-inside:avoid}
+ .gm-architecture{break-inside:avoid}.gm-section,.gm-recording,.gm-walkthrough{break-inside:auto}
+ .gm-event-list{max-height:none;overflow:visible}.goal-mode pre{white-space:pre-wrap;overflow-wrap:anywhere}.gm-scenarios,.gm-buttons{display:none}
+}
