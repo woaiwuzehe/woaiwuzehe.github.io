@@ -17,7 +17,7 @@ export function ProjectSections({slug}:{slug:string}){
   const root=marker.current?.closest('.project-layout')?.querySelector('main'),selector=selectors[slug];if(!root||!selector)return;
   const scan=()=>{
    const headings=[...root.querySelectorAll<HTMLElement>(selector)];
-   const next=headings.map((heading,i)=>{if(!heading.id)heading.id=`${slug}-section-${i+1}`;heading.dataset.sectionAnchor='';return {id:heading.id,label:heading.textContent?.trim()||''};});
+   const next=headings.map((heading,i)=>{if(!heading.id)heading.id=`${slug}-section-${i+1}`;heading.dataset.sectionAnchor='';return {id:heading.id,label:heading.dataset.sectionLabel||heading.textContent?.trim()||''};});
    setEntries(old=>JSON.stringify(old)===JSON.stringify(next)?old:next);
    setSlot(root.querySelector('[data-contents-slot]'));
   };

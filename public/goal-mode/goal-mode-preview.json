@@ -1,811 +1,999 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "audit_time": "2026-11-30T17:56:22.047847+00:00",
+  "source_sha256": "65e3531391032066bdbbe5137fdbb043c3bcc4d69656134fdffad274da36dbfb",
+  "repository": "https://github.com/woaiwuzehe/goal-mode",
+  "validation": {
+    "tests": 28,
+    "status": "passed"
+  },
   "history": {
-    "name": "real-openai-07",
     "run_id": "c077840bf7f044bebd9bb8aec2349159",
-    "kind": "Historical real model run",
     "model": "gpt-4.1-mini",
-    "assessment": "Agent declared complete; subsequent inspection found a regression in preserved behavior.",
-    "agent_state": "complete",
+    "state": "complete",
     "stats": {
       "goal_turns": 4,
       "model_calls": 33,
       "tool_calls": 32,
-      "elapsed_seconds": 135.563,
-      "compactions": 16
+      "elapsed_seconds": 135.563
     },
-    "events": [
-      {
-        "id": 1,
-        "category": "goal",
-        "title": "Goal created",
-        "detail": "Add JSONL input to the row counter. Select JSONL by the .jsonl file extension and accept one JSON object per nonblank line. Report malformed JSON and non-object records with the input filename and physical line number. Keep existing CSV behavior and do not add dependencies. Add unit tests for valid and invalid JSONL, run the full suite, and update the README with how to run the CLI and what JSONL records it accepts.",
-        "seconds": 0.004,
-        "goal_version": 1
-      },
-      {
-        "id": 2,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 0.742,
-        "goal_version": 1
-      },
-      {
-        "id": 3,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 0.747,
-        "goal_version": 1
-      },
-      {
-        "id": 4,
-        "category": "edit",
-        "title": "Write count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 5.069,
-        "goal_version": 1
-      },
-      {
-        "id": 5,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 5.078,
-        "goal_version": 1
-      },
-      {
-        "id": 6,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 22.665,
-        "goal_version": 1
-      },
-      {
-        "id": 7,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 22.679,
-        "goal_version": 1
-      },
-      {
-        "id": 8,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 22.679,
-        "goal_version": 1
-      },
-      {
-        "id": 9,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 23.481,
-        "goal_version": 1
-      },
-      {
-        "id": 10,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 23.487,
-        "goal_version": 1
-      },
-      {
-        "id": 11,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 31.603,
-        "goal_version": 1
-      },
-      {
-        "id": 12,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 31.617,
-        "goal_version": 1
-      },
-      {
-        "id": 13,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 31.617,
-        "goal_version": 1
-      },
-      {
-        "id": 14,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 32.235,
-        "goal_version": 1
-      },
-      {
-        "id": 15,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 32.241,
-        "goal_version": 1
-      },
-      {
-        "id": 16,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 38.443,
-        "goal_version": 1
-      },
-      {
-        "id": 17,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 38.453,
-        "goal_version": 1
-      },
-      {
-        "id": 18,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 38.453,
-        "goal_version": 1
-      },
-      {
-        "id": 19,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 39.284,
-        "goal_version": 1
-      },
-      {
-        "id": 20,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 39.293,
-        "goal_version": 1
-      },
-      {
-        "id": 21,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 46.477,
-        "goal_version": 1
-      },
-      {
-        "id": 22,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 46.49,
-        "goal_version": 1
-      },
-      {
-        "id": 23,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 46.49,
-        "goal_version": 1
-      },
-      {
-        "id": 24,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 47.143,
-        "goal_version": 1
-      },
-      {
-        "id": 25,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 47.149,
-        "goal_version": 1
-      },
-      {
-        "id": 26,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 47.149,
-        "goal_version": 1
-      },
-      {
-        "id": 27,
-        "category": "edit",
-        "title": "Write count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 50.396,
-        "goal_version": 1
-      },
-      {
-        "id": 28,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 50.405,
-        "goal_version": 1
-      },
-      {
-        "id": 29,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 56.978,
-        "goal_version": 1
-      },
-      {
-        "id": 30,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 56.988,
-        "goal_version": 1
-      },
-      {
-        "id": 31,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 56.988,
-        "goal_version": 1
-      },
-      {
-        "id": 32,
-        "category": "test",
-        "title": "Run workspace tests",
-        "detail": "The fixed unittest command was dispatched against this workspace version.",
-        "seconds": 57.68,
-        "goal_version": 1
-      },
-      {
-        "id": 33,
-        "category": "test",
-        "title": "test → failed",
-        "detail": "1 tests reported; status failed.",
-        "seconds": 57.791,
-        "goal_version": 1
-      },
-      {
-        "id": 34,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 64.046,
-        "goal_version": 1
-      },
-      {
-        "id": 35,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 64.061,
-        "goal_version": 1
-      },
-      {
-        "id": 36,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 64.061,
-        "goal_version": 1
-      },
-      {
-        "id": 37,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 64.858,
-        "goal_version": 1
-      },
-      {
-        "id": 38,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 64.867,
-        "goal_version": 1
-      },
-      {
-        "id": 39,
-        "category": "edit",
-        "title": "Write README.md",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 69.427,
-        "goal_version": 1
-      },
-      {
-        "id": 40,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 69.437,
-        "goal_version": 1
-      },
-      {
-        "id": 41,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 69.548,
-        "goal_version": 1
-      },
-      {
-        "id": 42,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 70.198,
-        "goal_version": 1
-      },
-      {
-        "id": 43,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 70.205,
-        "goal_version": 1
-      },
-      {
-        "id": 44,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 81.222,
-        "goal_version": 1
-      },
-      {
-        "id": 45,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 81.231,
-        "goal_version": 1
-      },
-      {
-        "id": 46,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 81.231,
-        "goal_version": 1
-      },
-      {
-        "id": 47,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 81.864,
-        "goal_version": 1
-      },
-      {
-        "id": 48,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 81.871,
-        "goal_version": 1
-      },
-      {
-        "id": 49,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 86.795,
-        "goal_version": 1
-      },
-      {
-        "id": 50,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 86.802,
-        "goal_version": 1
-      },
-      {
-        "id": 51,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 86.802,
-        "goal_version": 1
-      },
-      {
-        "id": 52,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 87.394,
-        "goal_version": 1
-      },
-      {
-        "id": 53,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 87.398,
-        "goal_version": 1
-      },
-      {
-        "id": 54,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 93.109,
-        "goal_version": 1
-      },
-      {
-        "id": 55,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 93.117,
-        "goal_version": 1
-      },
-      {
-        "id": 56,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 93.117,
-        "goal_version": 1
-      },
-      {
-        "id": 57,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 93.994,
-        "goal_version": 1
-      },
-      {
-        "id": 58,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 94.001,
-        "goal_version": 1
-      },
-      {
-        "id": 59,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 106.146,
-        "goal_version": 1
-      },
-      {
-        "id": 60,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 106.158,
-        "goal_version": 1
-      },
-      {
-        "id": 61,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 106.27,
-        "goal_version": 1
-      },
-      {
-        "id": 62,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 107.034,
-        "goal_version": 1
-      },
-      {
-        "id": 63,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 107.04,
-        "goal_version": 1
-      },
-      {
-        "id": 64,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 115.553,
-        "goal_version": 1
-      },
-      {
-        "id": 65,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 115.58,
-        "goal_version": 1
-      },
-      {
-        "id": 66,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 115.58,
-        "goal_version": 1
-      },
-      {
-        "id": 67,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 116.465,
-        "goal_version": 1
-      },
-      {
-        "id": 68,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 116.485,
-        "goal_version": 1
-      },
-      {
-        "id": 69,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 124.171,
-        "goal_version": 1
-      },
-      {
-        "id": 70,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 124.199,
-        "goal_version": 1
-      },
-      {
-        "id": 71,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 124.2,
-        "goal_version": 1
-      },
-      {
-        "id": 72,
-        "category": "tool",
-        "title": "Tool · read",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 125.068,
-        "goal_version": 1
-      },
-      {
-        "id": 73,
-        "category": "tool",
-        "title": "read → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 125.083,
-        "goal_version": 1
-      },
-      {
-        "id": 74,
-        "category": "edit",
-        "title": "Write tests/test_count_rows.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 131.251,
-        "goal_version": 1
-      },
-      {
-        "id": 75,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 131.28,
-        "goal_version": 1
-      },
-      {
-        "id": 76,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 131.281,
-        "goal_version": 1
-      },
-      {
-        "id": 77,
-        "category": "test",
-        "title": "Run workspace tests",
-        "detail": "The fixed unittest command was dispatched against this workspace version.",
-        "seconds": 132.102,
-        "goal_version": 1
-      },
-      {
-        "id": 78,
-        "category": "test",
-        "title": "test → ok",
-        "detail": "4 tests reported; status ok.",
-        "seconds": 132.258,
-        "goal_version": 1
-      },
-      {
-        "id": 79,
-        "category": "tool",
-        "title": "Tool · diff",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 133.217,
-        "goal_version": 1
-      },
-      {
-        "id": 80,
-        "category": "tool",
-        "title": "diff → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 133.273,
-        "goal_version": 1
-      },
-      {
-        "id": 81,
-        "category": "context",
-        "title": "Context compacted",
-        "detail": "Conversation history was shortened; goal state and the evidence ledger were retained.",
-        "seconds": 133.273,
-        "goal_version": 1
-      },
-      {
-        "id": 82,
-        "category": "review",
-        "title": "Completion review accepted",
-        "detail": "The same configured model, in a fresh read-only context, accepted the cited evidence.",
-        "seconds": 135.559,
-        "goal_version": 1
-      },
-      {
-        "id": 83,
-        "category": "status",
-        "title": "Agent state → complete",
-        "detail": "current requirements reviewed against workspace evidence",
-        "seconds": 135.56,
-        "goal_version": 1
-      }
-    ],
-    "source": "sample-output/real-openai-07/trace.jsonl",
-    "trace_sha256": "101d3a7a663e3479563fb69ba767927b51a3baacb393568a29916497adc92c95",
-    "diff_sha256": "d4356ae18ed0079fff636cf90cda848c11b1a9f82dff04772f6667bd39482b90"
+    "assessment": "Agent declared complete; subsequent inspection found a regression in preserved behavior.",
+    "current_suite_recheck": {
+      "tests": 4,
+      "status": "passed"
+    },
+    "original_suite_recheck": {
+      "tests": 1,
+      "status": "failed"
+    },
+    "preserved_baseline_in_trace": false,
+    "original_hashes": {
+      "final.diff": "d4356ae18ed0079fff636cf90cda848c11b1a9f82dff04772f6667bd39482b90",
+      "run.json": "c54ce594c696d9cef5a51c73df8bddf100d5a316023094b3fd12c018c7fdbe59",
+      "task.txt": "d85c62df327f35d55d8b20c54c270f290c3d4649266bffe8bbba9f59da6e19e4",
+      "trace.jsonl": "101d3a7a663e3479563fb69ba767927b51a3baacb393568a29916497adc92c95"
+    }
   },
   "manual": {
+    "kind": "Manual repair",
     "run_id": "8c7944bb20a44f448a93a8d7a3a660c4",
-    "kind": "Manual compatibility repair — not autonomous agent output",
-    "source": "sample-output/manual-repair-07-8c7944bb20a4",
-    "historical_original_suite": "failed",
-    "current_suite": "ok",
-    "current_tests": 5,
-    "original_csv_test_preserved": true,
-    "extended_suite": "ok",
-    "extended_tests": 10,
-    "model_calls": 0
+    "model_calls": 0,
+    "current": {
+      "tests": 5,
+      "status": "passed"
+    },
+    "extended": {
+      "tests": 5,
+      "status": "passed"
+    },
+    "original_csv_test_unchanged": true
   },
-  "scripted": {
-    "kind": "Scripted-model acceptance test",
-    "source": "tests/test_acceptance.py::test_h_passing_old_tests_cannot_verify_new_code",
-    "run_id": "615ba6188d274111807086c78ab9e20b",
-    "state": "blocked",
-    "events": [
-      {
-        "id": 1,
-        "category": "goal",
-        "title": "Goal created",
-        "detail": "Change app and verify the changed code",
-        "seconds": 0.007,
-        "goal_version": 1
-      },
-      {
-        "id": 2,
-        "category": "test",
-        "title": "Run workspace tests",
-        "detail": "The fixed unittest command was dispatched against this workspace version.",
-        "seconds": 0.031,
-        "goal_version": 1
-      },
-      {
-        "id": 3,
-        "category": "test",
-        "title": "test → ok",
-        "detail": "1 tests reported; status ok.",
-        "seconds": 0.274,
-        "goal_version": 1
-      },
-      {
-        "id": 4,
-        "category": "edit",
-        "title": "Write app.py",
-        "detail": "The runtime dispatched a file write. This is a recorded event, not a browser action.",
-        "seconds": 0.288,
-        "goal_version": 1
-      },
-      {
-        "id": 5,
-        "category": "edit",
-        "title": "write → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 0.311,
-        "goal_version": 1
-      },
-      {
-        "id": 6,
-        "category": "tool",
-        "title": "Tool · diff",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 0.329,
-        "goal_version": 1
-      },
-      {
-        "id": 7,
-        "category": "tool",
-        "title": "diff → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 0.349,
-        "goal_version": 1
-      },
-      {
-        "id": 8,
-        "category": "tool",
-        "title": "Tool · diff",
-        "detail": "Runtime-dispatched workspace tool.",
-        "seconds": 0.364,
-        "goal_version": 1
-      },
-      {
-        "id": 9,
-        "category": "tool",
-        "title": "diff → ok",
-        "detail": "Recorded tool result: ok.",
-        "seconds": 0.388,
-        "goal_version": 1
-      },
-      {
-        "id": 10,
-        "category": "review",
-        "title": "Completion review rejected",
-        "detail": "latest test is absent, failed or stale",
-        "seconds": 0.407,
-        "goal_version": 1
-      },
-      {
-        "id": 11,
-        "category": "status",
-        "title": "Agent state → blocked",
-        "detail": "1 consecutive turns without new workspace or test evidence",
-        "seconds": 0.474,
-        "goal_version": 1
-      }
-    ],
-    "trace_sha256": "3e3e1afa087f84cffc95a6e2ba058012b6480b12bd41f04f455474a72f9e74a4"
-  },
-  "new_real": {
-    "state": "Not run",
-    "reason": "Additional outbound-data approval required; no new model request was made.",
-    "prepared": true,
-    "budget": 40,
-    "deadline_seconds": 360
-  },
-  "runtime": {
-    "language": "Python standard library",
-    "mode": "Single-user CLI",
-    "review": "Fresh context, same configured model",
-    "cross_process_recovery": false,
-    "security_sandbox": false,
-    "offline_tests": 23
-  }
+  "new_real_run": null,
+  "scenarios": [
+    {
+      "id": "goal",
+      "title": "Goal changed",
+      "kind": "Deterministic acceptance test",
+      "source": "tests/test_control_boundaries.py::test_edit_rejects_pending_write_response_before_dispatch",
+      "trace_sha256": "f3dcb1480d47b6ab3f6ad870fadae32a0945fe1b697f4392913151f058968e54",
+      "focus": 2,
+      "events": [
+        {
+          "id": 1,
+          "category": "goal",
+          "title": "Goal created",
+          "detail": "Change value after checking the current goal",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": 0,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 2,
+          "category": "goal",
+          "title": "Control: edit",
+          "detail": "Authority changes now; an already-dispatched action still reaches its boundary.",
+          "goal_version": 2,
+          "request_version": null,
+          "control_epoch": 1,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 3,
+          "category": "goal",
+          "title": "Old response rejected",
+          "detail": "Goal identity, state or control epoch changed before further dispatch",
+          "goal_version": 2,
+          "request_version": 1,
+          "control_epoch": 1,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 4,
+          "category": "status",
+          "title": "Agent state: blocked",
+          "detail": "1 consecutive turns without new workspace or test evidence",
+          "goal_version": 2,
+          "request_version": null,
+          "control_epoch": 1,
+          "workspace_version": null,
+          "workspace_before": null
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence became stale",
+      "kind": "Deterministic acceptance test",
+      "source": "tests/test_acceptance.py::test_h_passing_old_tests_cannot_verify_new_code",
+      "trace_sha256": "58783b864764685a524b55a45c2b673ceebccaed889adc6bded2938d75b64a34",
+      "focus": 9,
+      "events": [
+        {
+          "id": 1,
+          "category": "goal",
+          "title": "Goal created",
+          "detail": "Change app and verify the changed code",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": 0,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 2,
+          "category": "test",
+          "title": "Dispatch test",
+          "detail": "Path: workspace",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": 0,
+          "workspace_version": "5e226cf00390383c38f9d3fb6050a76be4c4a1b3091f2bbfed24d0f69350c2f9",
+          "workspace_before": null
+        },
+        {
+          "id": 3,
+          "category": "test",
+          "title": "test → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": 0,
+          "workspace_version": "5e226cf00390383c38f9d3fb6050a76be4c4a1b3091f2bbfed24d0f69350c2f9",
+          "workspace_before": "5e226cf00390383c38f9d3fb6050a76be4c4a1b3091f2bbfed24d0f69350c2f9"
+        },
+        {
+          "id": 4,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: app.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": 0,
+          "workspace_version": "5e226cf00390383c38f9d3fb6050a76be4c4a1b3091f2bbfed24d0f69350c2f9",
+          "workspace_before": null
+        },
+        {
+          "id": 5,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": 0,
+          "workspace_version": "715b757b2bc71eed32cfbf081b948465a48d423baf9926630515b99d77e3e072",
+          "workspace_before": "5e226cf00390383c38f9d3fb6050a76be4c4a1b3091f2bbfed24d0f69350c2f9"
+        },
+        {
+          "id": 6,
+          "category": "tool",
+          "title": "Dispatch diff",
+          "detail": "Path: workspace",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": 0,
+          "workspace_version": "715b757b2bc71eed32cfbf081b948465a48d423baf9926630515b99d77e3e072",
+          "workspace_before": null
+        },
+        {
+          "id": 7,
+          "category": "tool",
+          "title": "diff → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": 0,
+          "workspace_version": "715b757b2bc71eed32cfbf081b948465a48d423baf9926630515b99d77e3e072",
+          "workspace_before": "715b757b2bc71eed32cfbf081b948465a48d423baf9926630515b99d77e3e072"
+        },
+        {
+          "id": 8,
+          "category": "tool",
+          "title": "Dispatch diff",
+          "detail": "Path: workspace",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": 0,
+          "workspace_version": "715b757b2bc71eed32cfbf081b948465a48d423baf9926630515b99d77e3e072",
+          "workspace_before": null
+        },
+        {
+          "id": 9,
+          "category": "tool",
+          "title": "diff → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": 0,
+          "workspace_version": "715b757b2bc71eed32cfbf081b948465a48d423baf9926630515b99d77e3e072",
+          "workspace_before": "715b757b2bc71eed32cfbf081b948465a48d423baf9926630515b99d77e3e072"
+        },
+        {
+          "id": 10,
+          "category": "review",
+          "title": "Completion rejected",
+          "detail": "latest test is absent, failed or stale",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": 0,
+          "workspace_version": "715b757b2bc71eed32cfbf081b948465a48d423baf9926630515b99d77e3e072",
+          "workspace_before": null
+        },
+        {
+          "id": 11,
+          "category": "status",
+          "title": "Agent state: blocked",
+          "detail": "1 consecutive turns without new workspace or test evidence",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": 0,
+          "workspace_version": null,
+          "workspace_before": null
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Historical compatibility failure",
+      "kind": "Historical model run",
+      "source": "sample-output/real-openai-07/trace.jsonl",
+      "trace_sha256": "101d3a7a663e3479563fb69ba767927b51a3baacb393568a29916497adc92c95",
+      "focus": 66,
+      "events": [
+        {
+          "id": 1,
+          "category": "goal",
+          "title": "Goal created",
+          "detail": "Add JSONL input to the row counter. Select JSONL by the .jsonl file extension and accept one JSON object per nonblank line. Report malformed JSON and non-object records with the input filename and physical line number. Keep existing CSV behavior and do not add dependencies. Add unit tests for valid and invalid JSONL, run the full suite, and update the README with how to run the CLI and what JSONL records it accepts.",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 2,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 3,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 4,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 5,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 6,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 7,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 8,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 9,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 10,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 11,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 12,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 13,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 14,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 15,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 16,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 17,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 18,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 19,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 20,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 21,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 22,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 23,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 24,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 25,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 26,
+          "category": "test",
+          "title": "Dispatch test",
+          "detail": "Path: workspace",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 27,
+          "category": "test",
+          "title": "test → failed",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 28,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 29,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 30,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 31,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 32,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: README.md",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 33,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 34,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 35,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 36,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 37,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 38,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 39,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 40,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 41,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 42,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 43,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 44,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 45,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 46,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 47,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 48,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 49,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 50,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 51,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 52,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 53,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 54,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 55,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 56,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 57,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 58,
+          "category": "tool",
+          "title": "Dispatch read",
+          "detail": "Path: count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 59,
+          "category": "tool",
+          "title": "read → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 60,
+          "category": "edit",
+          "title": "Dispatch write",
+          "detail": "Path: tests/test_count_rows.py",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 61,
+          "category": "edit",
+          "title": "write → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 62,
+          "category": "test",
+          "title": "Dispatch test",
+          "detail": "Path: workspace",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 63,
+          "category": "test",
+          "title": "test → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 64,
+          "category": "tool",
+          "title": "Dispatch diff",
+          "detail": "Path: workspace",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 65,
+          "category": "tool",
+          "title": "diff → ok",
+          "detail": "Recorded tool result; this browser does not execute it.",
+          "goal_version": 1,
+          "request_version": 1,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 66,
+          "category": "review",
+          "title": "Completion allowed",
+          "detail": "Current cited evidence satisfied the completion protocol.",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        },
+        {
+          "id": 67,
+          "category": "status",
+          "title": "Agent state: complete",
+          "detail": "current requirements reviewed against workspace evidence",
+          "goal_version": 1,
+          "request_version": null,
+          "control_epoch": null,
+          "workspace_version": null,
+          "workspace_before": null
+        }
+      ]
+    }
+  ],
+  "failure_excerpt": [
+    " def count_rows(path):",
+    "-    with open(path, encoding=\"utf-8\", newline=\"\") as stream:",
+    "-        return sum(1 for _ in csv.DictReader(stream))",
+    "+    if path.endswith(\".jsonl\"):"
+  ],
+  "repair_excerpt": [
+    " def count_rows(path):",
+    "+    path = os.fspath(path)",
+    "     if path.endswith(\".jsonl\"):"
+  ],
+  "source_commit": "f6956db02bf2d83da14a152967bd0d5fb6e219c5",
+  "implementation_url": "https://github.com/woaiwuzehe/goal-mode/blob/f6956db02bf2d83da14a152967bd0d5fb6e219c5/src/session.py#L355"
 }

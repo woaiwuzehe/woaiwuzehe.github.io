@@ -92,24 +92,28 @@ Vite supports direct route access and refresh. The production build provides sta
 For GitHub Pages, `npm.cmd run build` now generates a real directory-index entry for each of the five project routes, so Pages does not need a rewrite. The deployment prefix is configured by `PAGES_BASE_PATH` and automatically discovered in `.github/workflows/pages.yml`. Run `npm.cmd run test:pages` to verify the built site on strict static hosting, including a repository subpath. See [deployment setup and verification](DEPLOYMENT.md). The final public URL and branch must come from the actual target GitHub repository, which was not present in this checkout's original Git metadata.
 # Goal Mode / Project 02
 
-Project 02 reads only the curated public `public/goal-mode/goal-mode-preview.json`.
-It distinguishes the historical real run (07, with a subsequently identified regression),
-the scripted stale-evidence acceptance test, the separate manual repair, and a new
-real demo that has not run. No browser model calls or workspace access are made.
+The public source is https://github.com/woaiwuzehe/goal-mode. The page separates
+historical model failure, deterministic acceptance tests and manual repair.
+It fetches only static public artifacts, never a local workspace or model API.
 
-To refresh the public record after running the source offline tests and the scripted
-stale-evidence acceptance test, use:
+To refresh evidence, run the source repository's offline exporter into a **new**
+directory, commit and push its safe artifacts, then sync the committed version:
 
 ```powershell
-python scripts/export-goal-mode.py --source "E:\coding agent" --fake artifacts/goal-mode-fake-current
+# In the Goal Mode repository (no model request):
+python -B examples/offline_demo.py --output .goal-agent/new-evidence
+# In this website repository; --evidence is relative to the source repository:
+python scripts/sync-goal-mode.py --source "E:\coding agent" --evidence .goal-agent/new-evidence
 npm.cmd run build
 npm.cmd run test:pages
 ```
 
-The exporter allowlists event summaries; it does not copy raw conversations,
-credentials, source configuration, ZIPs or machine paths. Local screenshots and
-test transcripts stay in ignored `artifacts/`.
-
+For the checked-in release use `--evidence evidence/published-2026-11-30`.
+Only the public JSON and two reviewed diffs are copied. Validation occurs before
+replacement; a copy failure restores the earlier files. The snapshot records the
+source commit and pinned implementation URL. `export-goal-mode.py` remains a
+compatibility entry point for the same schema-2 sync, without the old `--fake` option.
+Raw logs, conversations, environment files and ZIP archives stay local.
 
 
 Readable project order is DesignRepair, Goal Mode, Little Orbits, Movie2Song. The index has five slots: Design into Motion has a collage-only page at `/projects/future-project-05` and is excluded from the four-write-up navigation loop. Stable slugs and `mapSlot` are independent of display numbering. The unpublished Project 03 record is retained outside the public list; its legacy URL shows an unpublished message. Contact addresses and the external Google meeting link are configured in `src/personal.ts`; no meeting backend or embedded calendar is used.

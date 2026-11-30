@@ -1,0 +1,16 @@
+--- historical-07/count_rows.py
++++ manual-repair/count_rows.py
+@@ -1,11 +1,13 @@
+ """Summarize CSV and JSONL rows."""
+ import argparse
+ import csv
++import os
+ import json
+ import sys
+ 
+ 
+ def count_rows(path):
++    path = os.fspath(path)
+     if path.endswith(".jsonl"):
+         count = 0
+         with open(path, encoding="utf-8") as f:

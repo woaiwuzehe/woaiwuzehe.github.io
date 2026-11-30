@@ -10,13 +10,15 @@ test('Goal Mode static recording, filters, navigation and responsive layout',asy
   await page.locator('#index-project-02').click();await page.reload();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Goal Mode');
   await expect(page.locator('.gm-caution')).toHaveText('Agent declared complete; subsequent inspection found a regression in preserved behavior.');
+  await expect(page.locator('.project-source-link')).toHaveAttribute('href','https://github.com/woaiwuzehe/goal-mode');
+  await expect(page.locator('.gm-event h3')).toHaveText('Old response rejected');await expect(page.locator('.gm-event')).toContainText('Goal v2 · Request v1');
   const previous=page.getByRole('button',{name:'Previous'}),next=page.getByRole('button',{name:'Next'});
-  await expect(previous).toBeDisabled();await next.click();await expect(previous).toBeEnabled();await previous.click();
-  const filter=page.getByRole('combobox',{name:'Event filter'});
+  await expect(previous).toBeEnabled();await previous.click();await next.click();await expect(page.locator('.gm-event h3')).toHaveText('Old response rejected');
+  await page.getByRole('button',{name:'Evidence became stale',exact:true}).click();await expect(page.locator('.gm-event h3')).toHaveText('Completion rejected');await expect(page.locator('.gm-event')).toContainText('stale');
+  await page.getByRole('button',{name:'Historical compatibility failure',exact:true}).click();await expect(page.locator('.gm-event')).toContainText('subsequent inspection');
+  await page.getByText('Full event list & filter',{exact:true}).click();const filter=page.getByRole('combobox',{name:'Event filter'});
   for(const value of ['test','edit','review','status','all']){await filter.selectOption(value);await expect(previous).toBeDisabled();await expect(page.locator('.gm-event')).toBeVisible();}
-  await page.getByText('Offline validation & the prepared real demo',{exact:true}).click();
-  await expect(page.getByText('23 runtime and compatibility tests passed.',{exact:false})).toBeVisible();
-  await expect(page.getByText('Not run',{exact:true})).toBeVisible();
+  await expect(page.getByRole('cell',{name:'28 tests · passed',exact:true})).toBeVisible();await expect(page.getByRole('cell',{name:'Not run in this audit',exact:true})).toBeVisible();
   await page.screenshot({path:`artifacts/goal-mode-${info.project.name}-detail.png`,fullPage:true});
   for(const width of info.project.name==='mobile'?[390,375,320]:[1440,1024]){
     await page.setViewportSize({width,height:844});

@@ -1,0 +1,21 @@
+.gm-diff-grid,.gm-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:24px 0}
+.gm-diff-grid>div,.gm-check-grid>article{min-width:0}
+.goal-mode pre{max-width:100%;overflow:auto;margin:16px 0;padding:16px;background:var(--theme-surface-f2f1ec);border:1px solid var(--line);font:14px/1.6 Consolas,'Liberation Mono',monospace}
+.gm-check-grid>article{border-top:1px solid var(--line);padding-top:16px}
+.gm-state-flow{padding:0;margin:24px 0;list-style:none}
+.gm-state-flow li{position:relative;border-left:1px solid var(--line);padding:0 0 24px 16px}
+.gm-state-flow li:last-child{padding-bottom:0}
+.gm-state-flow li:before{content:'';position:absolute;left:-4px;top:7px;width:7px;height:7px;background:var(--theme-surface-ffffff);border:1px solid currentColor}
+.gm-state-flow span{display:block;color:var(--pink);font:14px/1.4 var(--mono);margin-bottom:8px}
+.gm-scenarios,.gm-use-links{display:flex;gap:8px 16px;flex-wrap:wrap;margin:24px 0}
+.gm-scenarios [aria-pressed=true]{color:var(--pink);border-color:var(--pink)}
+.gm-recording details{margin-top:16px;padding-top:8px}
+.gm-recording select{display:block;width:100%;max-width:260px;min-height:44px;background:var(--theme-surface-ffffff);color:inherit;font:inherit;border:1px solid var(--line);padding:8px}
+.gm-event-list{max-height:240px;overflow:auto;padding-left:24px;margin-bottom:0}
+.gm-event-list button{min-height:44px;border:0;background:none;color:inherit;font:14px/1.4 var(--mono);text-align:left;cursor:pointer}
+.gm-event-list [aria-current]{color:var(--pink);text-decoration:underline;text-underline-offset:4px}
+.gm-event-list button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.gm-table-wrap{overflow:auto}
+.gm-use-links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){.gm-diff-grid,.gm-check-grid{grid-template-columns:1fr;gap:24px}.gm-scenarios{gap:8px}.gm-scenarios button{white-space:normal}}
+@media print{.goal-mode h2,.goal-mode h3{break-after:avoid}.gm-diff-grid>div,.gm-check-grid>article,.gm-recording{break-inside:avoid}.gm-event-list{max-height:none;overflow:visible}.goal-mode pre{white-space:pre-wrap;overflow-wrap:anywhere}.gm-scenarios,.gm-buttons{display:none}}

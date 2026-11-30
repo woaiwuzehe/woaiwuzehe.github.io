@@ -1,0 +1,3 @@
+
+# Recorded patch bytes are evidence, including blank context lines.
+public/goal-mode/*.diff -text whitespace=cr-at-eol,-blank-at-eol

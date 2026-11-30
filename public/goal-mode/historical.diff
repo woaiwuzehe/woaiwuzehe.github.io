@@ -1,0 +1,165 @@
+--- a/README.md
++++ b/README.md
+@@ -1,8 +1,44 @@
+-# Row counter
++# Row Counter
+ 
+-Run with Python 3.10 or newer.
++This tool counts rows in CSV and JSONL files.
+ 
+-    python count_rows.py input.csv
+-    python -m unittest discover -s tests -v
++## Usage
+ 
+-CSV records are counted after the header.
++Run from the command line specifying a CSV or JSONL file:
++
++```bash
++python count_rows.py path/to/file.csv
++python count_rows.py path/to/file.jsonl
++```
++
++- For CSV files, the file must have a header row. Counts data rows.
++- For JSONL files (.jsonl extension), expects one JSON object per nonblank line.
++
++Malformed JSON lines or lines with non-object JSON will print an error message to stderr indicating the filename and physical line number but will not stop processing. Blank lines are ignored.
++
++## JSONL Format
++- Each nonblank line must be a valid JSON object ({}).
++- Lines with malformed JSON or non-object JSON (e.g., arrays, numbers) are reported.
++- Example valid JSONL:
++  ```jsonl
++  {"key1": "value1"}
++  {"key2": 123}
++  ```
++
++## Examples
++
++Count rows in CSV:
++```
++python count_rows.py data.csv
++```
++
++Count rows in JSONL:
++```
++python count_rows.py data.jsonl
++```
++
++Errors will be reported to stderr, e.g.,
++```
++Malformed JSON in data.jsonl line 3: Expecting value
++Non-object JSON record in data.jsonl line 5
++```
+--- a/count_rows.py
++++ b/count_rows.py
+@@ -1,16 +1,36 @@
+-"""Summarize CSV rows."""
++"""Summarize CSV and JSONL rows."""
+ import argparse
+ import csv
++import json
++import sys
+ 
+ 
+ def count_rows(path):
+-    with open(path, encoding="utf-8", newline="") as stream:
+-        return sum(1 for _ in csv.DictReader(stream))
++    if path.endswith(".jsonl"):
++        count = 0
++        with open(path, encoding="utf-8") as f:
++            for lineno, line in enumerate(f, start=1):
++                line = line.strip()
++                if not line:
++                    continue
++                try:
++                    obj = json.loads(line)
++                except json.JSONDecodeError as exc:
++                    print(f"Malformed JSON in {path} line {lineno}: {exc.msg}", file=sys.stderr)
++                    continue
++                if not isinstance(obj, dict):
++                    print(f"Non-object JSON record in {path} line {lineno}", file=sys.stderr)
++                    continue
++                count += 1
++        return count
++    else:
++        with open(path, encoding="utf-8", newline="") as stream:
++            return sum(1 for _ in csv.DictReader(stream))
+ 
+ 
+ def main():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("path", help="CSV file with a header")
++    parser.add_argument("path", help="CSV or JSONL file")
+     args = parser.parse_args()
+     print(count_rows(args.path))
+ 
+--- a/tests/test_count_rows.py
++++ b/tests/test_count_rows.py
+@@ -1,13 +1,58 @@
++import io
++import sys
++import unittest
+ import tempfile
+-import unittest
+-from pathlib import Path
++import os
++from contextlib import redirect_stdout, redirect_stderr
+ 
+-from count_rows import count_rows
++import count_rows
+ 
++class TestCountRows(unittest.TestCase):
++    def test_count_valid_jsonl(self):
++        data = '{"a":1}\n{"b":2}\n'  # two valid JSON objects
++        with tempfile.NamedTemporaryFile("w+", suffix=".jsonl", delete=False, encoding="utf-8") as f:
++            f.write(data)
++            f.flush()
++            count = count_rows.count_rows(f.name)
++        os.unlink(f.name)
++        self.assertEqual(count, 2)
+ 
+-class CountRowsTests(unittest.TestCase):
+-    def test_csv_header_is_not_counted(self):
+-        with tempfile.TemporaryDirectory() as directory:
+-            path = Path(directory) / "input.csv"
+-            path.write_text("name,score\nAda,10\nLin,8\n", encoding="utf-8")
+-            self.assertEqual(count_rows(path), 2)
++    def test_count_jsonl_with_blank_lines(self):
++        data = '\n{"a":1}\n\n{"b":2}\n\n'
++        with tempfile.NamedTemporaryFile("w+", suffix=".jsonl", delete=False, encoding="utf-8") as f:
++            f.write(data)
++            f.flush()
++            count = count_rows.count_rows(f.name)
++        os.unlink(f.name)
++        self.assertEqual(count, 2)
++
++    def test_count_jsonl_with_non_object_and_malformed(self):
++        # Lines:
++        # 1: valid JSON object
++        # 2: JSON array (non-object)
++        # 3: malformed JSON
++        # 4: valid JSON object
++        data = '{"a":1}\n[1,2,3]\n{"a"\n{"b":2}\n'
++        with tempfile.NamedTemporaryFile("w+", suffix=".jsonl", delete=False, encoding="utf-8") as f:
++            f.write(data)
++            f.flush()
++            stderr = io.StringIO()
++            with redirect_stderr(stderr):
++                count = count_rows.count_rows(f.name)
++        os.unlink(f.name)
++        self.assertEqual(count, 2)  # only two valid object lines
++        err_output = stderr.getvalue()
++        self.assertIn(f"Malformed JSON in {f.name} line 3", err_output)
++        self.assertIn(f"Non-object JSON record in {f.name} line 2", err_output)
++
++    def test_count_csv_pass_through(self):
++        data = 'a,b\n1,2\n3,4\n'
++        with tempfile.NamedTemporaryFile("w+", suffix=".csv", delete=False, encoding="utf-8", newline='') as f:
++            f.write(data)
++            f.flush()
++            count = count_rows.count_rows(f.name)
++        os.unlink(f.name)
++        self.assertEqual(count, 2)  # two rows
++
++if __name__ == '__main__':
++    unittest.main()

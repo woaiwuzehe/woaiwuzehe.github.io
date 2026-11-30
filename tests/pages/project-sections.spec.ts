@@ -37,12 +37,12 @@ test('Project contents, direct hashes, history and responsive layout',async({pag
 test('Delayed run data restores a deep link once, without overriding user input',async({page})=>{
  let release=()=>{};let gate=new Promise<void>(resolve=>{release=resolve;});
  await page.route('**/goal-mode/goal-mode-preview.json',async route=>{await gate;await route.continue();});
- await page.goto('./projects/project-02/#project-02-section-4');
- await expect(page.getByText('Loading recorded events…',{exact:true})).toBeVisible();release();
- await expect(page.locator('.gm-caution')).toBeVisible();
- await expect.poll(()=>page.locator('#project-02-section-4').evaluate(e=>Math.round(e.getBoundingClientRect().top))).toBe(32);
+ await page.goto('./projects/project-02/#gm-evidence');
+ await expect(page.getByRole('status').filter({hasText:'Loading recorded evidence'})).toBeVisible();release();
+ await expect(page.getByRole('heading',{name:'Old response rejected'})).toBeVisible();
+ await expect.poll(()=>page.locator('#gm-evidence').evaluate(e=>Math.round(e.getBoundingClientRect().top))).toBe(32);
  gate=new Promise<void>(resolve=>{release=resolve;});
- await page.reload();await expect(page.getByText('Loading recorded events…',{exact:true})).toBeVisible();
+ await page.reload();await expect(page.getByRole('status').filter({hasText:'Loading recorded evidence'})).toBeVisible();
  await page.keyboard.press('Home');await page.evaluate(()=>window.scrollTo(0,0));release();
- await expect(page.locator('.gm-caution')).toBeAttached();expect(await page.evaluate(()=>window.scrollY)).toBe(0);
+ await expect(page.getByRole('heading',{name:'Old response rejected'})).toBeAttached();expect(await page.evaluate(()=>window.scrollY)).toBe(0);
 });
