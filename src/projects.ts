@@ -11,6 +11,7 @@ export interface Project {
   mapSlot: number;
   published: boolean;
   placeholder?: boolean;
+  sourceUrl?: string;
   conceptImage?: {src:string;alt:string;width:number;height:number;caption?:string|{text:string;href?:string}[];credits?:string};
 }
 const coordinates = ['32.08 / 14.62','68.42 / 28.16','26.54 / 65.80','67.20 / 74.38','48.12 / 52.06'];
@@ -26,6 +27,7 @@ const catalog: Project[] = coordinates.map((coordinate,index) => {
 });
 Object.assign(catalog[3], {
   title: 'Movie2Song', year: '2026', type: 'AI / Retrieval',
+  sourceUrl: 'https://github.com/woaiwuzehe/movie2song',
   summary: 'Matching film scenes to songs by story and mood.',
   illustrationAlt: 'Movie2Song — isometric miniature screening stage with one cinema screen and two vinyl records.',
 });

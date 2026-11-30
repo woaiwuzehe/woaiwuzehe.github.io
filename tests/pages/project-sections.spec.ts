@@ -4,7 +4,7 @@ test('Project contents, direct hashes, history and responsive layout',async({pag
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  for(const number of ['01','02','04','05']){
   await page.goto(`./projects/project-${number}/`);
-  const fold=page.locator('.project-section-fold'),button=fold.getByRole('button',{name:'On this page',exact:true});
+  const fold=page.locator('.project-section-fold'),button=fold.getByRole('button',{name:'Contents',exact:true});
   await expect(button).toBeVisible();await expect(button).toHaveAttribute('aria-expanded','false');
   expect((await button.boundingBox())!.width).toBeGreaterThan((await page.locator('main').boundingBox())!.width*.9);
   await button.click();const links=fold.locator('a');expect(await links.count()).toBeGreaterThanOrEqual(4);expect(await links.count()).toBeLessThanOrEqual(6);

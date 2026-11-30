@@ -8,7 +8,7 @@ async function answerScene(page:Page){await page.getByRole('radio',{name:'A',exa
 test('actual counts, states, paired lines, four model judgments, agreement and screenshots',async({page},info)=>{
   const r=await data(),p=await model(),errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(route);
   await expect(page.locator('.human-dot')).toHaveCount(0);await expect(page.locator('.human-panel .results-locked')).toHaveCount(2);
-  await page.getByRole('button',{name:'Skip to results ↓'}).click();await expect(page.locator('#judgments-title')).toBeFocused();
+  await page.getByRole('link',{name:'See results ↓'}).click();await expect(page.locator('#judgments-title')).toBeFocused();
   await expect(page.locator('.cohort-stats')).toHaveText('5 participants · 2 scenes · 19 song choices · 1 unable to judge');
   await expect(page.locator('.result-finding')).toHaveText('Across both scenes, the model chose As It Was for story and Kaerou for feeling. Human choices were more divided.');
   await expect(page.locator('.human-dot')).toHaveCount(19);
@@ -92,11 +92,11 @@ test('local Show results unlocks both charts across reload without creating scen
 
 test('fixed song-ID counts survive either shuffled order; unknown pairing and model results stay honest',async({page})=>{
   await page.addInitScript(()=>Object.defineProperty(Crypto.prototype,'getRandomValues',{value:(a:Uint32Array)=>{a[0]=1;return a;}}));
-  await page.goto(route);await expect(page.locator('.pair-song').first()).toHaveAttribute('data-song-id','harry-styles-as-it-was');await page.getByRole('button',{name:'Skip to results ↓'}).click();
+  await page.goto(route);await expect(page.locator('.pair-song').first()).toHaveAttribute('data-song-id','harry-styles-as-it-was');await page.getByRole('link',{name:'See results ↓'}).click();
   await expect(page.locator('.human-panel').first().locator('.vote-dimension').first().locator('[data-answer="fujii-kaze-kaerou"]')).toHaveAttribute('data-count','2');
   const r=await data();for(const s of r.scenes){s.transitions=null;s.joint_agreement=null;}
-  await page.route('**/movie2song/research-results.json',route=>route.fulfill({json:r}));await page.reload();await page.getByRole('button',{name:'Skip to results ↓'}).click();
+  await page.route('**/movie2song/research-results.json',route=>route.fulfill({json:r}));await page.reload();await page.getByRole('link',{name:'See results ↓'}).click();
   await expect(page.locator('.transition-line')).toHaveCount(0);await expect(page.getByText('Paired responses pending.',{exact:false})).toHaveCount(2);
-  const p=await model();for(const s of p.scenes)s.comparisons={};await page.route('**/movie2song/movie2song-preview.json',route=>route.fulfill({json:p}));await page.reload();await page.getByRole('button',{name:'Skip to results ↓'}).click();
+  const p=await model();for(const s of p.scenes)s.comparisons={};await page.route('**/movie2song/movie2song-preview.json',route=>route.fulfill({json:p}));await page.reload();await page.getByRole('link',{name:'See results ↓'}).click();
   await expect(page.locator('.vote-dimension .model-mark')).toHaveCount(0);await expect(page.locator('.model-result-rows')).toContainText(['StoryNot runFeelingNot run','StoryNot runFeelingNot run']);
 });

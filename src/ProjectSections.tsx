@@ -61,7 +61,7 @@ export function ProjectSections({slug}:{slug:string}){
  },[entries]);
  const links=(mobile:boolean)=><nav aria-label={mobile?'On this page':'Project sections'}>{entries.map((entry,i)=><a key={entry.id} href={`#${entry.id}`} aria-current={active===entry.id?'location':undefined} onClick={()=>setOpen(false)}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{entry.label}</a>)}</nav>;
  return <><div ref={marker} className="section-navigation-marker"/>{entries.length>=4&&<>
-  <aside className="project-section-rail"><div className="project-section-sticky"><p>ON THIS PAGE</p>{links(false)}</div></aside>
-  {slot&&createPortal(<div className="project-section-fold"><button type="button" className="section-fold-button" aria-expanded={open} aria-controls={`${slug}-contents`} onClick={()=>setOpen(v=>!v)}>On this page <span aria-hidden="true">{open?'−':'+'}</span></button><div id={`${slug}-contents`} hidden={!open}>{links(true)}</div></div>,slot)}
+  <aside className="project-section-rail"><div className="project-section-sticky">{links(false)}</div></aside>
+  {slot&&createPortal(<div className="project-section-fold"><button type="button" className="section-fold-button" aria-expanded={open} aria-controls={`${slug}-contents`} onClick={()=>setOpen(v=>!v)}>Contents <span aria-hidden="true">{open?'−':'+'}</span></button><div id={`${slug}-contents`} hidden={!open}>{links(true)}</div></div>,slot)}
  </>}</>;
 }

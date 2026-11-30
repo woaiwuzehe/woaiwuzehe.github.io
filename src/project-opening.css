@@ -1,5 +1,12 @@
 .project-opening-group{width:100%;min-width:0}
-.project-page .project-opening{padding-bottom:0}
+.project-page .project-opening{padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+.project-opening>p:first-child{grid-column:1/-1;grid-row:1}
+.project-opening>h1{grid-column:1;grid-row:2;min-width:0}
+.project-opening>p:last-of-type{grid-column:1/-1;grid-row:3}
+.project-page .project-source-link{grid-column:2;grid-row:2;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 8px;font:400 .875rem/1.4 var(--terminal);white-space:nowrap;text-decoration:none}
+.project-source-link .contact-icon{width:16px;height:16px;flex:none}
+.project-source-link:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media(max-width:760px){.project-page .project-opening{grid-template-columns:minmax(0,1fr)}.project-page .project-source-link{grid-column:1;grid-row:4;justify-self:start;margin-top:16px}}
 .project-page .project-opening>:last-child{margin-bottom:0}
 .project-opening-label{font:.75rem/1.4 var(--terminal);color:var(--pink)}
 .project-introduction{min-width:0}

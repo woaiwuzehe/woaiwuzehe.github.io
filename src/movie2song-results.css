@@ -1,7 +1,11 @@
 /* Research uses light rules; the hard-edged workstation frames stay in the interactive hero. */
 .movie-project{--research-gap:28px}
 .movie-project .movie-hero{padding:28px 0 8px}
-.movie-project .results-entry{display:flex;align-items:baseline;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;margin:0 0 18px}
+.movie-project .results-entry{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 18px}
+.movie-project .results-link{display:inline-block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.movie-project .results-link:hover,.movie-project .results-link:focus-visible{color:var(--pink)}
+.results-link:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+#collected-results{scroll-margin-top:32px}
 .results-entry .movie-deck{flex:1 0 auto;max-width:100%;white-space:normal}
 .results-entry .system-button{min-height:40px;flex:none}
 .movie-project .movie-explorer{padding:8px 0 18px;gap:var(--research-gap);align-items:start}

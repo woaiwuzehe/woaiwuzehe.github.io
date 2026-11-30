@@ -3,7 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import postcss from 'postcss';
 test('computed type roles, unchanged images, scoped styles, zoom and print tables',async({page},info)=>{
   const before=await readFile('artifacts/movie2song-typography-before.json','utf8').then(JSON.parse).catch(()=>null);
-  await page.goto('/projects/project-04');await page.getByRole('button',{name:'Skip to results ↓'}).click();await page.evaluate(()=>document.fonts.ready);
+  await page.goto('/projects/project-04');await page.getByRole('link',{name:'See results ↓'}).click();await page.evaluate(()=>document.fonts.ready);
   const audit:Record<string,unknown>={};
   async function role(selector:string,size:number,family:string,weight?:string){
     const values=await page.locator(selector).evaluateAll(es=>es.map(e=>{const c=getComputedStyle(e);return {size:parseFloat(c.fontSize),family:c.fontFamily,weight:c.fontWeight,line:c.lineHeight};}));

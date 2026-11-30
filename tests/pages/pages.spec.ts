@@ -28,7 +28,7 @@ test('Pages home, copied direct URL, refresh, all routes and complete two-scene 
     await expect(page.locator('.cross-scene-comparison')).toHaveCount(i?1:0);
   }
   await page.reload();await expect(page.locator('.cross-scene-comparison')).toBeVisible();
-  await page.getByRole('button',{name:'Skip to results ↓'}).click();await expect(page.locator('.human-dot')).toHaveCount(19);await expect(page.locator('.model-note')).toHaveCount(2);
+  await page.getByRole('link',{name:'See results ↓'}).click();await expect(page.locator('.human-dot')).toHaveCount(19);await expect(page.locator('.model-note')).toHaveCount(2);
   const aggregates=await page.request.get(site('movie2song/research-results.json'));expect(aggregates.status()).toBe(200);const aggregateText=await aggregates.text();expect(aggregateText).not.toMatch(/participant-[a-f0-9]{10}|"(?:annotator|raw_choice|participant_id)"\s*:/);
   await page.getByRole('group',{name:'Choose scene'}).getByRole('button',{name:'Back on Set',exact:true}).click();await expect(page.locator('.visitor-choices strong').first()).toContainText('B');
   const snapshot=await page.request.get(site('movie2song/movie2song-preview.json'));expect(snapshot.status()).toBe(200);expect((await snapshot.json()).schema_version).toBe(2);

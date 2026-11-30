@@ -24,8 +24,7 @@
  .project-layout>.project-bottom{grid-column:2;grid-row:4}
  .project-section-fold{display:none}
  .project-section-rail{display:block;grid-column:1;grid-row:2/4;width:140px;margin-right:24px;justify-self:end;min-width:0;pointer-events:none}
- .project-section-sticky{position:sticky;top:32px;pointer-events:auto}
- .project-section-sticky>p{font:.75rem/1.4 var(--mono);color:#666;margin:0 0 1rem;padding-top:.5rem;border-top:1px solid var(--line)}
+ .project-section-sticky{position:sticky;top:32px;pointer-events:auto;padding-top:.5rem;border-top:1px solid var(--line)}
  .project-page .project-section-rail a{font-size:.75rem;position:relative}
  .project-section-rail a[aria-current]:before{content:'';width:10px;height:1px;position:absolute;left:-16px;top:18px;background:var(--pink)}
 }

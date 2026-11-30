@@ -33,6 +33,7 @@
 }
 
 /* Base roles: no em-sized descendants and no module-specific font declarations. */
+.movie-project .results-link{font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-label) var(--m2s-pixel)}
 .movie-project :is(p,li,dl,dt,dd,table,caption,figcaption,legend,summary){
   font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-body) var(--m2s-sans);
   letter-spacing:normal;

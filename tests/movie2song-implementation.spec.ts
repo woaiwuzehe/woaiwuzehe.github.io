@@ -20,7 +20,7 @@ test('current case status, archived pilot, pinned code, clipboard and responsive
   await expect(link).toHaveAttribute('href',`${repository}/blob/${pinned}/movie2song/curated_evaluation.py#L41-L47`);
   await expect(link).toHaveAttribute('rel','noopener noreferrer');
   await page.screenshot({path:`artifacts/movie2song-status-${info.project.name}-default.png`,fullPage:true});
-  await page.getByRole('button',{name:'Skip to results ↓'}).click();await expect(page.locator('.human-dot')).toHaveCount(19);await expect(page.locator('.transition-line')).toHaveCount(10);
+  await page.getByRole('link',{name:'See results ↓'}).click();await expect(page.locator('.human-dot')).toHaveCount(19);await expect(page.locator('.transition-line')).toHaveCount(10);
   await page.screenshot({path:`artifacts/movie2song-status-${info.project.name}-results.png`,fullPage:true});
   const summary=page.locator('.implementation-details>summary');await summary.focus();await page.keyboard.press('Enter');
   await expect(page.locator('.implementation-details')).toHaveAttribute('open');
