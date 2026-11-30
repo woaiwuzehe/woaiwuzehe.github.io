@@ -5,6 +5,7 @@ test('System theme, manual persistence, independent motion and themed pages',asy
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
  const theme=page.getByRole('button',{name:'Theme: Dark',exact:true});await expect(theme).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('.map-toolbar>button')).toHaveText([/Motion:/,'Theme: Dark','Contact me','Resume']);
+ if(info.project.name==='mobile')expect(await page.locator('.mobile-node-label strong').first().evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgba(36, 38, 41, 0.94)');
  const motion=page.locator('.motion-toggle'),before=await motion.getAttribute('aria-pressed');
  await theme.focus();await page.keyboard.press('Enter');await expect(page.locator('html')).toHaveAttribute('data-theme','light');await expect(motion).toHaveAttribute('aria-pressed',before!);
  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await page.getByRole('button',{name:'Theme: Light'}).click();

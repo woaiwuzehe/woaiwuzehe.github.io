@@ -21,7 +21,7 @@
  .mobile-node-label{display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
  .mobile-node-label>span{font:12px/1.2 var(--terminal);display:flex;align-items:center;gap:5px}
  .mobile-node-label i{width:4px;height:4px;background:var(--pink)}
- .mobile-node-label strong{font:600 14px/1.2 Arial,sans-serif;max-width:112px;background:#fffffff0;padding:2px}
+ .mobile-node-label strong{font:600 14px/1.2 Arial,sans-serif;max-width:112px;background:var(--map-label-background);padding:2px}
  .mobile-map-node.selected strong{color:var(--pink)}
  .mobile-map-node:focus-visible,.mobile-constellation a:focus-visible,.mobile-constellation button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
  .mobile-map-info{position:absolute;z-index:5;bottom:10px;left:10px;right:10px}

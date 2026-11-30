@@ -1,7 +1,7 @@
 @import './theme-palette.css';
 /* Media and the isolated product screen keep their original colors. */
-:root{--terrain-dot:#252525}
-:root[data-theme="dark"]{--terrain-dot:#777b81}
+:root{--terrain-dot:#252525;--map-label-background:#fffffff0}
+:root[data-theme="dark"]{--terrain-dot:#777b81;--map-label-background:#242629f0}
 :root[data-theme="dark"] .device{color:#171717}
 :root[data-theme="dark"] .device :is([fill="#fff"],[fill="#ffffff"]){fill:#d8d9d2}
 :root[data-theme="dark"] .device :is([fill="#fafaf7"],[fill="#f4f4f0"],[fill="#f4f4ef"]){fill:#c6c8c1}
