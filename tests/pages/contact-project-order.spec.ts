@@ -25,7 +25,13 @@ test('Contact uses real links, copy feedback, focus handling and a scrollable sm
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  await page.goto('./');const trigger=page.getByRole('button',{name:'Contact me',exact:true});await trigger.click();
  const dialog=page.getByRole('dialog',{name:'Contact me',exact:true});
- await expect(dialog.locator('svg[aria-hidden="true"]')).toHaveCount(3);
+ await expect(dialog.locator('svg[aria-hidden="true"]')).toHaveCount(4);
+ await expect(dialog.getByText('Say hello.',{exact:true})).toHaveCount(0);
+ await expect(dialog.locator('.contact-meeting')).toHaveCount(1);
+ expect(await dialog.locator('.personal-dialog-body').evaluate(e=>e.firstElementChild?.className)).toBe('contact-meeting');
+ const meetingHeading=dialog.getByRole('heading',{name:'Get in touch',exact:true});
+ expect(await meetingHeading.evaluate(e=>getComputedStyle(e).fontSize)).toBe(await dialog.locator('.contact-list dt').first().evaluate(e=>getComputedStyle(e).fontSize));
+ expect((await dialog.getByRole('link',{name:/Book a meeting/}).boundingBox())!.y).toBeLessThan((await dialog.locator('.contact-list').boundingBox())!.y);
  await expect(dialog.getByRole('link',{name:'zeheng_wu@berkeley.edu',exact:true})).toHaveAttribute('href','mailto:zeheng_wu@berkeley.edu');
  for(const [label,url] of [['GitHub','https://github.com/woaiwuzehe'],['LinkedIn','https://www.linkedin.com/in/zeheng-w-5a2989210/'],['Book a meeting','https://calendar.app.google/NQrrngoZsfwJaPKx9']]){
   const link=dialog.getByRole('link',{name:new RegExp(label)});await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('target','_blank');await expect(link).toHaveAttribute('rel','noopener noreferrer');
@@ -36,8 +42,8 @@ test('Contact uses real links, copy feedback, focus handling and a scrollable sm
   await page.setViewportSize({width,height:844});expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
   await page.screenshot({path:`artifacts/contact-real-${width}.png`});
  }
- await page.setViewportSize({width:390,height:420});await dialog.getByRole('link',{name:/Book a meeting/}).scrollIntoViewIfNeeded();
+ await page.setViewportSize({width:390,height:420});await dialog.getByRole('link',{name:/LinkedIn/}).scrollIntoViewIfNeeded();
  expect((await dialog.getByRole('button',{name:'Close dialog'}).boundingBox())!.y).toBeGreaterThanOrEqual(0);
- const close=dialog.getByRole('button',{name:'Close dialog'});await close.focus();await page.keyboard.press('Shift+Tab');await expect(dialog.getByRole('link',{name:/Book a meeting/})).toBeFocused();
+ const close=dialog.getByRole('button',{name:'Close dialog'});await close.focus();await page.keyboard.press('Shift+Tab');await expect(dialog.getByRole('link',{name:/LinkedIn/})).toBeFocused();
  await page.keyboard.press('Tab');await expect(close).toBeFocused();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
 });

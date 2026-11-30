@@ -20,10 +20,10 @@ function Contact() {
     catch {setFeedback('Copy unavailable. Select the email address to copy it.');}
     clearTimeout(timer.current);timer.current=setTimeout(()=>setFeedback(''),3000);
   }
-  return <><h2>Say hello.</h2><dl className="contact-list">
-    {email&&<div><dt><ContactIcon kind="Email"/>Email</dt><dd><a href={`mailto:${email}`}>{email}</a><button className="system-button" onClick={copy}>Copy email</button></dd></div>}
+  return <>{meeting&&<section className="contact-meeting"><h3><ContactIcon kind="Meeting"/>Get in touch</h3><a className="system-button" href={meeting} target="_blank" rel="noopener noreferrer">Book a meeting ↗</a></section>}<dl className="contact-list">
+    {email&&<div><dt><ContactIcon kind="Email"/>Email</dt><dd><a href={`mailto:${email}`}>{email}</a><button className="system-button" onClick={copy}>Copy email</button><p className="copy-feedback" role="status" aria-live="polite">{feedback}</p></dd></div>}
     {([['GitHub',github],['LinkedIn',linkedin]] as const).map(([label,url])=>url&&<div key={label}><dt><ContactIcon kind={label}/>{label}</dt><dd><a href={url} aria-label={`${label}: ${url.replace(/^https?:\/\/(?:www\.)?/,'').replace(/\/$/,'')}`} target="_blank" rel="noopener noreferrer">{url.replace(/^https?:\/\/(?:www\.)?/,'').replace(/\/$/,'')}</a></dd></div>)}
-    </dl><p className="copy-feedback" role="status" aria-live="polite">{feedback}</p>{meeting&&<section className="contact-meeting"><h3>Get in touch</h3><a className="system-button" href={meeting} target="_blank" rel="noopener noreferrer">Book a meeting ↗</a></section>}</>;
+    </dl></>;
 
 }
 function Resume() {
