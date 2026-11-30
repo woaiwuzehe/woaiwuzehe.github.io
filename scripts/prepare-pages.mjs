@@ -12,15 +12,15 @@ for(const file of await files(root)){
 const html=await readFile(path.join(root,'index.html'),'utf8');
 // Reuse the existing TS compiler to load the pure manifest, rather than duplicate titles or order.
 const compiled=ts.transpileModule(await readFile('src/projects.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const {projects,unpublishedProjects,projectSlots}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
-const routeProjects=[...projects,...unpublishedProjects];
+const {projects,unpublishedProjects,projectSlots,collageProjects}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
+const routeProjects=[...projects,...unpublishedProjects,...collageProjects];
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 for(const project of routeProjects){
-  if(!/^project-\d{2}$/.test(project.slug))throw new Error('Invalid project route');
+  if(!/^(?:project-\d{2}|future-project-05)$/.test(project.slug))throw new Error('Invalid project route');
   const directory=path.join(root,'projects',project.slug);
   await mkdir(directory,{recursive:true});
   let entry=html.replace(/<title>.*?<\/title>/,`<title>${escape(project.title)} — Zeheng Wu</title>`);
-  entry=entry.replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${escape(project.published?project.summary:'This project is not published.')}">`);
+  entry=entry.replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${escape(project.published||project.conceptImage?project.summary:'This project is not published.')}">`);
   await writeFile(path.join(directory,'index.html'),entry);
 }
 await writeFile(path.join(root,'404.html'),html);

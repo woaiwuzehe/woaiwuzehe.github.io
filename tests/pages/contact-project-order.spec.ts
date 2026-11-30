@@ -6,7 +6,7 @@ test('Five index slots keep four readable projects and stable routes',async({pag
  await expect(page.locator('.project-index tbody td:first-child')).toHaveText([...Array(4).fill('2026'),'—']);
  await expect(page.locator('#index-project-03,#island-project-03')).toHaveCount(0);
  await expect(page.locator('.islands>.island')).toHaveCount(5);await expect(page.locator('.mobile-map-node')).toHaveCount(5);
- await expect(page.locator('.project-slot-count')).toHaveText('5 project slots · 4 project pages');
+ await expect(page.locator('.project-slot-count')).toHaveText('5 project slots · 4 write-ups');
  await expect(page.locator('.island-4 .window-type')).toHaveText('AI / Full-stack');
  await expect(page.locator('.map-footer')).not.toContainText('ZW');
  await expect(page.locator('.island-0 [data-device="designrepair-workbench"] [data-editing-stylus]')).toHaveCount(1);

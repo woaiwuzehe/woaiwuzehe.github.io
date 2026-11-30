@@ -11,7 +11,7 @@ export interface Project {
   mapSlot: number;
   published: boolean;
   placeholder?: boolean;
-  conceptImage?: {src:string;alt:string;width:number;height:number;caption?:string;credits?:string};
+  conceptImage?: {src:string;alt:string;width:number;height:number;caption?:string|{text:string;href?:string}[];credits?:string};
 }
 const coordinates = ['32.08 / 14.62','68.42 / 28.16','26.54 / 65.80','67.20 / 74.38','48.12 / 52.06'];
 const patterns = ['1010011011001010','1100101001011010','0110100110100101','1001101001101100','0101110010010110'];
@@ -36,10 +36,10 @@ Object.assign(catalog[0], {
   illustrationAlt: 'DesignRepair — isometric drawing workbench with a thin base, vector shapes and a stylus editing a selected control point.',
 });
 export const projectUrl = (project: Project) => `/projects/${project.slug}`;
-catalog[0].conceptImage={src:'/images/projects/designrepair-concept.jpg',alt:'Concept collage of computer graphics, a light pen and face-drawing components.',width:2400,height:1350,caption:'Concept collage'};
-catalog[3].conceptImage={src:'/images/projects/movie2song-concept.jpg',alt:'Concept collage of a cassette player, cinema audience, sheet music and a patterned background.',width:2400,height:1350,caption:'Concept collage'};
-catalog[4].conceptImage={src:'/images/projects/littleorbits-concept.jpg',alt:'Concept collage of a golden record, engraved diagrams and a geometric pattern.',width:2400,height:1350,caption:'Concept collage'};
-catalog[1].conceptImage={src:'/images/projects/goalmode-concept.jpg',alt:'Concept collage of handwritten instructions, a wired device and marbled patterns.',width:2400,height:1350,caption:'Concept collage'};
+catalog[0].conceptImage={src:'/images/projects/designrepair-concept.jpg',alt:'Historical visual collage of Sketchpad, a light-pen diagram and face-drawing components beside patterned paper.',width:2400,height:1051,caption:[{text:'Visual references: Ivan Sutherland’s '},{text:'Sketchpad',href:'https://computerhistory.org/blog/the-remarkable-ivan-sutherland/'},{text:' and drawings from his '},{text:'1963 dissertation',href:'https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-574.html'},{text:', exploring direct interaction with editable geometry.'}]};
+catalog[3].conceptImage={src:'/images/projects/movie2song-concept.jpg',alt:'Historical visual collage of cinema audiences, a portable cassette player and an Angela Mia sheet-music advertisement.',width:2400,height:1051,caption:[{text:'Cinema audiences, a portable cassette player, and an '},{text:'“Angela Mia” advertisement from Street Angel (1928)',href:'https://blogs.loc.gov/now-see-hear/2023/05/behind-the-scenes-scoring-a-silent-feature-with-jon-mirsalis/'},{text:' bring together watching, listening, and music written for film.'}]};
+catalog[4].conceptImage={src:'/images/projects/littleorbits-concept.jpg',alt:'Historical visual collage of the Voyager Golden Record cover and its engraved message-reading diagrams.',width:2400,height:951,caption:[{text:'Visual reference: the '},{text:'Voyager Golden Record cover',href:'https://science.nasa.gov/mission/voyager/golden-record-cover/'},{text:', with instructions for reading a message sent beyond Earth.'}]};
+catalog[1].conceptImage={src:'/images/projects/goalmode-concept.jpg',alt:'Historical visual collage of handwritten notebook pages, a wired device and marbled paper.',width:2400,height:1051,caption:[{text:'Visual reference: W. Ross Ashby’s '},{text:'notebook, pp. 2521–2522',href:'https://ashby.info/journal/page/2521.html'},{text:', considering how computing machines might work as a homeostat.'}]};
 Object.assign(catalog[1], {title:'Goal Mode',year:'2026',type:'Agent Engineering / Developer Tools',summary:'A coding-agent runtime with goal controls and completion checks.',illustration:7,illustrationAlt:'Goal Mode — an isometric retro terminal on a connected stand and thin base, with task records and illustrated pause and resume keys.'});
 Object.assign(catalog[4], {
   title: 'Little Orbits', year: '2026', type: 'AI / Full-stack',
@@ -52,3 +52,6 @@ export const projects: Project[] = [catalog[0],catalog[1],catalog[4],catalog[3]]
 export const unpublishedProjects = catalog.filter(project=>!project.published);
 // A display-only fifth slot: deliberately distinct from Little Orbits' project-05 URL.
 export const projectSlots:Project[]=[...projects,{...catalog[2],slug:'future-project-05',title:'Design into Motion',summary:'Robotic fabrication and soft actuation',illustration:8,illustrationAlt:'Design into Motion — conceptual isometric studies of a jointed robotic arm and a separate curved soft actuator on a thin display base.',placeholder:true,year:undefined,type:undefined}];
+projectSlots[4].conceptImage={src:'/images/projects/designintomotion-concept.jpg',alt:'Historical visual collage of control apparatus, machine operation and mechanical diagrams beside patterned paper.',width:2400,height:1051,caption:'Visual references bring together early control apparatus, machine operation, and mechanical diagrams to frame the relationship between instructions and physical movement.'};
+// A collage-only page is available without adding an unwritten project to the write-up loop.
+export const collageProjects=projectSlots.filter(project=>project.placeholder&&project.conceptImage);
