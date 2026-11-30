@@ -1,0 +1,8 @@
+.system-button.settings-button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:none}
+.settings-button>svg{display:block;flex:none}
+.settings-button>.action-tooltip{top:calc(100% + 6px);bottom:auto;max-width:220px}
+.personal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.sidebar .personal-actions+nav{margin-top:0}
+.project-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:24px;min-width:0}
+.project-count{white-space:nowrap}
+@media(max-width:760px){.project-top-actions{gap:12px;margin-left:auto}.project-top{gap:12px;flex-wrap:wrap}}

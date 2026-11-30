@@ -4,8 +4,8 @@ test('Goal Mode static recording, filters, navigation and responsive layout',asy
   await page.goto('./');
   await expect(page.locator('#index-project-02')).toHaveText('Goal Mode');
   await expect(page.locator('#island-project-02')).toHaveAttribute('href',/projects\/project-02$/);
-  await page.getByRole('button',{name:'Motion: On',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Motion: Off',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Pause motion',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Enable motion',exact:true})).toBeVisible();
   await page.screenshot({path:`artifacts/goal-mode-${info.project.name}-home.png`,fullPage:true});
   await page.locator('#index-project-02').click();await page.reload();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Goal Mode');

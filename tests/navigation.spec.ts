@@ -6,7 +6,7 @@ test('Published order, keyboard entry, stable routes and circular project naviga
  for(let i=0;i<projects.length;i++){
   const p=projects[i],index=page.locator(`#index-${p.slug}`);await index.focus();await expect(index).toHaveClass(/highlight/);
   await index.press('Enter');await page.reload();await expect(page.getByRole('heading',{level:1})).toHaveText(p.title);
-  await expect(page.locator('.project-top span')).toHaveText(`${projectNumber(i)} / 04`);
+  await expect(page.locator('.project-top .project-count')).toHaveText(`${projectNumber(i)} / 04`);
   await page.locator('.next-project').click();await expect(page).toHaveURL(projectUrl(projects[(i+1)%projects.length]));
   await page.locator('.previous-project').click();await expect(page).toHaveURL(projectUrl(p));
   await page.locator('.project-top a').click();

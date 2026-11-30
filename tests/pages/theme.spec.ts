@@ -3,12 +3,12 @@ const slugs=['project-01','project-02','project-05','project-04','future-project
 test('System theme, manual persistence, independent motion and themed pages',async({page},info)=>{
  test.setTimeout(90000);await page.emulateMedia({colorScheme:'dark'});await page.goto('./');
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
- const theme=page.getByRole('button',{name:'Theme: Dark',exact:true});await expect(theme).toHaveAttribute('aria-pressed','true');
- await expect(page.locator('.map-toolbar>button')).toHaveText([/Motion:/,'Theme: Dark','Contact me','Resume']);
+ const theme=page.getByRole('button',{name:'Switch to light mode',exact:true});await expect(theme).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('.map-toolbar>button')).toHaveCount(2);await expect(page.locator('.personal-actions>button')).toHaveText(['Contact me','Resume']);
  if(info.project.name==='mobile')expect(await page.locator('.mobile-node-label strong').first().evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgba(36, 38, 41, 0.94)');
  const motion=page.locator('.motion-toggle'),before=await motion.getAttribute('aria-pressed');
  await theme.focus();await page.keyboard.press('Enter');await expect(page.locator('html')).toHaveAttribute('data-theme','light');await expect(motion).toHaveAttribute('aria-pressed',before!);
- await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await page.getByRole('button',{name:'Theme: Light'}).click();
+ await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await page.getByRole('button',{name:'Switch to dark mode'}).click();
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');expect(await page.evaluate(()=>localStorage.getItem('atlas-theme'))).toBe('dark');
  await page.screenshot({path:`artifacts/theme-home-${info.project.name}-dark.png`,fullPage:true});
  for(const name of ['Contact me','Resume']){
@@ -23,5 +23,5 @@ test('System theme, manual persistence, independent motion and themed pages',asy
   await page.screenshot({path:`artifacts/theme-${slug}-${info.project.name}-dark.png`});
  }
  await page.emulateMedia({media:'print'});expect(await page.getByRole('heading',{level:1}).evaluate(e=>getComputedStyle(e).color)).not.toBe('rgb(236, 233, 225)');await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.emulateMedia({media:'screen'});
- await page.goto('./');await expect(page.getByRole('button',{name:'Theme: Dark'})).toBeVisible();await page.getByRole('button',{name:'Theme: Dark'}).click();await page.emulateMedia({colorScheme:'light'});await page.reload();await expect(page.getByRole('button',{name:'Theme: Light'})).toBeVisible();
+ await page.goto('./');await expect(page.getByRole('button',{name:'Switch to light mode'})).toBeVisible();await page.getByRole('button',{name:'Switch to light mode'}).click();await page.emulateMedia({colorScheme:'light'});await page.reload();await expect(page.getByRole('button',{name:'Switch to dark mode'})).toBeVisible();
 });

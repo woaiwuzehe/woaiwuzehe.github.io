@@ -17,7 +17,7 @@
 .profile-heading h1 span{color:var(--pink)}
 .sidebar .avatar,.sidebar .avatar-placeholder{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:none;justify-self:end}
 .sidebar .avatar{image-rendering:auto}
-.sidebar .intro{margin-top:24px;margin-bottom:28px}
+.sidebar .intro{margin-top:24px;margin-bottom:24px}
 .sidebar .personal-bio:first-of-type{margin-top:0}
 .sidebar nav{width:100%;max-width:400px}
 .sidebar .project-index{width:100%;max-width:400px}

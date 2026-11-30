@@ -14,7 +14,7 @@ test('Five index slots keep four readable projects and stable routes',async({pag
  await page.screenshot({path:`artifacts/four-projects-${info.project.name}-home.png`,fullPage:true});
  for(let i=0;i<slugs.length;i++){
   await page.goto(`./projects/${slugs[i]}/`);await page.reload();await expect(page.getByRole('heading',{level:1})).toHaveText(titles[i]);
-  await expect(page.locator('.project-top span')).toHaveText(`0${i+1} / 04`);
+  await expect(page.locator('.project-top .project-count')).toHaveText(`0${i+1} / 04`);
   await expect(page.locator('.next-project')).toHaveAttribute('href',new RegExp(`/projects/${slugs[(i+1)%4]}$`));
   await expect(page.locator('.previous-project')).toHaveAttribute('href',new RegExp(`/projects/${slugs[(i+3)%4]}$`));
   if(i===2)await expect(page.locator('.project-opening .lo-label')).toContainText('AI / Full-stack');

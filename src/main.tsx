@@ -1,4 +1,5 @@
-import {ThemeToggle} from './Theme';
+import {ThemeProvider,ThemeToggle} from './Theme';
+import {SettingsButton,SettingIcon} from './SettingsButton';
 import {OpenProjectIcon} from './ActionIcons';
 import {ProjectSections,ProjectContentsSlot} from './ProjectSections';
 import {ProjectOpening} from './ProjectOpening';
@@ -78,11 +79,12 @@ function Atlas() {
     <aside className="sidebar">
       <header className="profile-heading"><h1>Zeheng Wu<span>.</span></h1>{avatarMissing ? <div className="avatar-placeholder" role="img" aria-label="Pixel portrait asset pending">PORTRAIT<br />ASSET PENDING</div> : <img className="avatar" src={siteUrl(profile.avatar)} alt={profile.avatarAlt} width="150" height="150" onError={() => setAvatarMissing(true)} />}</header>
       <div className="intro">{personal.biography.map(paragraph=><p className="personal-bio" key={paragraph}>{paragraph.includes('in orbit')?<>{paragraph.slice(0,paragraph.indexOf('in orbit'))}<button type="button" className="orbit-launch" aria-describedby="orbit-launch-help" onClick={()=>setLaunch(value=>value+1)}>in orbit</button>{paragraph.slice(paragraph.indexOf('in orbit')+'in orbit'.length)}</>:paragraph}</p>)}<span className="orbit-help" id="orbit-launch-help">Launch a small satellite</span></div>
+      <div className="personal-actions"><button className="system-button" onClick={()=>setPersonalDialog('contact')}>Contact me</button><button className="system-button" onClick={()=>setPersonalDialog('resume')}>Resume</button></div>
       <nav aria-label="Project index"><table className="project-index"><caption className="project-slot-count">{projectSlots.length} project slots · {projects.length} write-ups</caption><colgroup><col className="date-col"/><col className="name-col"/><col className="type-col"/></colgroup><thead><tr><th scope="col">#date</th><th scope="col">#name</th><th scope="col">#type</th></tr></thead><tbody>{projectSlots.map((p, i) => <tr key={p.slug} className={active === i ? 'highlight' : ''} {...interaction(i)}><td>{p.year || '—'}</td><td>{p.placeholder?<button type="button" id={`index-${p.slug}`} className={`index-link placeholder-index ${active===i?'highlight':''}`} onClick={()=>selectPlaceholder(i)}>{p.title}</button>:<Link id={`index-${p.slug}`} href={projectUrl(p)} className={`index-link ${active === i ? 'highlight' : ''}`} aria-describedby={`intro-${p.slug}`}>{p.title}</Link>}</td><td><span className={p.type ? `type-tag has-type ${['project-01','project-02'].includes(p.slug)?'research-type':''}` : 'type-tag'}>{p.type || '—'}</span></td></tr>)}</tbody></table></nav>
       <PunchTape active={active}/>
       <div className="sidebar-bottom"><div className="mini-axis"><svg viewBox="0 0 80 65" fill="none" stroke="currentColor" aria-hidden="true"><path d="M35 36V7m0 29L8 51m27-15 29 15M32 12l3-5 3 5M13 46l-5 5 7 0m43 0h6l-3-5" /><circle cx="35" cy="36" r="3" fill="#df0069" stroke="none" /></svg><span>ALWAYS UNDER CONSTRUCTION</span></div></div>
     </aside>
-    <section className="map" aria-label="Project constellation"><header className="map-header map-toolbar" aria-label="Atlas controls"><button className="motion-toggle system-button" type="button" aria-pressed={motion.enabled} onClick={motion.toggle}>Motion: {motion.enabled ? 'On' : 'Off'}</button><ThemeToggle/><button className="system-button" onClick={()=>setPersonalDialog('contact')}>Contact me</button><button className="system-button" onClick={()=>setPersonalDialog('resume')}>Resume</button></header>
+    <section className="map" aria-label="Project constellation"><header className="map-header map-toolbar" aria-label="Atlas controls"><SettingsButton className="motion-toggle" label={motion.enabled?'Pause motion':'Enable motion'} pressed={motion.enabled} onClick={motion.toggle}><SettingIcon kind={motion.enabled?'pause':'play'}/></SettingsButton><ThemeToggle/></header>
       <div className="map-frame"><div className="ruler ruler-top">000　　　010　　　020　　　030　　　040　　　050　　　060　　　070　　　080　　　090</div><div className="ruler ruler-left">090　　　080　　　070　　　060　　　050　　　040　　　030　　　020　　　010</div>
         <div className="map-title"><h2>Constellation</h2><p>Selected explorations.</p></div>
         <svg className="terrain" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path d="m145 155 94-53 132 12 72-21 110 45 138 4 122 47 83 76-32 80 25 81-101 46-58 79-147 25-94-34-133 37-84-42-132-9-61-68 29-94-21-101Z" /></svg>
@@ -101,7 +103,7 @@ function Atlas() {
 }
 function CollagePage({project}:{project:Project}){
  return <div className="project-page research-project concept-only-project"><div className="project-layout">
-  <nav className="project-top" aria-label="Project navigation"><Link href="/">← Back to Constellation</Link><span>PROJECT / {projectNumber(projectSlots.findIndex(p=>p.slug===project.slug))}</span></nav><div className="project-top-rule" aria-hidden="true"/>
+  <nav className="project-top" aria-label="Project navigation"><Link href="/">← Back to Constellation</Link><div className="project-top-actions"><span className="project-count">PROJECT / {projectNumber(projectSlots.findIndex(p=>p.slug===project.slug))}</span><ThemeToggle/></div></nav><div className="project-top-rule" aria-hidden="true"/>
   <main id="main-content" tabIndex={-1}><ProjectOpening slug={project.slug} heroClass="project-hero" subtitleClass="project-summary" subtitle={project.summary}/><div className="concept-project-device" role="img" aria-label={project.illustrationAlt}><Device kind={project.illustration}/></div></main>
  </div></div>;
 }
@@ -113,7 +115,7 @@ function ProjectPage({ project, index }: { project: Project; index: number }) {
   const next = projects[(index + 1) % projects.length];
   const previous = projects[(index - 1 + projects.length) % projects.length];
   return <div className={`project-page ${movie ? 'movie-project' : little ? 'little-project' : repair || goal ? 'research-project' : 'placeholder-project'}`}><div className="project-layout">
-    <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal ? '← Back to Constellation' : '← Back to Atlas'}</Link><span>{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span></nav><div className="project-top-rule" aria-hidden="true"/>
+    <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal ? '← Back to Constellation' : '← Back to Atlas'}</Link><div className="project-top-actions"><span className="project-count">{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span><ThemeToggle/></div></nav><div className="project-top-rule" aria-hidden="true"/>
     <ProjectSections slug={project.slug}/>
     <main id="main-content" tabIndex={-1}>
       <ProjectContentsSlot/>
@@ -158,4 +160,4 @@ function App() {
   }, [path, project]);
   return <><a className="skip-link" href="#main-content">Skip to content</a>{path === '/' ? <Atlas /> : project ? (project.placeholder?<CollagePage key={project.slug} project={project}/>:<ProjectPage key={project.slug} project={project} index={index} />) : unpublished ? <div className="not-found"><nav className="project-top"><Link href="/">← Back to Constellation</Link></nav><main id="main-content" tabIndex={-1}><h1>{unpublished.title}</h1><p>This project is not published.</p><Link href="/">Return to Constellation →</Link></main></div> : <div className="not-found"><nav className="project-top"><Link href="/">← Back to Atlas</Link><span>404 / UNMAPPED</span></nav><main id="main-content" tabIndex={-1}><p className="eyebrow">OUTSIDE THE CONSTELLATION</p><h1>Project not found.</h1><p>This project address does not exist. The index lists all {projects.length} projects.</p><Link href="/">Return to Atlas →</Link></main></div>}</>;
 }
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
+createRoot(document.getElementById('root')!).render(<React.StrictMode><ThemeProvider><App /></ThemeProvider></React.StrictMode>);
