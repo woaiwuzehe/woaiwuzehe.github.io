@@ -7,7 +7,7 @@ test('Mobile constellation overview, touch exploration, selection and reset',asy
  const map=page.locator('.mobile-map-viewport'),world=page.locator('.mobile-map-world'),infoPanel=page.locator('.mobile-map-info');
  for(const width of [360,390,430]){
   await page.setViewportSize({width,height:844});await map.scrollIntoViewIfNeeded();
-  await expect(infoPanel).toHaveCount(0);await expect(page.locator('.mobile-map-node')).toHaveCount(5);
+  await expect(infoPanel).toHaveCount(0);await expect(page.locator('.mobile-map-node')).toHaveCount(4);
   const bounds=await map.boundingBox();
   for(const node of await page.locator('.mobile-map-node').all()){
    const r=await node.boundingBox();expect(r!.width).toBeGreaterThanOrEqual(44);expect(r!.height).toBeGreaterThanOrEqual(44);
@@ -22,9 +22,10 @@ test('Mobile constellation overview, touch exploration, selection and reset',asy
  await expect(page.locator('#index-project-04')).toHaveClass(/highlight/);
  await page.locator('.mobile-constellation').screenshot({path:'artifacts/mobile-constellation-selected.png'});
  await page.getByRole('button',{name:'Close project information'}).click();await expect(infoPanel).toHaveCount(0);
- for(let i=0;i<5;i++){
+ const routes=['project-01','project-02','project-05','project-04'];
+ for(let i=0;i<routes.length;i++){
   await page.locator(`[data-mobile-project="${i}"]`).tap();
-  await expect(infoPanel.locator('a')).toHaveAttribute('href',new RegExp(`projects/project-0${i+1}$`));
+  await expect(infoPanel.locator('a')).toHaveAttribute('href',new RegExp(`projects/${routes[i]}$`));
   await page.getByRole('button',{name:'Close project information'}).click();
  }
  // Real Chromium touch events: pinch first, then pan. Neither gesture selects a node.

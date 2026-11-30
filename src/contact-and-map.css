@@ -1,0 +1,10 @@
+.contact-list dt{display:flex;align-items:center;gap:8px}
+.contact-icon{display:block;flex:none;color:#171717}
+.contact-list dd{min-width:0}
+.contact-list dd a{overflow-wrap:anywhere;word-break:normal}
+.contact-meeting{border-top:1px solid #a6a89c;margin-top:16px;padding-top:16px}
+.personal-dialog-body .contact-meeting h3{margin:0 0 12px}
+.contact-meeting .system-button{display:inline-flex;align-items:center;min-height:44px}
+.map-footer .map-interaction-hint{margin-left:auto;text-align:right}
+@media(min-width:761px){.map-footer .map-interaction-hint{display:block}}
+@media(max-width:760px){.map-footer .map-interaction-hint{display:none}}

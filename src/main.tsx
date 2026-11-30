@@ -3,7 +3,7 @@ import {ProjectOpening} from './ProjectOpening';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Device } from './Device';
-import { projects, projectUrl, projectNumber, type Project } from './projects';
+import { projects, unpublishedProjects, projectUrl, projectNumber, type Project } from './projects';
 import './style.css';
 import './atlas.css';
 import './map-layout.css';
@@ -81,13 +81,13 @@ function Atlas() {
         <MapFeedback active={active} orbit={safeRoute}/>
         {launch>0&&<Satellite launch={launch} motion={motion.running} dialogOpen={personalDialog!==null} onOpen={()=>setPersonalDialog('transmission')} onRoute={setSafeRoute}/>}
         <span className="map-note note-a">FIELD NOTES<br />Software, tools,<br />and studies.</span><span className="map-note note-b">N ↑<br />PROJECT POSITIONS<br />ARE ILLUSTRATIVE</span>
-        <div className="islands">{projects.map((p, i) => <article className={`island island-${i} ${active === i ? 'highlight' : ''}`} key={p.slug} {...interaction(i)}><Link id={`island-${p.slug}`} className="island-entry" href={projectUrl(p)} aria-label={`View ${p.title}`} aria-describedby={`intro-${p.slug}`}><span className="illustration-region" role="img" aria-label={p.illustrationAlt}><span className="island-coord" aria-hidden="true">PROJECT / {projectNumber(i)} · {p.coordinate}</span><Device kind={p.illustration} /></span></Link><ArchiveWindow project={p} link={<Link className="window-link" href={projectUrl(p)}>Open project ↗</Link>}/></article>)}</div>
+        <div className="islands">{projects.map((p, i) => <article className={`island island-${p.mapSlot} ${active === i ? 'highlight' : ''}`} key={p.slug} {...interaction(i)}><Link id={`island-${p.slug}`} className="island-entry" href={projectUrl(p)} aria-label={`View ${p.title}`} aria-describedby={`intro-${p.slug}`}><span className="illustration-region" role="img" aria-label={p.illustrationAlt}><span className="island-coord" aria-hidden="true">PROJECT / {projectNumber(i)} · {p.coordinate}</span><Device kind={p.illustration} /></span></Link><ArchiveWindow project={p} link={<Link className="window-link" href={projectUrl(p)}>Open project ↗</Link>}/></article>)}</div>
         <div className="scale"><span>0</span><span>25</span><span>50 M</span><i /></div><span className="drawing-note">ISOMETRIC PROJECTION<br />ILLUSTRATIVE STUDIES / NOT TO SCALE</span>
       </div>
       <MobileConstellation onSelect={setMobileActive} projectLink={p=><Link className="window-link" href={projectUrl(p)}>Open project ↗</Link>} satellite={launch>0?<Satellite launch={launch} motion={motion.running} dialogOpen={personalDialog!==null} onOpen={()=>setPersonalDialog('transmission')} onRoute={setSafeRoute}/>:undefined}/>
     </section>
     <footer className="atlas-footer sidebar-footer"><span>© {new Date().getFullYear()} Zeheng Wu</span><span>PORTFOLIO / V.02</span></footer>
-    <footer className="atlas-footer map-footer"><span><i /> OPEN FOR EXPLORATION</span><span>HOVER TO DISCOVER · CLICK TO ENTER ↗</span><span>ZW — 001</span></footer>
+    <footer className="atlas-footer map-footer"><span><i /> OPEN FOR EXPLORATION</span><span className="map-interaction-hint">HOVER TO DISCOVER · CLICK TO ENTER ↗</span></footer>
     <PersonalDialogs active={personalDialog} onClose={()=>setPersonalDialog(null)}/>
   </main>;
 }
@@ -120,6 +120,7 @@ function App() {
   }, []);
   const index = projects.findIndex(p => path === projectUrl(p) || path === `${projectUrl(p)}/`);
   const project = projects[index];
+  const unpublished=unpublishedProjects.find(p=>path===projectUrl(p)||path===`${projectUrl(p)}/`);
   useEffect(() => {
     if (path !== '/') return;
     const remember = () => { if (currentRoute() === '/') sessionStorage.setItem(SCROLL, String(window.scrollY)); };
@@ -127,7 +128,7 @@ function App() {
     return () => window.removeEventListener('scroll', remember);
   }, [path]);
   useLayoutEffect(() => {
-    document.title = path === '/' ? 'Zeheng Wu — Constellation' : project ? `${project.title} — Zeheng Wu` : 'Project not found — Zeheng Wu';
+    document.title = path === '/' ? 'Zeheng Wu — Constellation' : project ? `${project.title} — Zeheng Wu` : unpublished ? `${unpublished.title} — Zeheng Wu` : 'Project not found — Zeheng Wu';
     let description=document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if(!description){description=document.createElement('meta');description.name='description';document.head.append(description);}
     description.content=project?.summary || 'Selected software and AI engineering projects by Zeheng Wu.';
@@ -141,6 +142,6 @@ function App() {
       if (!first) document.getElementById('main-content')?.focus({ preventScroll: true });
     }
   }, [path, project]);
-  return <><a className="skip-link" href="#main-content">Skip to content</a>{path === '/' ? <Atlas /> : project ? <ProjectPage key={project.slug} project={project} index={index} /> : <div className="not-found"><nav className="project-top"><Link href="/">← Back to Atlas</Link><span>404 / UNMAPPED</span></nav><main id="main-content" tabIndex={-1}><p className="eyebrow">OUTSIDE THE CONSTELLATION</p><h1>Project not found.</h1><p>This project address does not exist. The index lists all {projects.length} projects.</p><Link href="/">Return to Atlas →</Link></main></div>}</>;
+  return <><a className="skip-link" href="#main-content">Skip to content</a>{path === '/' ? <Atlas /> : project ? <ProjectPage key={project.slug} project={project} index={index} /> : unpublished ? <div className="not-found"><nav className="project-top"><Link href="/">← Back to Constellation</Link></nav><main id="main-content" tabIndex={-1}><h1>{unpublished.title}</h1><p>This project is not published.</p><Link href="/">Return to Constellation →</Link></main></div> : <div className="not-found"><nav className="project-top"><Link href="/">← Back to Atlas</Link><span>404 / UNMAPPED</span></nav><main id="main-content" tabIndex={-1}><p className="eyebrow">OUTSIDE THE CONSTELLATION</p><h1>Project not found.</h1><p>This project address does not exist. The index lists all {projects.length} projects.</p><Link href="/">Return to Atlas →</Link></main></div>}</>;
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

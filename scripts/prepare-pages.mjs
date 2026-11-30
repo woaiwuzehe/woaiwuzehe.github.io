@@ -1,5 +1,6 @@
 import {readFile,writeFile,mkdir,readdir,unlink} from 'node:fs/promises';
 import path from 'node:path';
+import ts from 'typescript';
 const root=path.resolve('dist');
 const base=(process.env.PAGES_BASE_PATH||'/').replace(/\/?$/,'/');
 async function files(directory){const result=[];for(const e of await readdir(directory,{withFileTypes:true})){if(e.isSymbolicLink())throw new Error('Publish output must not contain symlinks.');const p=path.join(directory,e.name);result.push(...(e.isDirectory()?await files(p):[p]));}return result;}
@@ -9,20 +10,22 @@ for(const file of await files(root)){
   if(relative.startsWith('movie2song/eval/')||/\.(?:xlsx|xls)$/i.test(file)||['normalized_answers.csv','import_manifest.json'].includes(path.basename(file))||file.endsWith('.md')||relative==='movie2song/import-info.json')await unlink(file);
 }
 const html=await readFile(path.join(root,'index.html'),'utf8');
-for(let i=1;i<=5;i++){
-  const number=String(i).padStart(2,'0'),directory=path.join(root,'projects',`project-${number}`);
+// Reuse the existing TS compiler to load the pure manifest, rather than duplicate titles or order.
+const compiled=ts.transpileModule(await readFile('src/projects.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {projects,unpublishedProjects}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
+const routeProjects=[...projects,...unpublishedProjects];
+const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+for(const project of routeProjects){
+  if(!/^project-\d{2}$/.test(project.slug))throw new Error('Invalid project route');
+  const directory=path.join(root,'projects',project.slug);
   await mkdir(directory,{recursive:true});
-  const title=i===1?'DesignRepair':i===2?'Goal Mode':i===4?'Movie2Song':i===5?'Little Orbits':`Project ${number}`;
-  let entry=html.replace(/<title>.*?<\/title>/,`<title>${title} — Zeheng Wu</title>`);
-  if(i===4)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Movie2Song: Matching film scenes to songs by story and mood.">');
-  if(i===2)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Goal Mode: A coding-agent runtime with goal controls and completion checks.">');
-  if(i===5)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Little Orbits — A shared space for two people to post how they’re doing.">');
-  if(i===1)entry=entry.replace(/<meta name="description"[^>]*>/,'<meta name="description" content="DesignRepair — Training a model to make precise SVG edits.">');
+  let entry=html.replace(/<title>.*?<\/title>/,`<title>${escape(project.title)} — Zeheng Wu</title>`);
+  entry=entry.replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${escape(project.published?project.summary:'This project is not published.')}">`);
   await writeFile(path.join(directory,'index.html'),entry);
 }
 await writeFile(path.join(root,'404.html'),html);
 await writeFile(path.join(root,'.nojekyll'),'');
-await writeFile(path.join(root,'deploy-meta.json'),JSON.stringify({base,routes:Array.from({length:5},(_,i)=>`projects/project-${String(i+1).padStart(2,'0')}/`)},null,2)+'\n');
+await writeFile(path.join(root,'deploy-meta.json'),JSON.stringify({base,routes:routeProjects.map(p=>`projects/${p.slug}/`),publicProjects:projects.map((p,i)=>({slug:p.slug,title:p.title,number:i+1,year:p.year,type:p.type}))},null,2)+'\n');
 const issues=[];
 for(const file of await files(root)){
   if(/^\.env(?:\.|$)/.test(path.basename(file)))issues.push(`${path.relative(root,file)}: environment file`);
@@ -61,4 +64,4 @@ for(const item of repair.cases)for(const name of Object.values(item.assets)){
   if(!file.startsWith(path.resolve(root,'designrepair')+path.sep))throw new Error('DesignRepair asset outside public directory');
   await readFile(file);
 }
-console.log(`Pages output ready at ${base}: 5 direct-entry routes, Movie2Song and DesignRepair previews verified; no environment files, credential patterns or local absolute paths.`);
+console.log(`Pages output ready at ${base}: ${projects.length} public projects, ${routeProjects.length} stable direct-entry routes; previews verified; no environment files, credential patterns or local absolute paths.`);

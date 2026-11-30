@@ -1,3 +1,5 @@
+import {ContactIcon} from './ContactIcons';
+import './contact-and-map.css';
 import { useEffect, useRef, useState } from 'react';
 import { personal } from './personal';
 import type { ResumeEntry } from './personal';
@@ -11,14 +13,18 @@ function Contact() {
   const [feedback,setFeedback]=useState('');
   const timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   useEffect(()=>()=>clearTimeout(timer.current),[]);
-  const {email,github,linkedin}=personal.contact;
+  const {email,github,linkedin,meeting}=personal.contact;
   async function copy() {
     if(!email)return;
     try {await navigator.clipboard.writeText(email);setFeedback('Email copied.');}
     catch {setFeedback('Copy unavailable. Select the email address to copy it.');}
     clearTimeout(timer.current);timer.current=setTimeout(()=>setFeedback(''),3000);
   }
-  return <><h2>Say hello.</h2><dl className="contact-list"><div><dt>Email</dt><dd>{email?<><a href={`mailto:${email}`}>{email}</a><button className="system-button" onClick={copy}>Copy email</button></>:<span className="missing-info">I haven’t added an email address here yet.</span>}</dd></div>{[['GitHub',github],['LinkedIn',linkedin]].map(([label,url])=><div key={label}><dt>{label}</dt><dd>{url?<a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>:<span className="missing-info">No profile linked yet.</span>}</dd></div>)}</dl><p className="copy-feedback" role="status" aria-live="polite">{feedback}</p></>;
+  return <><h2>Say hello.</h2><dl className="contact-list">
+    {email&&<div><dt><ContactIcon kind="Email"/>Email</dt><dd><a href={`mailto:${email}`}>{email}</a><button className="system-button" onClick={copy}>Copy email</button></dd></div>}
+    {([['GitHub',github],['LinkedIn',linkedin]] as const).map(([label,url])=>url&&<div key={label}><dt><ContactIcon kind={label}/>{label}</dt><dd><a href={url} aria-label={`${label}: ${url.replace(/^https?:\/\/(?:www\.)?/,'').replace(/\/$/,'')}`} target="_blank" rel="noopener noreferrer">{url.replace(/^https?:\/\/(?:www\.)?/,'').replace(/\/$/,'')}</a></dd></div>)}
+    </dl><p className="copy-feedback" role="status" aria-live="polite">{feedback}</p>{meeting&&<section className="contact-meeting"><h3>Get in touch</h3><a className="system-button" href={meeting} target="_blank" rel="noopener noreferrer">Book a meeting ↗</a></section>}</>;
+
 }
 function Resume() {
   const data=personal.resume;
