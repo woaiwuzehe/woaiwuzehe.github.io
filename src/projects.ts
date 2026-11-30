@@ -10,6 +10,7 @@ export interface Project {
   tapePattern: string;
   mapSlot: number;
   published: boolean;
+  placeholder?: boolean;
   conceptImage?: {src:string;alt:string;width:number;height:number;caption?:string;credits?:string};
 }
 const coordinates = ['32.08 / 14.62','68.42 / 28.16','26.54 / 65.80','67.20 / 74.38','48.12 / 52.06'];
@@ -49,3 +50,5 @@ Object.assign(catalog[4], {
 // Stable slugs identify projects; this list controls public display order only.
 export const projects: Project[] = [catalog[0],catalog[1],catalog[4],catalog[3]].filter(project=>project.published);
 export const unpublishedProjects = catalog.filter(project=>!project.published);
+// A display-only fifth slot: deliberately distinct from Little Orbits' project-05 URL.
+export const projectSlots:Project[]=[...projects,{...catalog[2],slug:'future-project-05',title:'Project 05',summary:'In progress.',illustrationAlt:'Project 05 — isometric placeholder illustration.',placeholder:true,year:undefined,type:undefined}];

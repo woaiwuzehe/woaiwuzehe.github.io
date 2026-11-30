@@ -1,6 +1,7 @@
+import {CopyIcon,CheckIcon} from './ActionIcons';
 import {ContactIcon} from './ContactIcons';
 import './contact-and-map.css';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useId } from 'react';
 import { personal } from './personal';
 import type { ResumeEntry } from './personal';
 import {siteUrl} from './site-paths';
@@ -10,18 +11,20 @@ function Entries({items}: {items: ResumeEntry[]}) {
   return items.length ? <>{items.map((item,i)=><article className="resume-entry" key={i}><h4>{item.title}</h4>{item.organization&&<p>{item.organization}</p>}{item.period&&<p>{item.period}</p>}{item.description&&<p>{item.description}</p>}</article>)}</> : <p className="missing-info">Not added yet.</p>;
 }
 function Contact() {
-  const [feedback,setFeedback]=useState('');
+  const [feedback,setFeedback]=useState(''),[copied,setCopied]=useState(false);
+  const copyTooltip=useId();
   const timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   useEffect(()=>()=>clearTimeout(timer.current),[]);
   const {email,github,linkedin,meeting}=personal.contact;
   async function copy() {
     if(!email)return;
-    try {await navigator.clipboard.writeText(email);setFeedback('Email copied.');}
+    clearTimeout(timer.current);setCopied(false);
+    try {await navigator.clipboard.writeText(email);setCopied(true);setFeedback('Email copied.');}
     catch {setFeedback('Copy unavailable. Select the email address to copy it.');}
-    clearTimeout(timer.current);timer.current=setTimeout(()=>setFeedback(''),3000);
+    clearTimeout(timer.current);timer.current=setTimeout(()=>{setFeedback('');setCopied(false);},3000);
   }
   return <>{meeting&&<section className="contact-meeting"><h3><ContactIcon kind="Meeting"/>Get in touch</h3><a className="system-button" href={meeting} target="_blank" rel="noopener noreferrer">Book a meeting ↗</a></section>}<dl className="contact-list">
-    {email&&<div><dt><ContactIcon kind="Email"/>Email</dt><dd><a href={`mailto:${email}`}>{email}</a><button className="system-button" onClick={copy}>Copy email</button><p className="copy-feedback" role="status" aria-live="polite">{feedback}</p></dd></div>}
+    {email&&<div><dt><ContactIcon kind="Email"/>Email</dt><dd><div className="email-actions"><a href={`mailto:${email}`}>{email}</a><button className="system-button icon-button copy-email-button" aria-label="Copy email address" aria-describedby={copyTooltip} data-copy-state={copied?'success':'idle'} onClick={copy}>{copied?<CheckIcon/>:<CopyIcon size={20}/>}<span className="action-tooltip" id={copyTooltip} role="tooltip">Copy email</span></button></div><p className="copy-feedback" role="status" aria-live="polite">{feedback}</p></dd></div>}
     {([['GitHub',github],['LinkedIn',linkedin]] as const).map(([label,url])=>url&&<div key={label}><dt><ContactIcon kind={label}/>{label}</dt><dd><a href={url} aria-label={`${label}: ${url.replace(/^https?:\/\/(?:www\.)?/,'').replace(/\/$/,'')}`} target="_blank" rel="noopener noreferrer">{url.replace(/^https?:\/\/(?:www\.)?/,'').replace(/\/$/,'')}</a></dd></div>)}
     </dl></>;
 

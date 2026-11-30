@@ -1,0 +1,4 @@
+import './action-icons.css';
+export function CopyIcon({size=18}:{size?:number}){return <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="miter" aria-hidden="true" focusable="false"><path d="M6 3H3v11h3"/><rect x="7" y="6" width="10" height="11"/><path d="M6 3h8v3"/></svg>;}
+export function CheckIcon(){return <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="miter" strokeLinecap="square" aria-hidden="true" focusable="false"><path d="m4 10 4 4 9-10"/></svg>;}
+export function OpenProjectIcon(){return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" aria-hidden="true" focusable="false"><path d="M10 4H3v14h14v-7M13 2h8v8M21 2 10 13M3 8h4"/></svg>;}

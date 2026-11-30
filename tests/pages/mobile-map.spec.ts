@@ -7,7 +7,7 @@ test('Mobile constellation overview, touch exploration, selection and reset',asy
  const map=page.locator('.mobile-map-viewport'),world=page.locator('.mobile-map-world'),infoPanel=page.locator('.mobile-map-info');
  for(const width of [360,390,430]){
   await page.setViewportSize({width,height:844});await map.scrollIntoViewIfNeeded();
-  await expect(infoPanel).toHaveCount(0);await expect(page.locator('.mobile-map-node')).toHaveCount(4);
+  await expect(infoPanel).toHaveCount(0);await expect(page.locator('.mobile-map-node')).toHaveCount(5);
   const bounds=await map.boundingBox();
   for(const node of await page.locator('.mobile-map-node').all()){
    const r=await node.boundingBox();expect(r!.width).toBeGreaterThanOrEqual(44);expect(r!.height).toBeGreaterThanOrEqual(44);

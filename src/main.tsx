@@ -1,9 +1,10 @@
+import {OpenProjectIcon} from './ActionIcons';
 import {ProjectSections,ProjectContentsSlot} from './ProjectSections';
 import {ProjectOpening} from './ProjectOpening';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Device } from './Device';
-import { projects, unpublishedProjects, projectUrl, projectNumber, type Project } from './projects';
+import { projects, projectSlots, unpublishedProjects, projectUrl, projectNumber, type Project } from './projects';
 import './style.css';
 import './atlas.css';
 import './map-layout.css';
@@ -48,6 +49,11 @@ function Link({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAncho
     history.pushState({}, '', siteUrl(href)); window.dispatchEvent(new PopStateEvent('popstate'));
   }}>{children}</a>;
 }
+function OpenProjectLink({project}:{project:Project}){
+  const tooltip=React.useId();
+  if(project.placeholder)return null;
+  return <Link className="window-link icon-button" href={projectUrl(project)} aria-label={`Open ${project.title} project`} aria-describedby={tooltip}><OpenProjectIcon/><span className="action-tooltip" id={tooltip} role="tooltip">Open project</span></Link>;
+}
 function Atlas() {
   const [launch,setLaunch]=useState(0);
   const [safeRoute,setSafeRoute]=useState<string|null>(null);
@@ -61,16 +67,17 @@ function Atlas() {
   const [mobileActive,setMobileActive]=useState<number|null>(null);
   const active = mobileActive ?? hover ?? focus;
   const interaction = (i: number) => ({
-    onMouseEnter: () => { clearTimeout(leaveTimer.current); setHover(i); },
+    onMouseEnter: () => { clearTimeout(leaveTimer.current); setMobileActive(null); setHover(i); },
     onMouseLeave: () => { clearTimeout(leaveTimer.current); leaveTimer.current = setTimeout(() => setHover(null), 220); },
-    onFocus: () => { clearTimeout(leaveTimer.current); setHover(null); setFocus(i); },
+    onFocus: () => { clearTimeout(leaveTimer.current); setHover(null); setMobileActive(null); setFocus(i); },
     onBlur: (e: React.FocusEvent<HTMLElement>) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocus(null); },
   });
+  const selectPlaceholder=(i:number)=>{setMobileActive(i);setFocus(i);if(matchMedia('(max-width:760px)').matches)document.querySelector('.mobile-map-viewport')?.scrollIntoView({block:'nearest'});};
   return <main className={`atlas ${motion.running ? 'motion-running' : 'motion-paused'}`} id="main-content" tabIndex={-1}>
     <aside className="sidebar">
       <header className="profile-heading"><h1>Zeheng Wu<span>.</span></h1>{avatarMissing ? <div className="avatar-placeholder" role="img" aria-label="Pixel portrait asset pending">PORTRAIT<br />ASSET PENDING</div> : <img className="avatar" src={siteUrl(profile.avatar)} alt={profile.avatarAlt} width="150" height="150" onError={() => setAvatarMissing(true)} />}</header>
       <div className="intro">{personal.biography.map(paragraph=><p className="personal-bio" key={paragraph}>{paragraph.includes('in orbit')?<>{paragraph.slice(0,paragraph.indexOf('in orbit'))}<button type="button" className="orbit-launch" aria-describedby="orbit-launch-help" onClick={()=>setLaunch(value=>value+1)}>in orbit</button>{paragraph.slice(paragraph.indexOf('in orbit')+'in orbit'.length)}</>:paragraph}</p>)}<span className="orbit-help" id="orbit-launch-help">Launch a small satellite</span></div>
-      <nav aria-label="Project index"><table className="project-index"><colgroup><col className="date-col"/><col className="name-col"/><col className="type-col"/></colgroup><thead><tr><th scope="col">#date</th><th scope="col">#name</th><th scope="col">#type</th></tr></thead><tbody>{projects.map((p, i) => <tr key={p.slug} className={active === i ? 'highlight' : ''} {...interaction(i)}><td>{p.year || '—'}</td><td><Link id={`index-${p.slug}`} href={projectUrl(p)} className={`index-link ${active === i ? 'highlight' : ''}`} aria-describedby={`intro-${p.slug}`}>{p.title}</Link></td><td><span className={p.type ? `type-tag has-type ${['project-01','project-02'].includes(p.slug)?'research-type':''}` : 'type-tag'}>{p.type || '—'}</span></td></tr>)}</tbody></table></nav>
+      <nav aria-label="Project index"><table className="project-index"><caption className="project-slot-count">{projectSlots.length} project slots · {projects.length} project pages</caption><colgroup><col className="date-col"/><col className="name-col"/><col className="type-col"/></colgroup><thead><tr><th scope="col">#date</th><th scope="col">#name</th><th scope="col">#type</th></tr></thead><tbody>{projectSlots.map((p, i) => <tr key={p.slug} className={active === i ? 'highlight' : ''} {...interaction(i)}><td>{p.year || '—'}</td><td>{p.placeholder?<button type="button" id={`index-${p.slug}`} className={`index-link placeholder-index ${active===i?'highlight':''}`} onClick={()=>selectPlaceholder(i)}>{p.title}</button>:<Link id={`index-${p.slug}`} href={projectUrl(p)} className={`index-link ${active === i ? 'highlight' : ''}`} aria-describedby={`intro-${p.slug}`}>{p.title}</Link>}</td><td><span className={p.type ? `type-tag has-type ${['project-01','project-02'].includes(p.slug)?'research-type':''}` : 'type-tag'}>{p.type || '—'}</span></td></tr>)}</tbody></table></nav>
       <PunchTape active={active}/>
       <div className="sidebar-bottom"><div className="mini-axis"><svg viewBox="0 0 80 65" fill="none" stroke="currentColor" aria-hidden="true"><path d="M35 36V7m0 29L8 51m27-15 29 15M32 12l3-5 3 5M13 46l-5 5 7 0m43 0h6l-3-5" /><circle cx="35" cy="36" r="3" fill="#df0069" stroke="none" /></svg><span>ALWAYS UNDER CONSTRUCTION</span></div></div>
     </aside>
@@ -81,10 +88,10 @@ function Atlas() {
         <MapFeedback active={active} orbit={safeRoute}/>
         {launch>0&&<Satellite launch={launch} motion={motion.running} dialogOpen={personalDialog!==null} onOpen={()=>setPersonalDialog('transmission')} onRoute={setSafeRoute}/>}
         <span className="map-note note-a">FIELD NOTES<br />Software, tools,<br />and studies.</span><span className="map-note note-b">N ↑<br />PROJECT POSITIONS<br />ARE ILLUSTRATIVE</span>
-        <div className="islands">{projects.map((p, i) => <article className={`island island-${p.mapSlot} ${active === i ? 'highlight' : ''}`} key={p.slug} {...interaction(i)}><Link id={`island-${p.slug}`} className="island-entry" href={projectUrl(p)} aria-label={`View ${p.title}`} aria-describedby={`intro-${p.slug}`}><span className="illustration-region" role="img" aria-label={p.illustrationAlt}><span className="island-coord" aria-hidden="true">PROJECT / {projectNumber(i)} · {p.coordinate}</span><Device kind={p.illustration} /></span></Link><ArchiveWindow project={p} link={<Link className="window-link" href={projectUrl(p)}>Open project ↗</Link>}/></article>)}</div>
+        <div className="islands">{projectSlots.map((p, i) => <article className={`island island-${p.mapSlot} ${active === i ? 'highlight' : ''}`} key={p.slug} {...interaction(i)}>{p.placeholder?<button type="button" id={`island-${p.slug}`} className="island-entry placeholder-entry" aria-label={`View ${p.title} information`} aria-pressed={active===i} onClick={()=>selectPlaceholder(i)}><span className="illustration-region" role="img" aria-label={p.illustrationAlt}><span className="island-coord" aria-hidden="true">PROJECT / {projectNumber(i)} · {p.coordinate}</span><Device kind={p.illustration} /></span></button>:<Link id={`island-${p.slug}`} className="island-entry" href={projectUrl(p)} aria-label={`View ${p.title}`} aria-describedby={`intro-${p.slug}`}><span className="illustration-region" role="img" aria-label={p.illustrationAlt}><span className="island-coord" aria-hidden="true">PROJECT / {projectNumber(i)} · {p.coordinate}</span><Device kind={p.illustration} /></span></Link>}<ArchiveWindow project={p} link={p.placeholder?null:<OpenProjectLink project={p}/>}/></article>)}</div>
         <div className="scale"><span>0</span><span>25</span><span>50 M</span><i /></div><span className="drawing-note">ISOMETRIC PROJECTION<br />ILLUSTRATIVE STUDIES / NOT TO SCALE</span>
       </div>
-      <MobileConstellation onSelect={setMobileActive} projectLink={p=><Link className="window-link" href={projectUrl(p)}>Open project ↗</Link>} satellite={launch>0?<Satellite launch={launch} motion={motion.running} dialogOpen={personalDialog!==null} onOpen={()=>setPersonalDialog('transmission')} onRoute={setSafeRoute}/>:undefined}/>
+      <MobileConstellation selected={mobileActive} onSelect={setMobileActive} projectLink={p=>p.placeholder?null:<OpenProjectLink project={p}/>} satellite={launch>0?<Satellite launch={launch} motion={motion.running} dialogOpen={personalDialog!==null} onOpen={()=>setPersonalDialog('transmission')} onRoute={setSafeRoute}/>:undefined}/>
     </section>
     <footer className="atlas-footer sidebar-footer"><span>© {new Date().getFullYear()} Zeheng Wu</span><span>PORTFOLIO / V.02</span></footer>
     <footer className="atlas-footer map-footer"><span><i /> OPEN FOR EXPLORATION</span><span className="map-interaction-hint">HOVER TO DISCOVER · CLICK TO ENTER ↗</span></footer>

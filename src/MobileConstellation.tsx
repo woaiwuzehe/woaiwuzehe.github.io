@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import type {PointerEvent,ReactNode} from 'react';
 import {Device} from './Device';
-import {projects,projectNumber,type Project} from './projects';
+import {projectSlots as projects,projectNumber,type Project} from './projects';
 import {MapFeedback} from './MapFeedback';
 import {ArchiveWindow} from './ArchiveWindow';
 import './mobile-constellation.css';
@@ -9,10 +9,10 @@ import './mobile-constellation.css';
 const positions=[[25,13],[52,35],[80,14],[23,62],[73,67]];
 type View={x:number;y:number;scale:number};
 const initial={x:0,y:0,scale:1};
-export function MobileConstellation({onSelect,satellite,projectLink}:{onSelect:(i:number|null)=>void;satellite?:ReactNode;projectLink:(p:Project)=>ReactNode}){
- const [selected,setSelected]=useState<number|null>(null),[view,setView]=useState<View>(initial);
+export function MobileConstellation({selected,onSelect,satellite,projectLink}:{selected:number|null;onSelect:(i:number|null)=>void;satellite?:ReactNode;projectLink:(p:Project)=>ReactNode}){
+ const [view,setView]=useState<View>(initial);
  const viewport=useRef<HTMLDivElement>(null),points=useRef(new Map<number,{x:number;y:number}>()),gesture=useRef({x:0,y:0,distance:0,start:initial,moved:false,pinch:false});
- function select(i:number|null){setSelected(i);onSelect(i);}
+ function select(i:number|null){onSelect(i);}
  function constrain(v:View){const r=viewport.current?.getBoundingClientRect();const s=Math.max(1,Math.min(2.4,v.scale));const bx=(r?.width||0)*(s-1)/2,by=(r?.height||0)*(s-1)/2;return {scale:s,x:Math.max(-bx,Math.min(bx,v.x)),y:Math.max(-by,Math.min(by,v.y))};}
  useEffect(()=>{const observer=new ResizeObserver(()=>setView(v=>constrain(v)));if(viewport.current)observer.observe(viewport.current);return()=>observer.disconnect();},[]);
  function begin(e:PointerEvent<HTMLDivElement>){if(e.button!==0)return;e.currentTarget.setPointerCapture(e.pointerId);points.current.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=[...points.current.values()];gesture.current={x:e.clientX,y:e.clientY,distance:p.length===2?Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y):0,start:view,moved:false,pinch:p.length>1};}

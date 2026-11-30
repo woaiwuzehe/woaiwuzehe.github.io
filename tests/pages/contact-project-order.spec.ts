@@ -1,11 +1,12 @@
 import {test,expect} from '@playwright/test';
 const titles=['DesignRepair','Goal Mode','Little Orbits','Movie2Song'];
 const slugs=['project-01','project-02','project-05','project-04'];
-test('Four published projects keep stable routes, numbering, years and map anchors',async({page},info)=>{
- await page.goto('./');await expect(page.locator('.project-index .index-link')).toHaveText(titles);
- await expect(page.locator('.project-index tbody td:first-child')).toHaveText(Array(4).fill('2026'));
+test('Five index slots keep four readable projects and stable routes',async({page},info)=>{
+ await page.goto('./');await expect(page.locator('.project-index .index-link')).toHaveText([...titles,'Project 05']);
+ await expect(page.locator('.project-index tbody td:first-child')).toHaveText([...Array(4).fill('2026'),'—']);
  await expect(page.locator('#index-project-03,#island-project-03')).toHaveCount(0);
- await expect(page.locator('.islands>.island')).toHaveCount(4);await expect(page.locator('.mobile-map-node')).toHaveCount(4);
+ await expect(page.locator('.islands>.island')).toHaveCount(5);await expect(page.locator('.mobile-map-node')).toHaveCount(5);
+ await expect(page.locator('.project-slot-count')).toHaveText('5 project slots · 4 project pages');
  await expect(page.locator('.island-4 .window-type')).toHaveText('AI / Full-stack');
  await expect(page.locator('.map-footer')).not.toContainText('ZW');
  await expect(page.locator('.island-0 [data-device="designrepair-workbench"] [data-editing-stylus]')).toHaveCount(1);
@@ -25,7 +26,7 @@ test('Contact uses real links, copy feedback, focus handling and a scrollable sm
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  await page.goto('./');const trigger=page.getByRole('button',{name:'Contact me',exact:true});await trigger.click();
  const dialog=page.getByRole('dialog',{name:'Contact me',exact:true});
- await expect(dialog.locator('svg[aria-hidden="true"]')).toHaveCount(4);
+ await expect(dialog.locator('svg[aria-hidden="true"]')).toHaveCount(5);
  await expect(dialog.getByText('Say hello.',{exact:true})).toHaveCount(0);
  await expect(dialog.locator('.contact-meeting')).toHaveCount(1);
  expect(await dialog.locator('.personal-dialog-body').evaluate(e=>e.firstElementChild?.className)).toBe('contact-meeting');
@@ -37,7 +38,7 @@ test('Contact uses real links, copy feedback, focus handling and a scrollable sm
   const link=dialog.getByRole('link',{name:new RegExp(label)});await expect(link).toHaveAttribute('href',url);await expect(link).toHaveAttribute('target','_blank');await expect(link).toHaveAttribute('rel','noopener noreferrer');
  }
  await expect(dialog).toContainText('github.com/woaiwuzehe');await expect(dialog).toContainText('linkedin.com/in/zeheng-w-5a2989210');await expect(dialog.locator('.missing-info')).toHaveCount(0);
- await dialog.getByRole('button',{name:'Copy email',exact:true}).click();await expect(dialog.getByRole('status')).toHaveText('Email copied.');
+ await dialog.getByRole('button',{name:'Copy email address',exact:true}).click();await expect(dialog.getByRole('status')).toHaveText('Email copied.');
  for(const width of info.project.name==='desktop'?[1440,1280,768]:[390,360]){
   await page.setViewportSize({width,height:844});expect(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
   await page.screenshot({path:`artifacts/contact-real-${width}.png`});

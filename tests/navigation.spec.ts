@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {projects,projectUrl,projectNumber} from '../src/projects';
+import {projects,projectSlots,projectUrl,projectNumber} from '../src/projects';
 
 test('Published order, keyboard entry, stable routes and circular project navigation',async({page},info)=>{
  await page.goto('/');
@@ -18,12 +18,12 @@ test('Published order, keyboard entry, stable routes and circular project naviga
  await page.goto('/projects/unknown');await expect(page.getByRole('heading',{name:'Project not found.'})).toBeVisible();
 });
 
-test('Four-project index and punch tape remain aligned under reduced motion',async({page})=>{
+test('Five-slot index and punch tape remain aligned under reduced motion',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
  await expect(page.locator('.project-index th')).toHaveText(['#date','#name','#type']);
- await expect(page.locator('.project-index tbody tr')).toHaveCount(4);
- await expect(page.locator('.project-index tbody tr td:first-child')).toHaveText(projects.map(p=>p.year!));
- await expect(page.locator('.project-index tbody tr td:last-child')).toHaveText(projects.map(p=>p.type!));
+  await expect(page.locator('.project-index tbody tr')).toHaveCount(5);
+  await expect(page.locator('.project-index tbody tr td:first-child')).toHaveText(projectSlots.map(p=>p.year||'—'));
+  await expect(page.locator('.project-index tbody tr td:last-child')).toHaveText(projectSlots.map(p=>p.type||'—'));
  for(let i=0;i<projects.length;i++){
   await page.locator(`#index-${projects[i].slug}`).focus();await expect(page.locator('.tape-caption')).toContainText(`INDEX / ${projectNumber(i)}`);
   await expect(page.locator('.tape-group.selected')).toHaveCount(1);

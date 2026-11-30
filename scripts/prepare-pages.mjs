@@ -12,7 +12,7 @@ for(const file of await files(root)){
 const html=await readFile(path.join(root,'index.html'),'utf8');
 // Reuse the existing TS compiler to load the pure manifest, rather than duplicate titles or order.
 const compiled=ts.transpileModule(await readFile('src/projects.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const {projects,unpublishedProjects}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
+const {projects,unpublishedProjects,projectSlots}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
 const routeProjects=[...projects,...unpublishedProjects];
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 for(const project of routeProjects){
@@ -25,7 +25,7 @@ for(const project of routeProjects){
 }
 await writeFile(path.join(root,'404.html'),html);
 await writeFile(path.join(root,'.nojekyll'),'');
-await writeFile(path.join(root,'deploy-meta.json'),JSON.stringify({base,routes:routeProjects.map(p=>`projects/${p.slug}/`),publicProjects:projects.map((p,i)=>({slug:p.slug,title:p.title,number:i+1,year:p.year,type:p.type}))},null,2)+'\n');
+await writeFile(path.join(root,'deploy-meta.json'),JSON.stringify({base,slotCount:projectSlots.length,readableCount:projects.length,slots:projectSlots.map((p,i)=>({id:p.slug,title:p.title,number:i+1,readable:!p.placeholder})),routes:routeProjects.map(p=>`projects/${p.slug}/`),publicProjects:projects.map((p,i)=>({slug:p.slug,title:p.title,number:i+1,year:p.year,type:p.type}))},null,2)+'\n');
 const issues=[];
 for(const file of await files(root)){
   if(/^\.env(?:\.|$)/.test(path.basename(file)))issues.push(`${path.relative(root,file)}: environment file`);
@@ -64,4 +64,4 @@ for(const item of repair.cases)for(const name of Object.values(item.assets)){
   if(!file.startsWith(path.resolve(root,'designrepair')+path.sep))throw new Error('DesignRepair asset outside public directory');
   await readFile(file);
 }
-console.log(`Pages output ready at ${base}: ${projects.length} public projects, ${routeProjects.length} stable direct-entry routes; previews verified; no environment files, credential patterns or local absolute paths.`);
+console.log(`Pages output ready at ${base}: ${projectSlots.length} index slots, ${projects.length} readable projects, ${routeProjects.length} stable direct-entry routes; previews verified; no environment files, credential patterns or local absolute paths.`);

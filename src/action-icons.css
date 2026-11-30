@@ -1,0 +1,14 @@
+.window-link.icon-button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;min-height:44px;padding:0;flex:none}
+.project-window .window-status{justify-content:space-between;gap:12px}
+.project-window .window-status .window-type{min-width:0;max-width:none;flex:1}
+.personal-dialog-body .email-actions{display:flex;align-items:center;gap:12px;min-width:0}
+.email-actions>a{min-width:0}
+.personal-dialog-body .contact-list .copy-email-button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;margin:0;flex:none}
+.action-tooltip{position:absolute;bottom:calc(100% + 6px);right:0;z-index:10;width:max-content;max-width:180px;padding:4px 6px;border:1px solid #171717;background:#171717;color:#fff;font:14px/1.2 var(--terminal);visibility:hidden;opacity:0;pointer-events:none;white-space:nowrap}
+.icon-button:focus-visible>.action-tooltip{visibility:visible;opacity:1}
+@media(hover:hover){.icon-button:hover>.action-tooltip{visibility:visible;opacity:1}}
+.project-slot-count{caption-side:top;text-align:left;font:12px/1.4 var(--mono);color:#666;padding:0 0 8px}
+.project-index .placeholder-index{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.project-index .placeholder-index.highlight{color:var(--pink)}
+.island .placeholder-entry{width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:inherit;cursor:pointer}
+.placeholder-entry:focus-visible,.placeholder-index:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
