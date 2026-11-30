@@ -1,12 +1,13 @@
 import type { Scene } from './little-orbits-art/types';
+const friendName='Vicky';
 export const demoText={
-  title:'Little Orbits',subtitle:'Updates from you and Robin',
+  title:'Little Orbits',subtitle:`Updates from you and ${friendName}`,
   notice:'Demo · Fictional updates',presetNotice:'Preset suggestions · no live Jev call.',
   privacy:'Changes stay in this browser tab. No private space, invitation or paid API is used. This demo does not test server synchronization or permissions.',
   steps:['Write an update.','Adjust the scene.','Send a satellite.'],
   initialText:'Taking a quiet moment with a book.',
   friendText:'Made myself a bowl of noodles. Taking the evening slowly.',
-  friendName:'Robin',name:'You',time:'Fictional update · just for this demo',
+  friendName,name:'You',time:'Fictional update · just for this demo',
 };
 // Illustrative fixtures derived from backend/jev.py questions() and backend/mapper.py.
 // They are NOT saved model outputs. No input is submitted for inference.
