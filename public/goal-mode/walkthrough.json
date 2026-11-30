@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "kind": "Deterministic demonstration",
+  "task": "Set VALUE to 2, add a regression test and document it.",
+  "source": "examples/walkthrough.py",
+  "basis": "tests/test_acceptance.py::test_c_partial_turn_then_complete",
+  "model": "scripted-walkthrough",
+  "api_calls": 0,
+  "state": "complete",
+  "current_tests": 2,
+  "preserved_tests": 1,
+  "original_test_unchanged": true,
+  "verification_accepted": true,
+  "events": [
+    {
+      "event": "goal_created",
+      "version": 1,
+      "control_epoch": 0,
+      "status": {
+        "state": "active",
+        "original": "Set VALUE to 2, add a regression test and document it.",
+        "edits": [],
+        "version": 1,
+        "progress": [],
+        "remaining": [
+          "Set VALUE to 2, add a regression test and document it."
+        ],
+        "used": 0,
+        "budget": 16,
+        "reason": "",
+        "pending": "",
+        "last_action": {},
+        "last_model_error": ""
+      }
+    },
+    {
+      "event": "tool_call",
+      "version": 1,
+      "control_epoch": 0,
+      "name": "read",
+      "workspace_version": "2579b0bcc4a60d91bd75654916b3dc302baac55a425ba16fae9711f2f782d391"
+    },
+    {
+      "event": "tool_result",
+      "version": 1,
+      "control_epoch": 0,
+      "tool": "read",
+      "status": "ok",
+      "workspace_version": "2579b0bcc4a60d91bd75654916b3dc302baac55a425ba16fae9711f2f782d391"
+    },
+    {
+      "event": "tool_call",
+      "version": 1,
+      "control_epoch": 0,
+      "name": "read",
+      "workspace_version": "2579b0bcc4a60d91bd75654916b3dc302baac55a425ba16fae9711f2f782d391"
+    },
+    {
+      "event": "tool_result",
+      "version": 1,
+      "control_epoch": 0,
+      "tool": "read",
+      "status": "ok",
+      "workspace_version": "2579b0bcc4a60d91bd75654916b3dc302baac55a425ba16fae9711f2f782d391"
+    },
+    {
+      "event": "tool_call",
+      "version": 1,
+      "control_epoch": 0,
+      "name": "write",
+      "workspace_version": "2579b0bcc4a60d91bd75654916b3dc302baac55a425ba16fae9711f2f782d391"
+    },
+    {
+      "event": "tool_result",
+      "version": 1,
+      "control_epoch": 0,
+      "tool": "write",
+      "status": "ok",
+      "workspace_version": "27f729627838837542aa7247b8bf88c30e6a798d7dac374d4c6499612ed895ab"
+    },
+    {
+      "event": "tool_call",
+      "version": 1,
+      "control_epoch": 0,
+      "name": "write",
+      "workspace_version": "27f729627838837542aa7247b8bf88c30e6a798d7dac374d4c6499612ed895ab"
+    },
+    {
+      "event": "tool_result",
+      "version": 1,
+      "control_epoch": 0,
+      "tool": "write",
+      "status": "ok",
+      "workspace_version": "8830ead514cb1f7d217b652c629a60887d448d8076c2b3939e85de4e386101b4"
+    },
+    {
+      "event": "tool_call",
+      "version": 1,
+      "control_epoch": 0,
+      "name": "write",
+      "workspace_version": "8830ead514cb1f7d217b652c629a60887d448d8076c2b3939e85de4e386101b4"
+    },
+    {
+      "event": "tool_result",
+      "version": 1,
+      "control_epoch": 0,
+      "tool": "write",
+      "status": "ok",
+      "workspace_version": "ef54309e96b2d7e442ed219a5c5f4bc416a29d6306411947ee5a43c8f548e290"
+    },
+    {
+      "event": "tool_call",
+      "version": 1,
+      "control_epoch": 0,
+      "name": "test",
+      "workspace_version": "ef54309e96b2d7e442ed219a5c5f4bc416a29d6306411947ee5a43c8f548e290"
+    },
+    {
+      "event": "tool_result",
+      "version": 1,
+      "control_epoch": 0,
+      "tool": "test",
+      "status": "ok",
+      "workspace_version": "ef54309e96b2d7e442ed219a5c5f4bc416a29d6306411947ee5a43c8f548e290"
+    },
+    {
+      "event": "tool_call",
+      "version": 1,
+      "control_epoch": 0,
+      "name": "diff",
+      "workspace_version": "ef54309e96b2d7e442ed219a5c5f4bc416a29d6306411947ee5a43c8f548e290"
+    },
+    {
+      "event": "tool_result",
+      "version": 1,
+      "control_epoch": 0,
+      "tool": "diff",
+      "status": "ok",
+      "workspace_version": "ef54309e96b2d7e442ed219a5c5f4bc416a29d6306411947ee5a43c8f548e290"
+    },
+    {
+      "event": "verification",
+      "version": 1,
+      "control_epoch": 0,
+      "accepted": true,
+      "workspace_version": "ef54309e96b2d7e442ed219a5c5f4bc416a29d6306411947ee5a43c8f548e290"
+    },
+    {
+      "event": "stop",
+      "version": 1,
+      "control_epoch": 0,
+      "status": {
+        "state": "complete",
+        "original": "Set VALUE to 2, add a regression test and document it.",
+        "edits": [],
+        "version": 1,
+        "progress": [
+          {
+            "requirement": "Set VALUE to 2, add a regression test and document it.",
+            "evidence": [
+              6,
+              7
+            ]
+          }
+        ],
+        "remaining": [],
+        "used": 8,
+        "budget": 16,
+        "reason": "current requirements reviewed against workspace evidence",
+        "pending": "",
+        "last_action": {
+          "id": 7,
+          "tool": "diff",
+          "status": "ok"
+        },
+        "last_model_error": ""
+      }
+    }
+  ],
+  "steps": [
+    {
+      "title": "Submit a goal",
+      "command": "/goal Set VALUE to 2, add a regression test and document it.",
+      "result": "The CLI creates an active goal."
+    },
+    {
+      "title": "Inspect",
+      "command": "read app.py; read tests/test_app.py",
+      "result": "VALUE is 1; the original test checks that it is positive."
+    },
+    {
+      "title": "Edit",
+      "command": "write app.py; write tests/test_new.py; write README.md",
+      "result": "Set VALUE to 2, add an exact-value assertion and document the default."
+    },
+    {
+      "title": "Test",
+      "command": "test",
+      "result": "2 current tests pass; the 1 preserved original test also passes."
+    },
+    {
+      "title": "Check completion",
+      "command": "review diff; verify cited evidence",
+      "result": "Scripted review cites fresh test and diff evidence; runtime accepts completion."
+    }
+  ],
+  "source_commit": "a8b54ad6f4e2ff70018c2fc7cb1211743b638d9d"
+}

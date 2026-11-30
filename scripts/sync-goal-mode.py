@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import os
 
-def sync(source,destination,evidence):
+def sync(source,destination,evidence,walkthrough=Path('evidence/walkthrough-2026-11-30/walkthrough.json')):
     folder=(source/evidence).resolve()
     if not folder.is_relative_to(source.resolve()):raise ValueError('Evidence must stay inside source repository')
     payload=json.loads((folder/'evidence.json').read_text(encoding='utf8'))
@@ -20,6 +20,12 @@ def sync(source,destination,evidence):
     payload['implementation_url']=f'https://github.com/woaiwuzehe/goal-mode/blob/{commit}/src/session.py#L{line}'
     files={'goal-mode-preview.json':(json.dumps(payload,ensure_ascii=False,indent=2)+'\n').encode(),
            'historical.diff':(folder/'historical.diff').read_bytes(),'manual-repair.diff':(folder/'manual-repair.diff').read_bytes()}
+    walk_path=(source/walkthrough).resolve()
+    if not walk_path.is_relative_to(source.resolve()):raise ValueError('Walkthrough must stay inside source repository')
+    walk=json.loads(walk_path.read_text(encoding='utf8'))
+    if walk.get('schema_version')!=1 or walk.get('state')!='complete' or walk.get('api_calls')!=0 or not walk.get('original_test_unchanged'):raise ValueError('Verified offline walkthrough required')
+    walk['source_commit']=commit
+    files['walkthrough.json']=(json.dumps(walk,ensure_ascii=False,indent=2)+'\n').encode()
     for name,raw in files.items():
         if re.search(rb'\b[A-Za-z]:[\\/]|sk-(?:proj-)?[\w-]{16,}|Bearer\s+[\w-]{12,}',raw):raise ValueError('Unsafe public artifact: '+name)
     destination.mkdir(parents=True,exist_ok=True)
@@ -33,8 +39,9 @@ def sync(source,destination,evidence):
             if raw is not None:(destination/name).write_bytes(raw)
             else:(destination/name).unlink(missing_ok=True)
         raise
-    print('Synced three public artifacts from committed Goal Mode source '+commit)
+    print('Synced four public artifacts from committed Goal Mode source '+commit)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',type=Path,required=True);parser.add_argument('--evidence',type=Path,default=Path('evidence/published-2026-11-30'));parser.add_argument('--destination',type=Path,default=Path('public/goal-mode'))
-    args=parser.parse_args();sync(args.source,args.destination,args.evidence)
+    parser.add_argument('--walkthrough',type=Path,default=Path('evidence/walkthrough-2026-11-30/walkthrough.json'))
+    args=parser.parse_args();sync(args.source,args.destination,args.evidence,args.walkthrough)

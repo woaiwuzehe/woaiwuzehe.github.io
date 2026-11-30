@@ -994,6 +994,6 @@
     "+    path = os.fspath(path)",
     "     if path.endswith(\".jsonl\"):"
   ],
-  "source_commit": "f6956db02bf2d83da14a152967bd0d5fb6e219c5",
-  "implementation_url": "https://github.com/woaiwuzehe/goal-mode/blob/f6956db02bf2d83da14a152967bd0d5fb6e219c5/src/session.py#L355"
+  "source_commit": "a8b54ad6f4e2ff70018c2fc7cb1211743b638d9d",
+  "implementation_url": "https://github.com/woaiwuzehe/goal-mode/blob/a8b54ad6f4e2ff70018c2fc7cb1211743b638d9d/src/session.py#L355"
 }

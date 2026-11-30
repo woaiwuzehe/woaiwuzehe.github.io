@@ -6,7 +6,7 @@ type Entry={id:string;label:string};
 // Labels are read from the actual headings, never a second copy of page copy.
 const selectors:Record<string,string>={
  'project-01':'.dr-hero h1,.dr-section>h2',
- 'project-02':'.gm-hero h1,.gm-section>h2',
+ 'project-02':'.gm-section>h2',
  'project-04':'.movie-hero h1,.relationship-module>header>h2,#pipeline-title,#judgments-title,#transitions-title,.under-the-hood h2',
  'project-05':'.lo-hero h1,.lo-demo-guide>h2,.lo-section>h2',
 };

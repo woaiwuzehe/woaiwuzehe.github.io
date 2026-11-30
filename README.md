@@ -109,7 +109,12 @@ npm.cmd run test:pages
 ```
 
 For the checked-in release use `--evidence evidence/published-2026-11-30`.
-Only the public JSON and two reviewed diffs are copied. Validation occurs before
+The complete usage example is a scripted, actually executed temporary-workspace
+run in `examples/walkthrough.py`, not an autonomous model success. Reproduce it with
+`python -B examples/walkthrough.py --output .goal-agent/walkthrough.json` and pass
+`--walkthrough .goal-agent/walkthrough.json` to the sync command for a new export.
+The default uses `evidence/walkthrough-2026-11-30/walkthrough.json`.
+Only the public evidence JSON, walkthrough JSON and two reviewed diffs are copied. Validation occurs before
 replacement; a copy failure restores the earlier files. The snapshot records the
 source commit and pinned implementation URL. `export-goal-mode.py` remains a
 compatibility entry point for the same schema-2 sync, without the old `--fake` option.
