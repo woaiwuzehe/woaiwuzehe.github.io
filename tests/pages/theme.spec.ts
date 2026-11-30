@@ -21,5 +21,6 @@ test('System theme, manual persistence, independent motion and themed pages',asy
   if(slug==='project-05'){const deck=await page.locator('.lo-deck').boundingBox(),main=await page.locator('main').boundingBox();expect(deck!.width).toBeCloseTo(main!.width,0);const color=await page.locator('.lo-demo-screen').evaluate(e=>getComputedStyle(e).backgroundColor);await page.evaluate(()=>document.documentElement.dataset.theme='light');expect(await page.locator('.lo-demo-screen').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe(color);await page.evaluate(()=>document.documentElement.dataset.theme='dark');}
   await page.screenshot({path:`artifacts/theme-${slug}-${info.project.name}-dark.png`});
  }
+ await page.emulateMedia({media:'print'});expect(await page.getByRole('heading',{level:1}).evaluate(e=>getComputedStyle(e).color)).not.toBe('rgb(236, 233, 225)');await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.emulateMedia({media:'screen'});
  await page.goto('./');await expect(page.getByRole('button',{name:'Theme: Dark'})).toBeVisible();await page.getByRole('button',{name:'Theme: Dark'}).click();await page.emulateMedia({colorScheme:'light'});await page.reload();await expect(page.getByRole('button',{name:'Theme: Light'})).toBeVisible();
 });
