@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 const titles=['DesignRepair','Goal Mode','Little Orbits','Movie2Song'];
 const slugs=['project-01','project-02','project-05','project-04'];
 test('Five index slots keep four readable projects and stable routes',async({page},info)=>{
- await page.goto('./');await expect(page.locator('.project-index .index-link')).toHaveText([...titles,'Project 05']);
+ await page.goto('./');await expect(page.locator('.project-index .index-link')).toHaveText([...titles,'Design into Motion']);
  await expect(page.locator('.project-index tbody td:first-child')).toHaveText([...Array(4).fill('2026'),'—']);
  await expect(page.locator('#index-project-03,#island-project-03')).toHaveCount(0);
  await expect(page.locator('.islands>.island')).toHaveCount(5);await expect(page.locator('.mobile-map-node')).toHaveCount(5);

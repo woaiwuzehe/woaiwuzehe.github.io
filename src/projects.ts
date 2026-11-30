@@ -40,7 +40,7 @@ catalog[0].conceptImage={src:'/images/projects/designrepair-concept.jpg',alt:'Co
 catalog[3].conceptImage={src:'/images/projects/movie2song-concept.jpg',alt:'Concept collage of a cassette player, cinema audience, sheet music and a patterned background.',width:2400,height:1350,caption:'Concept collage'};
 catalog[4].conceptImage={src:'/images/projects/littleorbits-concept.jpg',alt:'Concept collage of a golden record, engraved diagrams and a geometric pattern.',width:2400,height:1350,caption:'Concept collage'};
 catalog[1].conceptImage={src:'/images/projects/goalmode-concept.jpg',alt:'Concept collage of handwritten instructions, a wired device and marbled patterns.',width:2400,height:1350,caption:'Concept collage'};
-Object.assign(catalog[1], {title:'Goal Mode',year:'2026',type:'Agent Engineering / Developer Tools',summary:'A coding-agent runtime with goal controls and completion checks.',illustration:7,illustrationAlt:'Goal Mode — an isometric task tape connecting execution nodes to a versioned test-evidence gate.'});
+Object.assign(catalog[1], {title:'Goal Mode',year:'2026',type:'Agent Engineering / Developer Tools',summary:'A coding-agent runtime with goal controls and completion checks.',illustration:7,illustrationAlt:'Goal Mode — an isometric retro terminal on a connected stand and thin base, with task records and illustrated pause and resume keys.'});
 Object.assign(catalog[4], {
   title: 'Little Orbits', year: '2026', type: 'AI / Full-stack',
   summary: 'A shared space for two people to post how they’re doing.', illustration: 5,
@@ -51,4 +51,4 @@ Object.assign(catalog[4], {
 export const projects: Project[] = [catalog[0],catalog[1],catalog[4],catalog[3]].filter(project=>project.published);
 export const unpublishedProjects = catalog.filter(project=>!project.published);
 // A display-only fifth slot: deliberately distinct from Little Orbits' project-05 URL.
-export const projectSlots:Project[]=[...projects,{...catalog[2],slug:'future-project-05',title:'Project 05',summary:'In progress.',illustrationAlt:'Project 05 — isometric placeholder illustration.',placeholder:true,year:undefined,type:undefined}];
+export const projectSlots:Project[]=[...projects,{...catalog[2],slug:'future-project-05',title:'Design into Motion',summary:'Robotic fabrication and soft actuation',illustration:8,illustrationAlt:'Design into Motion — conceptual isometric studies of a jointed robotic arm and a separate curved soft actuator on a thin display base.',placeholder:true,year:undefined,type:undefined}];

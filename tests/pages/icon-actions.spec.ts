@@ -21,12 +21,12 @@ test('Project actions stay links; fifth slot only selects its unfinished window'
   const link=page.locator(`.islands a[aria-label="Open ${title} project"]`);
   await expect(link).not.toHaveAttribute('target','_blank');expect((await link.boundingBox())?.width||44).toBeGreaterThanOrEqual(44);
  }
- const index=page.locator('#index-future-project-05');await expect(index).toHaveText('Project 05');await index.click();
+ const index=page.locator('#index-future-project-05');await expect(index).toHaveText('Design into Motion');await index.click();
  await expect(page.locator('.tape-caption')).toContainText('INDEX / 05');
  const scope=info.project.name==='mobile'?page.locator('.mobile-map-info'):page.locator('.island-2');
- await expect(scope).toContainText('In progress.');await expect(scope.locator('a')).toHaveCount(0);await expect(page).toHaveURL(/\/$/);
+ await expect(scope).toContainText('Robotic fabrication and soft actuation');await expect(scope.locator('a')).toHaveCount(0);await expect(page).toHaveURL(/\/$/);
  if(info.project.name==='mobile'){
-  await page.getByRole('button',{name:'Close project information'}).click();await page.locator('[data-mobile-project="4"]').tap();await expect(page.locator('.mobile-map-info')).toContainText('Project 05');await expect(page.locator('.mobile-map-info a')).toHaveCount(0);
+  await page.getByRole('button',{name:'Close project information'}).click();await page.locator('[data-mobile-project="4"]').tap();await expect(page.locator('.mobile-map-info')).toContainText('Design into Motion');await expect(page.locator('.mobile-map-info a')).toHaveCount(0);
   await page.locator('.mobile-constellation').screenshot({path:'artifacts/icon-slot-mobile-map.png'});
  }else{
   const link=page.getByRole('link',{name:'Open DesignRepair project',exact:true}).first();await link.hover();await expect(link.getByRole('tooltip')).toBeVisible();await link.click();await expect(page.getByRole('heading',{level:1})).toHaveText('DesignRepair');
