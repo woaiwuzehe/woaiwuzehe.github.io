@@ -1,22 +1,22 @@
 /* Main content leads through scale and black/white mass; annotations stay subordinate. */
 .avatar,.avatar-placeholder{width:92px;height:92px}
-.intro h1{font-size:48px;color:#111;letter-spacing:-2px}
+.intro h1{font-size:48px;color:var(--theme-ink-111111);letter-spacing:-2px}
 .project-index .type-col{width:87px}
-.type-tag{font-size:11px;line-height:1.3;padding:2px 4px;background:#30322e;white-space:nowrap}
-.project-index .index-link{font-size:16px;color:#151613}
-.map-frame{background-image:linear-gradient(#fbfbf9 1px,transparent 1px),linear-gradient(90deg,#fbfbf9 1px,transparent 1px)}
-.terrain{stroke:#e9eae3}
+.type-tag{font-size:11px;line-height:1.3;padding:2px 4px;background:var(--theme-surface-30322e);white-space:nowrap}
+.project-index .index-link{font-size:16px;color:var(--theme-ink-151613)}
+.map-frame{background-image:linear-gradient(var(--theme-grid-fbfbf9) 1px,transparent 1px),linear-gradient(90deg,var(--theme-grid-fbfbf9) 1px,transparent 1px)}
+.terrain{stroke:var(--theme-line-e9eae3)}
 .map-title{border:0;outline:0;box-shadow:none;background:transparent;left:18px;right:18px;top:14px;transform:none;width:auto;padding:0;display:flex;align-items:baseline;gap:22px;text-align:left;white-space:normal}
 .map-title>span{display:none}
 .map-title h2{font-size:56px;line-height:1.05;letter-spacing:-1.5px;margin:0}
 .map-title h2>span{font-size:10px;letter-spacing:0}
-.map-title p{font:10px/1.5 var(--mono);color:#75776d;margin:0;max-width:none;white-space:nowrap}
+.map-title p{font:10px/1.5 var(--mono);color:var(--theme-ink-75776d);margin:0;max-width:none;white-space:nowrap}
 .map-note{display:none}
-.project-name{font-size:17px;font-weight:600;color:#151613;line-height:1.3}
+.project-name{font-size:17px;font-weight:600;color:var(--theme-ink-151613);line-height:1.3}
 .island.highlight .project-name{color:var(--pink)}
-.project-name small{font-weight:400;color:#777b70;font-size:11px}
-.device{color:#11130f}
-.dossier-bar{background:#30322e}
+.project-name small{font-weight:400;color:var(--theme-ink-777b70);font-size:11px}
+.device{color:var(--theme-ink-11130f)}
+.dossier-bar{background:var(--theme-surface-30322e)}
 @media(min-width:1151px){
   .atlas{height:max(100svh,740px);grid-template-rows:minmax(700px,1fr) auto}
   .map-frame{padding-top:96px;padding-bottom:29px}

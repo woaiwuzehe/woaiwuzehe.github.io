@@ -13,7 +13,7 @@
 }
 .sidebar{container-name:profile;container-type:inline-size}
 .profile-heading{display:grid;grid-template-columns:max-content minmax(120px,150px);align-items:center;justify-content:space-between;column-gap:24px;width:100%;max-width:400px;flex:none}
-.sidebar .profile-heading h1{font:400 42px/1.1 Arial,Helvetica,sans-serif;letter-spacing:-1.6px;color:#111;margin:0;white-space:nowrap}
+.sidebar .profile-heading h1{font:400 42px/1.1 Arial,Helvetica,sans-serif;letter-spacing:-1.6px;color:var(--theme-ink-111111);margin:0;white-space:nowrap}
 .profile-heading h1 span{color:var(--pink)}
 .sidebar .avatar,.sidebar .avatar-placeholder{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:none;justify-self:end}
 .sidebar .avatar{image-rendering:auto}

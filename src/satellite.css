@@ -5,9 +5,9 @@
 .orbit-launch:hover::after,.orbit-launch:focus-visible::after{opacity:1}
 .orbit-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .satellite-guide{position:absolute;width:0;height:0;pointer-events:none;visibility:hidden}
-.satellite{position:absolute;z-index:5;width:44px;height:44px;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;border:0;border-radius:0;background:transparent;color:#171717;touch-action:manipulation}
+.satellite{position:absolute;z-index:5;width:44px;height:44px;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;border:0;border-radius:0;background:transparent;color:var(--theme-ink-171717);touch-action:manipulation}
 .satellite:focus-visible,.satellite-highlight{outline:1px solid var(--pink);outline-offset:0}
-.satellite-hint{position:absolute;top:100%;right:0;width:max-content;max-width:120px;font:14px/18px var(--terminal);color:#333;background:#fff;padding:1px 4px;border:1px solid #777;opacity:0;pointer-events:none}
+.satellite-hint{position:absolute;top:100%;right:0;width:max-content;max-width:120px;font:14px/18px var(--terminal);color:var(--theme-ink-333333);background:var(--theme-surface-ffffff);padding:1px 4px;border:1px solid var(--theme-line-777777);opacity:0;pointer-events:none}
 .satellite:hover .satellite-hint,.satellite:focus .satellite-hint,.satellite-hint.always-visible{opacity:1}
 .transmission-body{font:20px/1.4 var(--terminal);margin:0!important}
 .personal-dialog.transmission-dialog{max-width:360px}

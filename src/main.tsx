@@ -1,3 +1,4 @@
+import {ThemeToggle} from './Theme';
 import {OpenProjectIcon} from './ActionIcons';
 import {ProjectSections,ProjectContentsSlot} from './ProjectSections';
 import {ProjectOpening} from './ProjectOpening';
@@ -81,7 +82,7 @@ function Atlas() {
       <PunchTape active={active}/>
       <div className="sidebar-bottom"><div className="mini-axis"><svg viewBox="0 0 80 65" fill="none" stroke="currentColor" aria-hidden="true"><path d="M35 36V7m0 29L8 51m27-15 29 15M32 12l3-5 3 5M13 46l-5 5 7 0m43 0h6l-3-5" /><circle cx="35" cy="36" r="3" fill="#df0069" stroke="none" /></svg><span>ALWAYS UNDER CONSTRUCTION</span></div></div>
     </aside>
-    <section className="map" aria-label="Project constellation"><header className="map-header map-toolbar" aria-label="Atlas controls"><button className="motion-toggle system-button" type="button" aria-pressed={motion.enabled} onClick={motion.toggle}>Motion: {motion.enabled ? 'On' : 'Off'}</button><button className="system-button" onClick={()=>setPersonalDialog('contact')}>Contact me</button><button className="system-button" onClick={()=>setPersonalDialog('resume')}>Resume</button></header>
+    <section className="map" aria-label="Project constellation"><header className="map-header map-toolbar" aria-label="Atlas controls"><button className="motion-toggle system-button" type="button" aria-pressed={motion.enabled} onClick={motion.toggle}>Motion: {motion.enabled ? 'On' : 'Off'}</button><ThemeToggle/><button className="system-button" onClick={()=>setPersonalDialog('contact')}>Contact me</button><button className="system-button" onClick={()=>setPersonalDialog('resume')}>Resume</button></header>
       <div className="map-frame"><div className="ruler ruler-top">000　　　010　　　020　　　030　　　040　　　050　　　060　　　070　　　080　　　090</div><div className="ruler ruler-left">090　　　080　　　070　　　060　　　050　　　040　　　030　　　020　　　010</div>
         <div className="map-title"><h2>Constellation</h2><p>Selected explorations.</p></div>
         <svg className="terrain" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path d="m145 155 94-53 132 12 72-21 110 45 138 4 122 47 83 76-32 80 25 81-101 46-58 79-147 25-94-34-133 37-84-42-132-9-61-68 29-94-21-101Z" /></svg>

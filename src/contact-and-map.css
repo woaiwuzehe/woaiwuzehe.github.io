@@ -1,5 +1,5 @@
 .contact-list dt{display:flex;align-items:center;gap:8px}
-.contact-icon{display:block;flex:none;color:#171717}
+.contact-icon{display:block;flex:none;color:var(--theme-ink-171717)}
 .contact-list dd{min-width:0}
 .contact-list dd a{overflow-wrap:anywhere;word-break:normal}
 .contact-meeting{margin:0;padding:0 0 16px}

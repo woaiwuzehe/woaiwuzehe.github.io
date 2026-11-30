@@ -4,6 +4,8 @@ React + TypeScript + Vite portfolio with an asymmetric, five-project isometric m
 
 ## Local development
 
+The toolbar theme switch follows the operating-system color scheme on first visit, then saves an explicit choice in `atlas-theme`. An early head script applies it before CSS paints. `src/theme-palette.css` holds the shared light/dark role palettes; `src/theme.css` handles vector artwork and chart markers. Photos, collages and the isolated Little Orbits product screen retain their own colors. Motion is a separate setting. Single-column project prose spans the shared body container; genuine side-by-side demos, diagrams and code keep their own layouts.
+
 Node.js 22.12+ and npm are required. Run `npm.cmd install`, `npm.cmd run dev`, and open the URL Vite prints. `npm.cmd run build` checks TypeScript and builds `dist/`.
 
 ## Editable data

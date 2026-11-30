@@ -1,0 +1,18 @@
+@import './theme-palette.css';
+/* Media and the isolated product screen keep their original colors. */
+:root{--terrain-dot:#252525}
+:root[data-theme="dark"]{--terrain-dot:#777b81}
+:root[data-theme="dark"] .device{color:#171717}
+:root[data-theme="dark"] .device :is([fill="#fff"],[fill="#ffffff"]){fill:#d8d9d2}
+:root[data-theme="dark"] .device :is([fill="#fafaf7"],[fill="#f4f4f0"],[fill="#f4f4ef"]){fill:#c6c8c1}
+:root[data-theme="dark"] .device [fill="#dddeda"]{fill:#9b9f97}
+:root[data-theme="dark"] .device :is([stroke="#e50070"],[stroke="#ce176c"]){stroke:var(--pink)}
+:root[data-theme="dark"] .device [fill="#e50070"]{fill:var(--pink)}
+:root[data-theme="dark"] .contact-icon [fill="#fff"]{fill:#242629}
+:root[data-theme="dark"] .lo-demo-phone{color:#ece9e1}
+/* Unframed prose follows the same body edges as its collage. */
+.project-page .project-hero,.project-page .project-summary{max-width:none}
+.human-dot{stroke:var(--theme-ink-171717)}
+.human-dot[fill="#171717"],.results-legend circle[fill="#171717"]{fill:var(--theme-ink-171717)}
+.human-dot[fill="white"]{fill:var(--theme-surface-ffffff)}
+@media print{html[data-theme="dark"]{color-scheme:light}.project-page{print-color-adjust:exact}}

@@ -21,7 +21,7 @@ export function HalftoneTerrain(){
       const ratio=Math.min(devicePixelRatio||1,2,Math.sqrt(2_000_000/(width*height)));
       canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
       const context=canvas.getContext('2d');if(!context)return;
-      context.imageSmoothingEnabled=false;context.fillStyle='#252525';
+      context.imageSmoothingEnabled=false;context.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--terrain-dot').trim()||'#252525';
       const zones:Zone[]=[];
       sheet.querySelectorAll<HTMLElement>('.illustration-region,.project-window,.map-title,.island-coord,.scale,.drawing-note,.mobile-map-node').forEach(node=>{
         if(!node.getClientRects().length)return;
@@ -54,9 +54,10 @@ export function HalftoneTerrain(){
     };
     const schedule=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(draw);};
     const observer=new ResizeObserver(schedule);observer.observe(sheet);
+    const themeObserver=new MutationObserver(schedule);themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     sheet.querySelectorAll('.illustration-region,.project-window,.map-title').forEach(node=>observer.observe(node));
     window.addEventListener('resize',schedule);schedule();
-    return()=>{observer.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(pending);};
+    return()=>{observer.disconnect();themeObserver.disconnect();window.removeEventListener('resize',schedule);cancelAnimationFrame(pending);};
   },[]);
   return <canvas className="halftone-terrain" ref={ref} aria-hidden="true"/>;
 }

@@ -1,17 +1,17 @@
 /* Left-column hierarchy only; the workstation map and shared footer tracks stay intact. */
 .sidebar .project-index col.type-col{width:124px}
-.sidebar .project-index td .type-tag.has-type{display:inline-block;box-sizing:border-box;white-space:nowrap;overflow-wrap:normal;background:#171717;color:#fff;border:1px solid #171717;border-radius:0;padding:1px 4px;box-shadow:none;font:400 13px/20px var(--note-mono)}
+.sidebar .project-index td .type-tag.has-type{display:inline-block;box-sizing:border-box;white-space:nowrap;overflow-wrap:normal;background:var(--theme-surface-171717);color:var(--theme-ink-ffffff);border:1px solid var(--theme-line-171717);border-radius:0;padding:1px 4px;box-shadow:none;font:400 13px/20px var(--note-mono)}
 .sidebar{--note-mono:Consolas,'Liberation Mono',Menlo,monospace}
-.sidebar .intro h1{font-family:Arial,Helvetica,sans-serif;font-size:42px;line-height:1.1;font-weight:400;letter-spacing:-1.6px;color:#111}
+.sidebar .intro h1{font-family:Arial,Helvetica,sans-serif;font-size:42px;line-height:1.1;font-weight:400;letter-spacing:-1.6px;color:var(--theme-ink-111111)}
 .sidebar .intro h1 span{color:var(--pink)}
 .sidebar .intro{margin-bottom:28px}
-.sidebar .personal-bio{font:400 16px/24px var(--note-mono);letter-spacing:0;color:#171916;white-space:pre-line;margin:16px 0 0}
+.sidebar .personal-bio{font:400 16px/24px var(--note-mono);letter-spacing:0;color:var(--theme-ink-171916);white-space:pre-line;margin:16px 0 0}
 .sidebar .personal-bio+.personal-bio{margin-top:16px}
-.sidebar .project-index th{font:400 12px/18px var(--note-mono);padding-top:10px;padding-bottom:8px;color:#666a60;letter-spacing:0}
-.sidebar .project-index td{font:400 13px/20px var(--note-mono);padding-top:3px;padding-bottom:3px;vertical-align:middle;color:#666a60}
-.sidebar .project-index .index-link{font:400 15px/22px var(--note-mono);letter-spacing:0;min-height:32px;display:flex;align-items:center;padding:0;color:#171916;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sidebar .project-index th{font:400 12px/18px var(--note-mono);padding-top:10px;padding-bottom:8px;color:var(--theme-ink-666a60);letter-spacing:0}
+.sidebar .project-index td{font:400 13px/20px var(--note-mono);padding-top:3px;padding-bottom:3px;vertical-align:middle;color:var(--theme-ink-666a60)}
+.sidebar .project-index .index-link{font:400 15px/22px var(--note-mono);letter-spacing:0;min-height:32px;display:flex;align-items:center;padding:0;color:var(--theme-ink-171916);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .sidebar .project-index .index-link.highlight,.sidebar .project-index tr.highlight .index-link{color:var(--pink)}
-.sidebar .type-tag{font:400 13px/20px var(--note-mono);color:#666a60;padding:0;background:none;border:0;box-shadow:none;letter-spacing:0}
+.sidebar .type-tag{font:400 13px/20px var(--note-mono);color:var(--theme-ink-666a60);padding:0;background:none;border:0;box-shadow:none;letter-spacing:0}
 .sidebar .project-index .date-col{width:49px}
 .sidebar .project-index .type-col{width:72px}
 @media(max-width:760px){

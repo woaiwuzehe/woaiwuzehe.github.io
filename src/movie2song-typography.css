@@ -25,8 +25,8 @@
   --m2s-space-4:2rem;
   --m2s-space-6:3rem;
   --m2s-space-8:4rem;
-  --m2s-ink:#171717;
-  --m2s-muted:#595959;
+  --m2s-ink:var(--theme-ink-171717);
+  --m2s-muted:var(--theme-ink-595959);
   font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-body) var(--m2s-sans);
   letter-spacing:normal;
   color:var(--m2s-ink);
@@ -66,7 +66,7 @@
 .movie-project :is(.movie-deck,.scene-description,.storyboards p,.project-note p,.result-finding,.model-result-rows p,.model-comparison p,.results-run-details p,.results-run-details dl,.implementation-explanation ol,.implementation-evidence ul,.implementation-details>p){
   font:var(--m2s-regular) var(--m2s-body)/var(--m2s-lh-body) var(--m2s-sans);
 }
-.movie-project .project-note{max-width:65ch;margin:var(--m2s-space-6) 0 var(--m2s-space-4)}
+.movie-project .project-note{max-width:none;margin:var(--m2s-space-6) 0 var(--m2s-space-4)}
 .movie-project .project-note p{margin:0 0 var(--m2s-space-2)}
 .movie-project .storyboards p{margin:0}
 .movie-project :is(.movie-kicker,.question-progress,.chart-scene-number){
