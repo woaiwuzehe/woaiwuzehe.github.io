@@ -64,4 +64,17 @@ for(const item of repair.cases)for(const name of Object.values(item.assets)){
   if(!file.startsWith(path.resolve(root,'designrepair')+path.sep))throw new Error('DesignRepair asset outside public directory');
   await readFile(file);
 }
+const study=JSON.parse(await readFile(path.join(root,'designrepair/designrepair-study.json'),'utf8'));
+const finalStudy=JSON.parse(await readFile(path.join(root,'designrepair/designrepair-final.json'),'utf8'));
+for(const group of ['base','direct','feedback-mixed']){
+  const row=study.rows[group],final=finalStudy.rows.find(row=>row.group===group);
+  if(!row||!final||row.n!==study.n||row.success!==final.success||row.strict!==final.strict)throw new Error('DesignRepair frozen results disagree');
+}
+const studyImages=[...study.cases.flatMap(item=>item.figures.map(figure=>figure.image)),...finalStudy.examples.flatMap(item=>[item.original_image,...Object.values(item.groups).map(output=>output.image)])];
+for(const name of studyImages){
+  const file=path.resolve(root,'designrepair',name);
+  if(!file.startsWith(path.join(root,'designrepair')+path.sep))throw new Error('Study image outside public directory');
+  await readFile(file);
+}
+await readFile(path.join(root,'designrepair/study-report.html'));
 console.log(`Pages output ready at ${base}: ${projectSlots.length} index slots, ${projects.length} readable projects, ${routeProjects.length} stable direct-entry routes; previews verified; no environment files, credential patterns or local absolute paths.`);

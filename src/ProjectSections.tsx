@@ -1,11 +1,12 @@
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
+import {Overlay,markOverlay} from './Overlay';
 import './project-sections.css';
 
 type Entry={id:string;label:string};
 // Labels are read from the actual headings, never a second copy of page copy.
 const selectors:Record<string,string>={
- 'project-01':'.dr-hero h1,.dr-section>h2',
+ 'project-01':'.dr-section>h2',
  'project-02':'.gm-section>h2',
  'project-04':'.movie-hero h1,.relationship-module>header>h2,#pipeline-title,#judgments-title,#transitions-title,.under-the-hood h2',
  'project-05':'.lo-hero h1,.lo-demo-guide>h2,.lo-section>h2',
@@ -19,16 +20,18 @@ export function ProjectSections({slug}:{slug:string}){
    const headings=[...root.querySelectorAll<HTMLElement>(selector)];
    const next=headings.map((heading,i)=>{if(!heading.id)heading.id=`${slug}-section-${i+1}`;heading.dataset.sectionAnchor='';return {id:heading.id,label:heading.dataset.sectionLabel||heading.textContent?.trim()||''};});
    setEntries(old=>JSON.stringify(old)===JSON.stringify(next)?old:next);
-   setSlot(root.querySelector('[data-contents-slot]'));
+   setSlot(marker.current?.closest('.project-layout')?.querySelector('[data-contents-slot]')||null);
   };
-  scan();const observer=new MutationObserver(scan);observer.observe(root,{childList:true,subtree:true,characterData:true});return()=>observer.disconnect();
+  scan();const header=marker.current?.closest('.project-layout')?.querySelector('.project-top');const size=new ResizeObserver(()=>{if(header){const height=Math.ceil(header.getBoundingClientRect().height);(root as HTMLElement).style.setProperty('--project-navigation-offset',`${height+16}px`);(header.parentElement as HTMLElement).style.setProperty('--project-sticky-offset',`${height}px`);}});if(header)size.observe(header);const observer=new MutationObserver(scan);observer.observe(root,{childList:true,subtree:true,characterData:true});return()=>{observer.disconnect();size.disconnect();};
  },[slug]);
  useEffect(()=>{
   if(entries.length<4)return;
   let frame=0;
   const update=()=>{
    const headings=entries.map(e=>document.getElementById(e.id)).filter((h):h is HTMLElement=>!!h);
-   let id=headings[0]?.id||'';for(const heading of headings)if(heading.getBoundingClientRect().top<=120)id=heading.id;
+   const body=marker.current?.closest('.project-layout')?.querySelector('main');
+   const offset=body?Number.parseFloat(getComputedStyle(body).getPropertyValue('--project-navigation-offset'))||96:96;
+   let id=headings[0]?.id||'';for(const heading of headings)if(heading.getBoundingClientRect().top<=offset+8)id=heading.id;
    if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-4)id=headings.at(-1)?.id||id;
    setActive(id);
   };
@@ -59,9 +62,14 @@ export function ProjectSections({slug}:{slug:string}){
   window.addEventListener('wheel',interrupt,{passive:true});window.addEventListener('pointerdown',interrupt,{passive:true});window.addEventListener('keydown',interrupt);
   hash();restore();schedule();return()=>{alive=false;interrupt();observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',change);window.removeEventListener('wheel',interrupt);window.removeEventListener('pointerdown',interrupt);window.removeEventListener('keydown',interrupt);};
  },[entries]);
- const links=(mobile:boolean)=><nav aria-label={mobile?'On this page':'Project sections'}>{entries.map((entry,i)=><a key={entry.id} href={`#${entry.id}`} aria-current={active===entry.id?'location':undefined} onClick={()=>setOpen(false)}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{entry.label}</a>)}</nav>;
+ const choose=(id:string)=>{
+  setOpen(false);const state={...history.state};delete state.atlasOverlay;history.replaceState(state,'',`#${id}`);
+  requestAnimationFrame(()=>{window.dispatchEvent(new HashChangeEvent('hashchange'));document.getElementById(id)?.scrollIntoView({block:'start',behavior:'auto'});});
+ };
+ const links=(mobile:boolean)=><nav aria-label={mobile?'On this page':'Project sections'}>{entries.map((entry,i)=><a key={entry.id} href={`#${entry.id}`} aria-current={active===entry.id?'location':undefined} onClick={e=>{if(mobile){e.preventDefault();choose(entry.id);}}}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{entry.label}</a>)}</nav>;
  return <><div ref={marker} className="section-navigation-marker"/>{entries.length>=4&&<>
   <aside className="project-section-rail"><div className="project-section-sticky">{links(false)}</div></aside>
-  {slot&&createPortal(<div className="project-section-fold"><button type="button" className="section-fold-button" aria-expanded={open} aria-controls={`${slug}-contents`} onClick={()=>setOpen(v=>!v)}>Contents <span aria-hidden="true">{open?'−':'+'}</span></button><div id={`${slug}-contents`} hidden={!open}>{links(true)}</div></div>,slot)}
+  {slot&&createPortal(<div className="project-section-fold"><button type="button" className="section-fold-button" aria-label="Contents" aria-expanded={open} aria-controls="project-contents" onClick={()=>{markOverlay('project-contents');setOpen(true);}}><span>Contents <span className="current-section">· {entries.find(e=>e.id===active)?.label||entries[0]?.label}</span></span><span aria-hidden="true">+</span></button></div>,slot)}
+  <Overlay id="project-contents" title="Contents" open={open} onClose={()=>setOpen(false)} className="project-contents-dialog">{links(true)}</Overlay>
  </>}</>;
 }

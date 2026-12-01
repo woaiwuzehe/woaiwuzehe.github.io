@@ -22,7 +22,7 @@ test('Concept collages use the original full frame and deployment base',async({p
   expect(await page.locator('.project-opening').evaluate(e=>e.nextElementSibling?.classList.contains('project-concept'))).toBe(true);
   const prose=await page.locator(project.placeholder?'.concept-project-device':number==='04'?'.results-entry':'.project-introduction').boundingBox();
   expect(prose!.y).toBeGreaterThanOrEqual((await figure.boundingBox())!.y+(await figure.boundingBox())!.height);
-  if(!project.placeholder){const contents=(await page.locator('.section-fold-button').boundingBox())!;expect(contents.y+contents.height).toBeLessThanOrEqual(header!.y);}
+  if(!project.placeholder&&await page.locator('.section-fold-button').isVisible()){const contents=(await page.locator('.section-fold-button').boundingBox())!,nav=(await page.locator('.project-top').boundingBox())!;expect(contents.y).toBeGreaterThanOrEqual(nav.y);expect(contents.y+contents.height).toBeLessThanOrEqual(nav.y+nav.height);}
   await page.screenshot({path:`artifacts/${name}-concept-${info.project.name}.png`,fullPage:true});
   await figure.screenshot({path:`artifacts/${name}-concept-frame-${info.project.name}.png`});
   const original=page.viewportSize()!;

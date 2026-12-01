@@ -1,3 +1,4 @@
+import {openAboutIfMobile} from './navigation-helpers';
 import {test,expect} from '@playwright/test';
 const slugs=['project-01','project-02','project-05','project-04','future-project-05'];
 test('System theme, manual persistence, independent motion and themed pages',async({page},info)=>{
@@ -6,13 +7,13 @@ test('System theme, manual persistence, independent motion and themed pages',asy
  const theme=page.getByRole('button',{name:'Switch to light mode',exact:true});await expect(theme).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('.map-toolbar>button')).toHaveCount(2);await expect(page.locator('.personal-actions>button')).toHaveText(['Contact me','Resume']);
  if(info.project.name==='mobile')expect(await page.locator('.mobile-node-label strong').first().evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgba(36, 38, 41, 0.94)');
- const motion=page.locator('.motion-toggle'),before=await motion.getAttribute('aria-pressed');
+ const motion=page.locator('.motion-toggle:visible'),before=await motion.getAttribute('aria-pressed');
  await theme.focus();await page.keyboard.press('Enter');await expect(page.locator('html')).toHaveAttribute('data-theme','light');await expect(motion).toHaveAttribute('aria-pressed',before!);
  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await page.getByRole('button',{name:'Switch to dark mode'}).click();
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');expect(await page.evaluate(()=>localStorage.getItem('atlas-theme'))).toBe('dark');
  await page.screenshot({path:`artifacts/theme-home-${info.project.name}-dark.png`,fullPage:true});
  for(const name of ['Contact me','Resume']){
-  await page.getByRole('button',{name,exact:true}).click();const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();expect(await dialog.evaluate(e=>getComputedStyle(e).backgroundColor)).not.toBe('rgb(214, 214, 210)');await page.screenshot({path:`artifacts/theme-${name.split(' ')[0]}-${info.project.name}-dark.png`});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();
+  await openAboutIfMobile(page);await page.getByRole('button',{name,exact:true}).click();const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();expect(await dialog.evaluate(e=>getComputedStyle(e).backgroundColor)).not.toBe('rgb(214, 214, 210)');await page.screenshot({path:`artifacts/theme-${name.split(' ')[0]}-${info.project.name}-dark.png`});await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();
  }
  for(const slug of slugs){
   await page.goto(`./projects/${slug}/`);await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.locator('.project-concept img').evaluate((e:HTMLImageElement)=>e.decode());

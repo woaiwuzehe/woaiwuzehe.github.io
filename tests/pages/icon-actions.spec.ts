@@ -1,6 +1,7 @@
+import {openAboutIfMobile} from './navigation-helpers';
 import {test,expect} from '@playwright/test';
 test('Copy icon confirms a real clipboard write, resets, and exposes keyboard tooltip',async({page,context})=>{
- await context.grantPermissions(['clipboard-read','clipboard-write']);await page.goto('./');await page.getByRole('button',{name:'Contact me',exact:true}).click();
+ await context.grantPermissions(['clipboard-read','clipboard-write']);await page.goto('./');await openAboutIfMobile(page);await page.getByRole('button',{name:'Contact me',exact:true}).click();
  const dialog=page.getByRole('dialog',{name:'Contact me',exact:true}),copy=dialog.getByRole('button',{name:'Copy email address',exact:true});
  await expect(copy).toHaveAttribute('data-copy-state','idle');expect((await copy.boundingBox())!.width).toBeGreaterThanOrEqual(44);
  expect((await copy.boundingBox())!.height).toBeGreaterThanOrEqual(44);await copy.focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');
@@ -11,7 +12,7 @@ test('Copy icon confirms a real clipboard write, resets, and exposes keyboard to
 });
 test('A failed clipboard write never shows a success icon and keeps readable feedback',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('Denied');}}}));
- await page.goto('./');await page.getByRole('button',{name:'Contact me',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Contact me',exact:true});
+ await page.goto('./');await openAboutIfMobile(page);await page.getByRole('button',{name:'Contact me',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Contact me',exact:true});
  const copy=dialog.getByRole('button',{name:'Copy email address',exact:true});await copy.click();await expect(copy).toHaveAttribute('data-copy-state','idle');await expect(dialog.getByRole('status')).toContainText('Copy unavailable.');
 });
 test('Project actions stay links; fifth slot opens only its authorized collage',async({page},info)=>{
@@ -21,12 +22,12 @@ test('Project actions stay links; fifth slot opens only its authorized collage',
   const link=page.locator(`.islands a[aria-label="Open ${title} project"]`);
   await expect(link).not.toHaveAttribute('target','_blank');expect((await link.boundingBox())?.width||44).toBeGreaterThanOrEqual(44);
  }
- const index=page.locator('#index-future-project-05');await expect(index).toHaveText('Design into Motion');await index.click();
+ const index=page.locator('#index-future-project-05');await expect(index).toHaveText('Design into Motion');if(info.project.name==='mobile')await page.locator('[data-mobile-project="4"]').tap();else await index.click();
  await expect(page.locator('.tape-caption')).toContainText('INDEX / 05');
- const scope=info.project.name==='mobile'?page.locator('.mobile-map-info'):page.locator('.island-2');
- await expect(scope).toContainText('Robotic fabrication and soft actuation');await expect(scope.getByRole('link',{name:'View Design into Motion collage'})).toHaveAttribute('href','/projects/future-project-05');await expect(page).toHaveURL(/\/$/);
+ const scope=info.project.name==='mobile'?page.locator('#project-preview'):page.locator('.island-2');
+ await expect(scope).toContainText('Robotic fabrication and soft actuation');await expect(scope.getByRole('link',{name:info.project.name==='mobile'?'View project':'View Design into Motion collage',exact:false})).toHaveAttribute('href','/projects/future-project-05');await expect(page).toHaveURL(/\/$/);
  if(info.project.name==='mobile'){
-  await page.getByRole('button',{name:'Close project information'}).click();await page.locator('[data-mobile-project="4"]').tap();await expect(page.locator('.mobile-map-info')).toContainText('Design into Motion');await expect(page.locator('.mobile-map-info a')).toHaveAttribute('href','/projects/future-project-05');
+  await page.getByRole('button',{name:'Close Design into Motion',exact:true}).click();await page.locator('[data-mobile-project="4"]').tap();await expect(page.locator('#project-preview')).toContainText('Design into Motion');await expect(page.locator('#project-preview a')).toHaveAttribute('href','/projects/future-project-05');
   await page.locator('.mobile-constellation').screenshot({path:'artifacts/icon-slot-mobile-map.png'});
  }else{
   const link=page.getByRole('link',{name:'Open DesignRepair project',exact:true}).first();await link.hover();await expect(link.getByRole('tooltip')).toBeVisible();await link.click();await expect(page.getByRole('heading',{level:1})).toHaveText('DesignRepair');

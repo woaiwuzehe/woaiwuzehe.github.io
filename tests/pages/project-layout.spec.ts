@@ -20,10 +20,10 @@ test('Little Orbits rows and shared directory baseline remain separate',async({p
   await page.setViewportSize({width,height:1080});await page.goto(`./projects/project-${number}/`);await page.locator('.project-section-rail a').first().waitFor();
   const rule=(await page.locator('.project-top-rule').boundingBox())!,rail=(await page.locator('.project-section-sticky').boundingBox())!,main=(await page.locator('main').boundingBox())!;
   expect(Math.abs(rule.y-rail.y)).toBeLessThan(1);
-  const expected=Math.min(width,number==='04'?1400:1440)-2*Math.min(100,width*.06);
+  const expected=number==='01'?1180:Math.min(width,number==='04'?1400:1440)-2*Math.min(100,width*.06);
   expect(Math.abs(main.width-expected)).toBeLessThan(1);expect(rail.x).toBeGreaterThanOrEqual(0);
   await page.locator('.project-section-rail a').nth(2).click();await expect(page.locator('.project-section-rail a').nth(2)).toHaveAttribute('aria-current','location');
-  expect((await page.locator('.project-section-sticky').boundingBox())!.y).toBeCloseTo(32,0);
+  expect((await page.locator('.project-section-sticky').boundingBox())!.y).toBeCloseTo((await page.locator('.project-top').boundingBox())!.height,0);
   if(width===1920&&number==='05'){
    await page.goto('./projects/project-05/');await page.locator('.project-section-rail a').first().waitFor();await page.screenshot({path:'artifacts/littleorbits-fixed-wide-opening.png'});
   }

@@ -1,3 +1,4 @@
+import {enterProject} from './navigation-helpers';
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 const metadata=JSON.parse(await readFile('dist/deploy-meta.json','utf8'));
@@ -12,7 +13,7 @@ test('Pages home, copied direct URL, refresh, all routes and complete two-scene 
   await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.fonts.check('16px "Archive Terminal"'))).toBe(true);
   const css=await page.locator('link[rel=stylesheet]').evaluate(async(link:HTMLLinkElement)=>(await fetch(link.href)).text());
   expect(css).toContain(`${metadata.base}fonts/VT323-Regular.ttf`);expect(css).toContain(`${metadata.base}cursors/hand.svg`);
-  await index.click();await expect(page).toHaveURL(new RegExp(site('projects/project-04')+'$'));
+  await enterProject(page,3,'project-04');await expect(page).toHaveURL(new RegExp(site('projects/project-04')+'$'));
   const response=await page.reload();expect(response?.status()).toBe(200);await expect(page.getByRole('heading',{level:1})).toHaveText('Movie2Song');
   const order=await page.locator('.pair-song').evaluateAll(ns=>ns.map(n=>n.getAttribute('data-song-id')));
   for(let i=0;i<2;i++){
@@ -37,15 +38,15 @@ test('Pages home, copied direct URL, refresh, all routes and complete two-scene 
   await expect(page.locator('.pipeline-top-three>li')).toHaveCount(3);await page.locator('.pipeline-explore>summary').click();await page.getByRole('navigation',{name:'Recommendation steps'}).getByRole('button',{name:'04 Rerank',exact:true}).click();await expect(page.locator('[data-rank-link]')).toHaveCount(8);
   await page.locator('.implementation-details>summary').click();await expect(page.locator('.implementation-excerpt code').first()).toContainText('matching = denominator = 0');
   expect((await page.request.get(site('movie2song/import-info.json'))).status()).toBe(404);
-  await page.getByRole('link',{name:'← Back to Constellation'}).click();await expect(page).toHaveURL(new RegExp(metadata.base+'$'));await expect(index).toBeFocused();
+  await page.getByRole('link',{name:'← Back to Constellation'}).click();await expect(page).toHaveURL(new RegExp(metadata.base+'$'));if(info.project.name==='mobile')await expect(page.locator('[data-mobile-project="3"]')).toHaveClass(/selected/);else await expect(index).toBeFocused();
   const copied=await context.newPage();
   for(let i=1;i<=5;i++){
     const response=await copied.goto(site(`projects/project-0${i}`));expect(response?.status()).toBe(200);
     await expect(copied.getByRole('heading',{level:1})).toHaveText(i===1?'DesignRepair':i===2?'Goal Mode':i===4?'Movie2Song':i===5?'Little Orbits':`Project 0${i}`);
   }
   await copied.goto(site('projects/project-01'));await copied.reload();
-  await expect(copied.locator('.dr-source')).toContainText('Saved model output');
-  await expect.poll(()=>copied.locator('.dr-previews img').evaluateAll(images=>images.every(i=>(i as HTMLImageElement).naturalWidth>0))).toBe(true);
+  await expect(copied.getByRole('region',{name:'Frozen test results'})).toContainText('99/119');
+  await expect(copied.locator('.dr-comparison-grid image')).toHaveCount(3);
   const repairSnapshot=await copied.request.get(site('designrepair/designrepair-preview.json'));expect(repairSnapshot.status()).toBe(200);
   await copied.goto(site('projects/not-a-project'));await expect(copied.getByRole('heading',{name:'Project not found.'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

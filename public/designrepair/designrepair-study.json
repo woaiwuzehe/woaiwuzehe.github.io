@@ -1,0 +1,1482 @@
+{
+  "n": 119,
+  "rows": {
+    "base": {
+      "n": 119,
+      "success": 35,
+      "strict": 0,
+      "schema": 103,
+      "fenced_success": 35,
+      "cases_with_changes": 21,
+      "protected_attributes_changed": 27,
+      "protected_attributes_schema_valid_denominator": 3189,
+      "protected_attribute_change_rate": 0.008466603951081843,
+      "protected_preserved_schema_valid": 82,
+      "input_tokens": {
+        "sum": 94693,
+        "median": 779
+      },
+      "output_tokens": {
+        "sum": 6288,
+        "median": 52
+      },
+      "latency_seconds": {
+        "sum": 1259.2852750000893,
+        "median": 10.386390500003472
+      }
+    },
+    "direct": {
+      "n": 119,
+      "success": 87,
+      "strict": 115,
+      "schema": 115,
+      "fenced_success": 0,
+      "cases_with_changes": 0,
+      "protected_attributes_changed": 0,
+      "protected_attributes_schema_valid_denominator": 3564,
+      "protected_attribute_change_rate": 0.0,
+      "protected_preserved_schema_valid": 115,
+      "input_tokens": {
+        "sum": 94693,
+        "median": 779
+      },
+      "output_tokens": {
+        "sum": 4733,
+        "median": 33
+      },
+      "latency_seconds": {
+        "sum": 32736.279071000055,
+        "median": 6.142071300011594
+      }
+    },
+    "feedback-mixed": {
+      "n": 119,
+      "success": 99,
+      "strict": 119,
+      "schema": 119,
+      "fenced_success": 0,
+      "cases_with_changes": 0,
+      "protected_attributes_changed": 0,
+      "protected_attributes_schema_valid_denominator": 3679,
+      "protected_attribute_change_rate": 0.0,
+      "protected_preserved_schema_valid": 119,
+      "input_tokens": {
+        "sum": 94693,
+        "median": 779
+      },
+      "output_tokens": {
+        "sum": 4872,
+        "median": 33
+      },
+      "latency_seconds": {
+        "sum": 516.7920719002141,
+        "median": 3.6769273999962024
+      }
+    }
+  },
+  "training": {
+    "direct": {
+      "input": 617026,
+      "supervised": 34743,
+      "total": 651769,
+      "steps": 125,
+      "selected": 125,
+      "selectedTokens": 651769,
+      "validation": 67
+    },
+    "feedback-mixed": {
+      "input": 621563,
+      "supervised": 30183,
+      "total": 651746,
+      "steps": 105,
+      "selected": 70,
+      "selectedTokens": 439902,
+      "validation": 70
+    }
+  },
+  "cases": [
+    {
+      "id": "v2-test-unseen_combination-0017",
+      "title": "Alignment and height",
+      "request": "Align the target rectangle\u2019s top edge with the anchor and set its height to 23 units.",
+      "explanation": "Both models set the height correctly. Feedback-mixed aligned the top edge; Direct left it 50 units above the anchor.",
+      "originalRequest": "Align the top edge of e3ac9b with the top edge of e96c23. Also set the height of e3ac9b to 23.",
+      "scope": "unseen_combination",
+      "target": "e3ac9b",
+      "anchor": "e96c23",
+      "crop": [
+        32,
+        0,
+        100,
+        94
+      ],
+      "expected": "Requested y = 60 and height = 23. Target x, width and fill stay fixed.",
+      "figures": [
+        {
+          "group": "original",
+          "image": "study-cases/v2-test-unseen_combination-0017-original.png",
+          "target": [
+            41,
+            45,
+            64,
+            66
+          ],
+          "anchor": [
+            97,
+            60,
+            121,
+            79
+          ],
+          "measure": "Top y = 45 \u00b7 height 21 \u00b7 anchor y = 60",
+          "success": null,
+          "operations": null,
+          "checker": null
+        },
+        {
+          "group": "direct",
+          "image": "study-cases/v2-test-unseen_combination-0017-direct.png",
+          "target": [
+            41,
+            10,
+            64,
+            33
+          ],
+          "anchor": [
+            97,
+            60,
+            121,
+            79
+          ],
+          "measure": "Top y = 10 \u00b7 height 23 \u00b7 anchor y = 60",
+          "success": false,
+          "operations": {
+            "status": "edited",
+            "operations": [
+              {
+                "op": "translate",
+                "element_id": "e3ac9b",
+                "dx": 0,
+                "dy": -35
+              },
+              {
+                "op": "set_attribute",
+                "element_id": "e3ac9b",
+                "attribute": "height",
+                "value": 23
+              }
+            ]
+          },
+          "checker": {
+            "success": false,
+            "failures": [
+              "relation mismatch: top_delta"
+            ],
+            "protected_changes": [],
+            "protected_count": 31
+          }
+        },
+        {
+          "group": "feedback-mixed",
+          "image": "study-cases/v2-test-unseen_combination-0017-feedback-mixed.png",
+          "target": [
+            41,
+            60,
+            64,
+            83
+          ],
+          "anchor": [
+            97,
+            60,
+            121,
+            79
+          ],
+          "measure": "Top y = 60 \u00b7 height 23 \u00b7 anchor y = 60",
+          "success": true,
+          "operations": {
+            "status": "edited",
+            "operations": [
+              {
+                "op": "set_attribute",
+                "element_id": "e3ac9b",
+                "attribute": "y",
+                "value": 60
+              },
+              {
+                "op": "set_attribute",
+                "element_id": "e3ac9b",
+                "attribute": "height",
+                "value": 23
+              }
+            ]
+          },
+          "checker": {
+            "success": true,
+            "failures": [],
+            "protected_changes": [],
+            "protected_count": 31
+          }
+        }
+      ]
+    },
+    {
+      "id": "v2-test-seen-0006",
+      "title": "Inside the canvas",
+      "request": "Move the target rectangle horizontally until it is entirely inside the canvas. Keep its size and vertical position.",
+      "explanation": "Direct brought the whole rectangle inside. Feedback-mixed left its right edge 8 units beyond the canvas.",
+      "originalRequest": "Bring ec426a completely within the canvas by changing only its x coordinate.",
+      "scope": "seen",
+      "target": "ec426a",
+      "anchor": null,
+      "crop": [
+        278,
+        97,
+        42,
+        43
+      ],
+      "expected": "The right edge must be at or before x = 320. Only x may change.",
+      "figures": [
+        {
+          "group": "original",
+          "image": "study-cases/v2-test-seen-0006-original.png",
+          "target": [
+            311,
+            110,
+            331,
+            125
+          ],
+          "anchor": null,
+          "measure": "x = 311 \u00b7 right edge 331 / 320 \u00b7 y = 110 \u00b7 width 20 \u00b7 height 15",
+          "success": null,
+          "operations": null,
+          "checker": null
+        },
+        {
+          "group": "direct",
+          "image": "study-cases/v2-test-seen-0006-direct.png",
+          "target": [
+            294,
+            110,
+            314,
+            125
+          ],
+          "anchor": null,
+          "measure": "x = 294 \u00b7 right edge 314 / 320 \u00b7 y = 110 \u00b7 width 20 \u00b7 height 15",
+          "success": true,
+          "operations": {
+            "status": "edited",
+            "operations": [
+              {
+                "op": "set_attribute",
+                "element_id": "ec426a",
+                "attribute": "x",
+                "value": 294
+              }
+            ]
+          },
+          "checker": {
+            "success": true,
+            "failures": [],
+            "protected_changes": [],
+            "protected_count": 18
+          }
+        },
+        {
+          "group": "feedback-mixed",
+          "image": "study-cases/v2-test-seen-0006-feedback-mixed.png",
+          "target": [
+            308,
+            110,
+            328,
+            125
+          ],
+          "anchor": null,
+          "measure": "x = 308 \u00b7 right edge 328 / 320 \u00b7 y = 110 \u00b7 width 20 \u00b7 height 15",
+          "success": false,
+          "operations": {
+            "status": "edited",
+            "operations": [
+              {
+                "op": "set_attribute",
+                "element_id": "ec426a",
+                "attribute": "x",
+                "value": 308
+              }
+            ]
+          },
+          "checker": {
+            "success": false,
+            "failures": [
+              "layout violation"
+            ],
+            "protected_changes": [],
+            "protected_count": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "v2-test-unseen_combination-0016",
+      "title": "Spacing and fill",
+      "request": "Put the target rectangle to the right of the anchor with a 15-unit horizontal gap and change its fill to red (#bd4130).",
+      "explanation": "Both set the right fill. Direct left too much space; Feedback-mixed placed the target\u2019s left edge just before the anchor\u2019s right edge.",
+      "originalRequest": "Place eb4ba1 to the right of e88c13 with an edge-to-edge gap of 15 SVG units. Also change the fill of eb4ba1 to #bd4130.",
+      "scope": "unseen_combination",
+      "target": "eb4ba1",
+      "anchor": "e88c13",
+      "crop": [
+        48,
+        17,
+        167,
+        78
+      ],
+      "expected": "Requested horizontal gap = 15 units. Only the target\u2019s x and fill may change.",
+      "figures": [
+        {
+          "group": "original",
+          "image": "study-cases/v2-test-unseen_combination-0016-original.png",
+          "target": [
+            109,
+            26,
+            129,
+            41
+          ],
+          "anchor": [
+            58,
+            63,
+            84,
+            86
+          ],
+          "measure": "Horizontal gap = 25 units",
+          "success": null,
+          "operations": null,
+          "checker": null
+        },
+        {
+          "group": "direct",
+          "image": "study-cases/v2-test-unseen_combination-0016-direct.png",
+          "target": [
+            184,
+            26,
+            204,
+            41
+          ],
+          "anchor": [
+            58,
+            63,
+            84,
+            86
+          ],
+          "measure": "Horizontal gap = 100 units",
+          "success": false,
+          "operations": {
+            "status": "edited",
+            "operations": [
+              {
+                "op": "translate",
+                "element_id": "eb4ba1",
+                "dx": 75,
+                "dy": 0
+              },
+              {
+                "op": "set_attribute",
+                "element_id": "eb4ba1",
+                "attribute": "fill",
+                "value": "#bd4130"
+              }
+            ]
+          },
+          "checker": {
+            "success": false,
+            "failures": [
+              "relation mismatch: x_gap"
+            ],
+            "protected_changes": [],
+            "protected_count": 17
+          }
+        },
+        {
+          "group": "feedback-mixed",
+          "image": "study-cases/v2-test-unseen_combination-0016-feedback-mixed.png",
+          "target": [
+            83,
+            26,
+            103,
+            41
+          ],
+          "anchor": [
+            58,
+            63,
+            84,
+            86
+          ],
+          "measure": "Horizontal gap = -1 units",
+          "success": false,
+          "operations": {
+            "status": "edited",
+            "operations": [
+              {
+                "op": "set_attribute",
+                "element_id": "eb4ba1",
+                "attribute": "x",
+                "value": 83
+              },
+              {
+                "op": "set_attribute",
+                "element_id": "eb4ba1",
+                "attribute": "fill",
+                "value": "#bd4130"
+              }
+            ]
+          },
+          "checker": {
+            "success": false,
+            "failures": [
+              "relation mismatch: x_gap"
+            ],
+            "protected_changes": [],
+            "protected_count": 17
+          }
+        }
+      ]
+    }
+  ],
+  "directSources": {
+    "procedural_direct": 1000
+  },
+  "mixedSources": {
+    "procedural_direct": 675,
+    "controlled": 145,
+    "real_base_model": 16
+  },
+  "baseFences": 119,
+  "paired": {
+    "both_success": 82,
+    "both_failure": 15,
+    "regressed": 5,
+    "fixed": 17
+  },
+  "strata": {
+    "base": {
+      "seen": {
+        "n": 44,
+        "success": 19,
+        "strict": 0,
+        "schema": 36,
+        "fenced_success": 19,
+        "cases_with_changes": 7,
+        "protected_attributes_changed": 10,
+        "protected_attributes_schema_valid_denominator": 1065,
+        "protected_attribute_change_rate": 0.009389671361502348,
+        "protected_preserved_schema_valid": 29,
+        "input_tokens": {
+          "sum": 32842,
+          "median": 744.0
+        },
+        "output_tokens": {
+          "sum": 2214,
+          "median": 52.0
+        },
+        "latency_seconds": {
+          "sum": 443.49088749999646,
+          "median": 10.417911299970001
+        }
+      },
+      "unseen_combination": {
+        "n": 32,
+        "success": 0,
+        "strict": 0,
+        "schema": 32,
+        "fenced_success": 0,
+        "cases_with_changes": 5,
+        "protected_attributes_changed": 5,
+        "protected_attributes_schema_valid_denominator": 871,
+        "protected_attribute_change_rate": 0.0057405281285878304,
+        "protected_preserved_schema_valid": 27,
+        "input_tokens": {
+          "sum": 24333,
+          "median": 746.5
+        },
+        "output_tokens": {
+          "sum": 1957,
+          "median": 53.0
+        },
+        "latency_seconds": {
+          "sum": 391.41075319994707,
+          "median": 10.683854500006419
+        }
+      },
+      "unseen_layout": {
+        "n": 43,
+        "success": 16,
+        "strict": 0,
+        "schema": 35,
+        "fenced_success": 16,
+        "cases_with_changes": 9,
+        "protected_attributes_changed": 12,
+        "protected_attributes_schema_valid_denominator": 1253,
+        "protected_attribute_change_rate": 0.009577015163607342,
+        "protected_preserved_schema_valid": 26,
+        "input_tokens": {
+          "sum": 37518,
+          "median": 877
+        },
+        "output_tokens": {
+          "sum": 2117,
+          "median": 52
+        },
+        "latency_seconds": {
+          "sum": 424.3836343001458,
+          "median": 10.23595609999029
+        }
+      }
+    },
+    "direct": {
+      "seen": {
+        "n": 44,
+        "success": 34,
+        "strict": 42,
+        "schema": 42,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 1222,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 42,
+        "input_tokens": {
+          "sum": 32842,
+          "median": 744.0
+        },
+        "output_tokens": {
+          "sum": 1486,
+          "median": 32.0
+        },
+        "latency_seconds": {
+          "sum": 11348.461212899943,
+          "median": 11.32636145001743
+        }
+      },
+      "unseen_combination": {
+        "n": 32,
+        "success": 15,
+        "strict": 32,
+        "schema": 32,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 871,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 32,
+        "input_tokens": {
+          "sum": 24333,
+          "median": 746.5
+        },
+        "output_tokens": {
+          "sum": 1823,
+          "median": 57.0
+        },
+        "latency_seconds": {
+          "sum": 181.47469079995062,
+          "median": 5.613838999968721
+        }
+      },
+      "unseen_layout": {
+        "n": 43,
+        "success": 38,
+        "strict": 41,
+        "schema": 41,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 1471,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 41,
+        "input_tokens": {
+          "sum": 37518,
+          "median": 877
+        },
+        "output_tokens": {
+          "sum": 1424,
+          "median": 32
+        },
+        "latency_seconds": {
+          "sum": 21206.34316730016,
+          "median": 3.598018599965144
+        }
+      }
+    },
+    "feedback-mixed": {
+      "seen": {
+        "n": 44,
+        "success": 38,
+        "strict": 44,
+        "schema": 44,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 1283,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 44,
+        "input_tokens": {
+          "sum": 32842,
+          "median": 744.0
+        },
+        "output_tokens": {
+          "sum": 1546,
+          "median": 33.0
+        },
+        "latency_seconds": {
+          "sum": 164.7601674000034,
+          "median": 3.4869793000107165
+        }
+      },
+      "unseen_combination": {
+        "n": 32,
+        "success": 23,
+        "strict": 32,
+        "schema": 32,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 871,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 32,
+        "input_tokens": {
+          "sum": 24333,
+          "median": 746.5
+        },
+        "output_tokens": {
+          "sum": 1851,
+          "median": 57.0
+        },
+        "latency_seconds": {
+          "sum": 194.07967230019858,
+          "median": 5.965412900026422
+        }
+      },
+      "unseen_layout": {
+        "n": 43,
+        "success": 38,
+        "strict": 43,
+        "schema": 43,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 1525,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 43,
+        "input_tokens": {
+          "sum": 37518,
+          "median": 877
+        },
+        "output_tokens": {
+          "sum": 1475,
+          "median": 33
+        },
+        "latency_seconds": {
+          "sum": 157.95223220001208,
+          "median": 3.4866656999802217
+        }
+      }
+    }
+  },
+  "tasks": {
+    "base": {
+      "align": {
+        "n": 8,
+        "success": 0,
+        "strict": 0,
+        "schema": 5,
+        "fenced_success": 0,
+        "cases_with_changes": 3,
+        "protected_attributes_changed": 3,
+        "protected_attributes_schema_valid_denominator": 173,
+        "protected_attribute_change_rate": 0.017341040462427744,
+        "protected_preserved_schema_valid": 2,
+        "input_tokens": {
+          "sum": 6350,
+          "median": 781.5
+        },
+        "output_tokens": {
+          "sum": 398,
+          "median": 50.5
+        },
+        "latency_seconds": {
+          "sum": 79.88389880006434,
+          "median": 9.98040555001353
+        }
+      },
+      "bounds": {
+        "n": 8,
+        "success": 0,
+        "strict": 0,
+        "schema": 1,
+        "fenced_success": 0,
+        "cases_with_changes": 1,
+        "protected_attributes_changed": 1,
+        "protected_attributes_schema_valid_denominator": 37,
+        "protected_attribute_change_rate": 0.02702702702702703,
+        "protected_preserved_schema_valid": 0,
+        "input_tokens": {
+          "sum": 6444,
+          "median": 827.0
+        },
+        "output_tokens": {
+          "sum": 371,
+          "median": 45.5
+        },
+        "latency_seconds": {
+          "sum": 74.91084450000199,
+          "median": 9.197039449994918
+        }
+      },
+      "circle_resize": {
+        "n": 8,
+        "success": 8,
+        "strict": 0,
+        "schema": 8,
+        "fenced_success": 8,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 252,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6444,
+          "median": 801.0
+        },
+        "output_tokens": {
+          "sum": 429,
+          "median": 54.0
+        },
+        "latency_seconds": {
+          "sum": 85.5096249000635,
+          "median": 10.600133300002199
+        }
+      },
+      "color": {
+        "n": 8,
+        "success": 8,
+        "strict": 0,
+        "schema": 8,
+        "fenced_success": 8,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 261,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6505,
+          "median": 832.5
+        },
+        "output_tokens": {
+          "sum": 455,
+          "median": 57.0
+        },
+        "latency_seconds": {
+          "sum": 92.70376579993172,
+          "median": 11.413704049977241
+        }
+      },
+      "compound": {
+        "n": 39,
+        "success": 0,
+        "strict": 0,
+        "schema": 39,
+        "fenced_success": 0,
+        "cases_with_changes": 8,
+        "protected_attributes_changed": 8,
+        "protected_attributes_schema_valid_denominator": 1079,
+        "protected_attribute_change_rate": 0.0074142724745134385,
+        "protected_preserved_schema_valid": 31,
+        "input_tokens": {
+          "sum": 29991,
+          "median": 760
+        },
+        "output_tokens": {
+          "sum": 2358,
+          "median": 53
+        },
+        "latency_seconds": {
+          "sum": 469.74304579989985,
+          "median": 10.605898000008892
+        }
+      },
+      "move": {
+        "n": 8,
+        "success": 4,
+        "strict": 0,
+        "schema": 7,
+        "fenced_success": 4,
+        "cases_with_changes": 1,
+        "protected_attributes_changed": 1,
+        "protected_attributes_schema_valid_denominator": 234,
+        "protected_attribute_change_rate": 0.004273504273504274,
+        "protected_preserved_schema_valid": 6,
+        "input_tokens": {
+          "sum": 6385,
+          "median": 781.5
+        },
+        "output_tokens": {
+          "sum": 408,
+          "median": 51.5
+        },
+        "latency_seconds": {
+          "sum": 82.65695930004586,
+          "median": 10.314148650009884
+        }
+      },
+      "overlap": {
+        "n": 8,
+        "success": 2,
+        "strict": 0,
+        "schema": 4,
+        "fenced_success": 2,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 146,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 4,
+        "input_tokens": {
+          "sum": 6649,
+          "median": 838.5
+        },
+        "output_tokens": {
+          "sum": 392,
+          "median": 48.5
+        },
+        "latency_seconds": {
+          "sum": 78.47092610009713,
+          "median": 9.679674650018569
+        }
+      },
+      "resize": {
+        "n": 8,
+        "success": 1,
+        "strict": 0,
+        "schema": 8,
+        "fenced_success": 1,
+        "cases_with_changes": 6,
+        "protected_attributes_changed": 12,
+        "protected_attributes_schema_valid_denominator": 247,
+        "protected_attribute_change_rate": 0.048582995951417005,
+        "protected_preserved_schema_valid": 2,
+        "input_tokens": {
+          "sum": 6353,
+          "median": 784.5
+        },
+        "output_tokens": {
+          "sum": 486,
+          "median": 53.0
+        },
+        "latency_seconds": {
+          "sum": 97.9078090999974,
+          "median": 10.812767399998847
+        }
+      },
+      "spacing": {
+        "n": 8,
+        "success": 0,
+        "strict": 0,
+        "schema": 7,
+        "fenced_success": 0,
+        "cases_with_changes": 2,
+        "protected_attributes_changed": 2,
+        "protected_attributes_schema_valid_denominator": 225,
+        "protected_attribute_change_rate": 0.008888888888888889,
+        "protected_preserved_schema_valid": 5,
+        "input_tokens": {
+          "sum": 6458,
+          "median": 796.5
+        },
+        "output_tokens": {
+          "sum": 409,
+          "median": 52.0
+        },
+        "latency_seconds": {
+          "sum": 82.3124850000022,
+          "median": 10.304530649998924
+        }
+      },
+      "text_move": {
+        "n": 8,
+        "success": 4,
+        "strict": 0,
+        "schema": 8,
+        "fenced_success": 4,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 267,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6677,
+          "median": 856.5
+        },
+        "output_tokens": {
+          "sum": 422,
+          "median": 52.5
+        },
+        "latency_seconds": {
+          "sum": 82.9725546000409,
+          "median": 10.31845710001653
+        }
+      },
+      "unchanged": {
+        "n": 8,
+        "success": 8,
+        "strict": 0,
+        "schema": 8,
+        "fenced_success": 8,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 268,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6437,
+          "median": 817.5
+        },
+        "output_tokens": {
+          "sum": 160,
+          "median": 20.0
+        },
+        "latency_seconds": {
+          "sum": 32.21336109994445,
+          "median": 3.9502200499991886
+        }
+      }
+    },
+    "direct": {
+      "align": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 251,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6350,
+          "median": 781.5
+        },
+        "output_tokens": {
+          "sum": 248,
+          "median": 31.5
+        },
+        "latency_seconds": {
+          "sum": 58.26396049995674,
+          "median": 7.740712099999655
+        }
+      },
+      "bounds": {
+        "n": 8,
+        "success": 6,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 265,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6444,
+          "median": 827.0
+        },
+        "output_tokens": {
+          "sum": 252,
+          "median": 32.0
+        },
+        "latency_seconds": {
+          "sum": 69.4181561000878,
+          "median": 10.204879550001351
+        }
+      },
+      "circle_resize": {
+        "n": 8,
+        "success": 7,
+        "strict": 7,
+        "schema": 7,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 226,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 7,
+        "input_tokens": {
+          "sum": 6444,
+          "median": 801.0
+        },
+        "output_tokens": {
+          "sum": 248,
+          "median": 33.0
+        },
+        "latency_seconds": {
+          "sum": 7231.202334699978,
+          "median": 11.25065885001095
+        }
+      },
+      "color": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 261,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6505,
+          "median": 832.5
+        },
+        "output_tokens": {
+          "sum": 295,
+          "median": 37.0
+        },
+        "latency_seconds": {
+          "sum": 86.1784411999979,
+          "median": 12.50357415000326
+        }
+      },
+      "compound": {
+        "n": 39,
+        "success": 22,
+        "strict": 39,
+        "schema": 39,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 1079,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 39,
+        "input_tokens": {
+          "sum": 29991,
+          "median": 760
+        },
+        "output_tokens": {
+          "sum": 2237,
+          "median": 57
+        },
+        "latency_seconds": {
+          "sum": 298.72072619991377,
+          "median": 5.6672768000280485
+        }
+      },
+      "move": {
+        "n": 8,
+        "success": 7,
+        "strict": 7,
+        "schema": 7,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 234,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 7,
+        "input_tokens": {
+          "sum": 6385,
+          "median": 781.5
+        },
+        "output_tokens": {
+          "sum": 233,
+          "median": 30.5
+        },
+        "latency_seconds": {
+          "sum": 8302.907208699908,
+          "median": 10.696945299976505
+        }
+      },
+      "overlap": {
+        "n": 8,
+        "success": 5,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 275,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6649,
+          "median": 838.5
+        },
+        "output_tokens": {
+          "sum": 251,
+          "median": 31.0
+        },
+        "latency_seconds": {
+          "sum": 64.1418809000752,
+          "median": 10.678106050007045
+        }
+      },
+      "resize": {
+        "n": 8,
+        "success": 7,
+        "strict": 7,
+        "schema": 7,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 216,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 7,
+        "input_tokens": {
+          "sum": 6353,
+          "median": 784.5
+        },
+        "output_tokens": {
+          "sum": 413,
+          "median": 54.5
+        },
+        "latency_seconds": {
+          "sum": 12816.813801799959,
+          "median": 19.1556347500009
+        }
+      },
+      "spacing": {
+        "n": 8,
+        "success": 3,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 257,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6458,
+          "median": 796.5
+        },
+        "output_tokens": {
+          "sum": 255,
+          "median": 32.0
+        },
+        "latency_seconds": {
+          "sum": 79.13665810012026,
+          "median": 10.483362900005886
+        }
+      },
+      "text_move": {
+        "n": 8,
+        "success": 6,
+        "strict": 7,
+        "schema": 7,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 232,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 7,
+        "input_tokens": {
+          "sum": 6677,
+          "median": 856.5
+        },
+        "output_tokens": {
+          "sum": 221,
+          "median": 30.5
+        },
+        "latency_seconds": {
+          "sum": 3706.5030879999977,
+          "median": 10.263194250001106
+        }
+      },
+      "unchanged": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 268,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6437,
+          "median": 817.5
+        },
+        "output_tokens": {
+          "sum": 80,
+          "median": 10.0
+        },
+        "latency_seconds": {
+          "sum": 22.99281480006175,
+          "median": 3.4538780999719165
+        }
+      }
+    },
+    "feedback-mixed": {
+      "align": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 251,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6350,
+          "median": 781.5
+        },
+        "output_tokens": {
+          "sum": 255,
+          "median": 32.5
+        },
+        "latency_seconds": {
+          "sum": 27.315847200050484,
+          "median": 3.3704241500236094
+        }
+      },
+      "bounds": {
+        "n": 8,
+        "success": 4,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 265,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6444,
+          "median": 827.0
+        },
+        "output_tokens": {
+          "sum": 256,
+          "median": 32.0
+        },
+        "latency_seconds": {
+          "sum": 27.80284239986213,
+          "median": 3.452672099985648
+        }
+      },
+      "circle_resize": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 252,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6444,
+          "median": 801.0
+        },
+        "output_tokens": {
+          "sum": 261,
+          "median": 33.0
+        },
+        "latency_seconds": {
+          "sum": 27.950987999967765,
+          "median": 3.471253900002921
+        }
+      },
+      "color": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 261,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6505,
+          "median": 832.5
+        },
+        "output_tokens": {
+          "sum": 295,
+          "median": 37.0
+        },
+        "latency_seconds": {
+          "sum": 31.552909800084308,
+          "median": 3.9729554999794345
+        }
+      },
+      "compound": {
+        "n": 39,
+        "success": 30,
+        "strict": 39,
+        "schema": 39,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 1079,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 39,
+        "input_tokens": {
+          "sum": 29991,
+          "median": 760
+        },
+        "output_tokens": {
+          "sum": 2271,
+          "median": 58
+        },
+        "latency_seconds": {
+          "sum": 238.09487560013076,
+          "median": 6.052528399974108
+        }
+      },
+      "move": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 257,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6385,
+          "median": 781.5
+        },
+        "output_tokens": {
+          "sum": 246,
+          "median": 31.0
+        },
+        "latency_seconds": {
+          "sum": 26.066170900012366,
+          "median": 3.2189234999823384
+        }
+      },
+      "overlap": {
+        "n": 8,
+        "success": 5,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 275,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6649,
+          "median": 838.5
+        },
+        "output_tokens": {
+          "sum": 254,
+          "median": 32.0
+        },
+        "latency_seconds": {
+          "sum": 27.443542300025,
+          "median": 3.4239226499921642
+        }
+      },
+      "resize": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 247,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6353,
+          "median": 784.5
+        },
+        "output_tokens": {
+          "sum": 434,
+          "median": 54.5
+        },
+        "latency_seconds": {
+          "sum": 45.69966990011744,
+          "median": 5.702509700000519
+        }
+      },
+      "spacing": {
+        "n": 8,
+        "success": 4,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 257,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6458,
+          "median": 796.5
+        },
+        "output_tokens": {
+          "sum": 262,
+          "median": 33.0
+        },
+        "latency_seconds": {
+          "sum": 27.824114100076258,
+          "median": 3.463310450024437
+        }
+      },
+      "text_move": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 267,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6677,
+          "median": 856.5
+        },
+        "output_tokens": {
+          "sum": 258,
+          "median": 32.5
+        },
+        "latency_seconds": {
+          "sum": 28.109148799965624,
+          "median": 3.500921200000448
+        }
+      },
+      "unchanged": {
+        "n": 8,
+        "success": 8,
+        "strict": 8,
+        "schema": 8,
+        "fenced_success": 0,
+        "cases_with_changes": 0,
+        "protected_attributes_changed": 0,
+        "protected_attributes_schema_valid_denominator": 268,
+        "protected_attribute_change_rate": 0.0,
+        "protected_preserved_schema_valid": 8,
+        "input_tokens": {
+          "sum": 6437,
+          "median": 817.5
+        },
+        "output_tokens": {
+          "sum": 80,
+          "median": 10.0
+        },
+        "latency_seconds": {
+          "sum": 8.931962899921928,
+          "median": 1.116918000014266
+        }
+      }
+    }
+  }
+}

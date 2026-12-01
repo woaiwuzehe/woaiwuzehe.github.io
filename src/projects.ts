@@ -33,6 +33,7 @@ Object.assign(catalog[3], {
 });
 Object.assign(catalog[0], {
   title: 'DesignRepair', year:'2026', type: 'Post-training / Research',
+  sourceUrl: 'https://github.com/woaiwuzehe/designrepair',
   illustration: 6,
   summary: 'Training a model to make precise SVG edits.',
   illustrationAlt: 'DesignRepair — isometric drawing workbench with a thin base, vector shapes and a stylus editing a selected control point.',

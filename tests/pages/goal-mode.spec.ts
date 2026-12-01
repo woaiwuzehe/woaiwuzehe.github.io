@@ -1,3 +1,4 @@
+import {enterProject} from './navigation-helpers';
 import {test,expect} from '@playwright/test';
 test('Goal Mode static recording, filters, navigation and responsive layout',async({page},info)=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
@@ -7,7 +8,7 @@ test('Goal Mode static recording, filters, navigation and responsive layout',asy
   await page.getByRole('button',{name:'Pause motion',exact:true}).click();
   await expect(page.getByRole('button',{name:'Enable motion',exact:true})).toBeVisible();
   await page.screenshot({path:`artifacts/goal-mode-${info.project.name}-home.png`,fullPage:true});
-  await page.locator('#index-project-02').click();await page.reload();
+  await enterProject(page,1,'project-02');await page.reload();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Goal Mode');
   await page.getByText('Historical record, full diffs and timeline',{exact:true}).click();
   await expect(page.locator('.gm-caution')).toHaveText('Agent declared complete; subsequent inspection found a regression in preserved behavior.');

@@ -1,3 +1,4 @@
+import {openAboutIfMobile} from './navigation-helpers';
 import {test,expect} from '@playwright/test';
 const titles=['DesignRepair','Goal Mode','Little Orbits','Movie2Song'];
 const slugs=['project-01','project-02','project-05','project-04'];
@@ -24,7 +25,7 @@ test('Five index slots keep four readable projects and stable routes',async({pag
 
 test('Contact uses real links, copy feedback, focus handling and a scrollable small dialog',async({page,context},info)=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);
- await page.goto('./');const trigger=page.getByRole('button',{name:'Contact me',exact:true});await trigger.click();
+ await page.goto('./');await openAboutIfMobile(page);const trigger=page.getByRole('button',{name:'Contact me',exact:true});await trigger.click();
  const dialog=page.getByRole('dialog',{name:'Contact me',exact:true});
  await expect(dialog.locator('svg[aria-hidden="true"]')).toHaveCount(5);
  await expect(dialog.getByText('Say hello.',{exact:true})).toHaveCount(0);
@@ -46,5 +47,5 @@ test('Contact uses real links, copy feedback, focus handling and a scrollable sm
  await page.setViewportSize({width:390,height:420});await dialog.getByRole('link',{name:/LinkedIn/}).scrollIntoViewIfNeeded();
  expect((await dialog.getByRole('button',{name:'Close dialog'}).boundingBox())!.y).toBeGreaterThanOrEqual(0);
  const close=dialog.getByRole('button',{name:'Close dialog'});await close.focus();await page.keyboard.press('Shift+Tab');await expect(dialog.getByRole('link',{name:/LinkedIn/})).toBeFocused();
- await page.keyboard.press('Tab');await expect(close).toBeFocused();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
+ await page.keyboard.press('Tab');await expect(close).toBeFocused();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(page.locator('.mobile-about-entry')).toBeFocused();
 });

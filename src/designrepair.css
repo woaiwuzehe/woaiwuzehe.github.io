@@ -9,3 +9,55 @@
 @media(max-width:900px){.dr-case-heading{flex-direction:column}.dr-process{flex-direction:column}.dr-process li:not(:last-child):after{content:'↓';top:auto;bottom:-1.5rem;left:50%;right:auto}}
 @media(max-width:760px){.designrepair h1{font-size:2.5rem}.designrepair h2{font-size:1.75rem}.designrepair .dr-subtitle{font-size:1.25rem}.dr-hero{padding-top:2rem}.dr-previews,.dr-methods{grid-template-columns:1fr}.dr-case-content{padding:1rem}.dr-progress dl>div,.dr-provenance>div{grid-template-columns:1fr;gap:.5rem}.dr-methods{gap:1.5rem}.dr-progress{padding:1rem}}
 @media print{.designrepair{print-color-adjust:exact}.designrepair .project-window{box-shadow:none}.designrepair .window-bar{color:var(--theme-ink-171717);background:var(--theme-surface-ffffff);border-bottom:1px solid var(--theme-line-171717)}.dr-previews figure{break-inside:avoid}.dr-table-wrap{overflow:visible}.designrepair table{min-width:0}.designrepair thead{display:table-header-group}.designrepair pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* The research article uses the existing right-hand project column. */
+.designrepair .dr-overview{margin-top:1.25rem;padding-top:1.25rem}
+.designrepair .dr-overview>p:last-child{margin-bottom:0}
+.designrepair .dr-comparison{border:1px solid var(--line);padding:clamp(12px,2.5vw,24px)}
+.designrepair .dr-comparison-controls,.designrepair .dr-overlay-key,.designrepair .dr-resources{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 1rem}
+.designrepair .dr-mobile-panels{display:none}
+.designrepair .dr-comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.designrepair .dr-comparison-grid figure{min-width:0;margin:0}
+.designrepair .dr-comparison-grid figcaption{font-weight:600;display:flex;gap:.5rem;flex-wrap:wrap;align-items:baseline;margin-bottom:.5rem}
+.designrepair .dr-comparison-grid figcaption span{font-size:.875rem;font-weight:400;color:var(--theme-ink-595959)}
+.designrepair .dr-comparison-grid svg{display:block;width:100%;height:auto;background:var(--theme-surface-ffffff);border:1px solid var(--line);overflow:hidden}
+.designrepair .dr-outline{fill:none;stroke-width:1.4px;pointer-events:none}
+.designrepair .dr-outline-target{stroke:#c60065;stroke-dasharray:4 2}
+.designrepair .dr-outline-anchor{stroke:#313441;stroke-dasharray:2 2}
+.designrepair .dr-key-target,.designrepair .dr-key-anchor{border-bottom:2px dashed var(--pink)}
+.designrepair .dr-key-anchor{border-color:var(--theme-ink-595959)}
+.designrepair .dr-measure{margin:.5rem 0 0}
+.designrepair .dr-case-explanation{margin:1rem 0 .5rem}
+.designrepair .dr-flow{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.designrepair .dr-flow li{border:1px solid var(--line);padding:.4rem .65rem;background:var(--theme-surface-f2f1ec);font-size:.875rem}
+.designrepair .dr-setup>div{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.designrepair .dr-setup dt{font-weight:600}.designrepair .dr-setup dd{margin:0}
+.designrepair li{margin-bottom:.35rem}
+@media screen and (min-width:1200px){
+ .project-page:has(.designrepair){max-width:none;padding:0}
+ .project-page:has(.designrepair)>.project-layout{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,1180px) minmax(36px,1fr);grid-template-rows:auto 1px auto auto}
+ .project-page:has(.designrepair) :is(.project-top,.project-top-rule,main,.project-bottom){grid-column:2}
+ .project-page:has(.designrepair) .project-top{grid-row:1}.project-page:has(.designrepair) .project-top-rule{grid-row:2}
+ .project-page:has(.designrepair) main{grid-row:3}.project-page:has(.designrepair) .project-bottom{grid-row:4}
+ .project-page:has(.designrepair) .project-section-rail{display:block;grid-column:1;grid-row:2/4;width:140px;margin-right:24px;justify-self:end;pointer-events:none}
+ .project-page:has(.designrepair) .project-section-sticky{position:sticky;top:32px;pointer-events:auto;padding-top:.5rem;border-top:1px solid var(--line)}
+ .project-page:has(.designrepair) .project-section-fold{display:none}
+}
+@media(max-width:760px){
+ .designrepair .dr-mobile-panels{display:flex;flex-wrap:wrap;gap:.4rem}
+ .designrepair .dr-comparison-grid{display:block}
+ .designrepair .dr-comparison-grid figure[data-active=false]{display:none}
+ .designrepair .dr-setup>div{display:block}
+}
+@media print{
+ .project-page:has(.designrepair) :is(.project-top,.project-top-rule,.project-bottom,.project-contents-slot,.project-source-link){display:none!important}
+ .designrepair .dr-interactive{display:none!important}
+ .designrepair .dr-comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+ .designrepair .dr-comparison-grid figure[data-active=false]{display:block}
+ .designrepair .dr-comparison{padding:.5rem;box-shadow:none}
+ .designrepair :is(h2,h3,.dr-comparison header,.dr-overlay-key){break-after:avoid}
+ .designrepair .dr-comparison-grid figure{break-inside:avoid}
+ .designrepair .dr-comparison-grid svg{max-height:42mm}
+ .designrepair .dr-section{break-inside:auto;margin-top:1.2rem;padding-top:.75rem}
+ .designrepair details:not([open]){display:none}
+}

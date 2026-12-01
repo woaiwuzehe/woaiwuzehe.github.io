@@ -1,10 +1,10 @@
 # Zeheng Wu — Constellation
 
-React + TypeScript + Vite portfolio with an asymmetric, five-project isometric map. Project 01 is DesignRepair, Project 04 is Movie2Song, and Project 05 is Little Orbits. Projects 02 and 03 remain placeholders.
+React + TypeScript + Vite portfolio with five public map entries: DesignRepair, Goal Mode, Little Orbits, Movie2Song and the collage-only Design into Motion. Stable URLs are independent of display numbering; the old project-03 URL remains unpublished.
 
 ## Local development
 
-Contact and Resume are below the home biography. Home settings are icon-only motion and theme buttons with keyboard/hover tooltips; all five project headers reuse the same theme control. `ThemeProvider` owns one state across route changes, system-preference updates and browser storage events.
+On desktop, Contact and Resume are below the home biography. On mobile they are in About, opened from the compact sticky name bar. Home settings are icon-only motion and theme buttons with keyboard/hover tooltips; all five project headers reuse the same theme control. `ThemeProvider` owns one state across route changes, system-preference updates and browser storage events.
 
 The toolbar theme switch follows the operating-system color scheme on first visit, then saves an explicit choice in `atlas-theme`. An early head script applies it before CSS paints. `src/theme-palette.css` holds the shared light/dark role palettes; `src/theme.css` handles vector artwork and chart markers. Photos, collages and the isolated Little Orbits product screen retain their own colors. Motion is a separate setting. Single-column project prose spans the shared body container; genuine side-by-side demos, diagrams and code keep their own layouts.
 
@@ -13,39 +13,22 @@ Node.js 22.12+ and npm are required. Run `npm.cmd install`, `npm.cmd run dev`, a
 ## Editable data
 
 - `src/projects.ts`: five entries, slugs, descriptions, illustration alternatives, coordinates and fixed tape patterns. Movie2Song keeps Project 04's slug and placement, with a miniature isometric screening stage (one screen, two vinyl records), date `2026` and type `AI / Retrieval`. Unspecified dates/types display `—`. Each route is `/projects/project-01` through `/projects/project-05`.
-- `src/personal.ts`: supplied biography, contact addresses and resume data. Email, profile URLs, resume history, education, skills and PDF remain explicitly pending. No fake links are displayed.
-- `src/profile.ts`: actual portrait URL `/images/30ecc5b4-c0f5-459b-9c6b-fb82025fbf26.png`. The original brick-red/light-blue image is displayed unchanged at 120–150px square with alt `Zeheng Wu`.
+- `src/personal.ts`: supplied biography, contact addresses and resume data. Email, GitHub, LinkedIn and the meeting link are configured; resume history, education, skills and PDF are still not supplied. No fake links are displayed.
+- `src/profile.ts`: actual portrait URL `/images/30ecc5b4-c0f5-459b-9c6b-fb82025fbf26.png`. The configured file is currently absent. No portrait request or placeholder is rendered unless a real supported image exists in public/images.
 
-The remaining placeholder detail pages contain the project number, “Project details coming soon.” and cyclic previous/next navigation. Movie2Song, Little Orbits and DesignRepair have independent detail pages. SVG devices are conceptual portfolio illustrations.
+The four write-ups retain previous/next navigation. Design into Motion has only its supplied title, subtitle, drawing, collage and source note; it is outside the write-up loop.
 
-## DesignRepair preview
+## Mobile navigation and current releases
 
-`/projects/project-01` reuses the first placeholder's existing location, number,
-route and tape mapping. Its long research type wraps only within its own tag.
-Year remains `—`: the reviewed research metadata has no explicit project-year
-field. Existing project positions, slugs and numbering are preserved.
+The home page opens on the map. Map and List share `projectSlots`; About, project previews and Contents use native dialogs with keyboard close and browser-back handling. `atlas-mobile-state` in session storage keeps the view, zoom and selection for return navigation. The original desktop map and rail remain. Contents is part of the sticky project header and expands as an overlay, with its labels read from actual headings and offsets measured from the header.
 
-The public snapshot in `public/designrepair/designrepair-preview.json` contains
-four checked developer cases: actual Direct NF4 smoke outputs for alignment
-and overlap, plus clearly labelled reference solutions for spacing and compound
-editing. It includes only selected SVG/PNG assets, operation JSON, aggregate
-metrics and relative source paths/hashes. SVGs use an allowlist, contain no
-scripts/external resources/event attributes, and render through `img`, never
-raw DOM injection. Preview PNGs come unchanged from the source renderer.
+There is no Service Worker. Known project URLs are generated as directory-index pages by `scripts/prepare-pages.mjs`. Deployments build `dist` from `main` through the existing GitHub Pages workflow.
 
-Read-only re-export (no training or inference):
-```powershell
-python scripts/export-designrepair.py --source E:\pre-training
-python -B -m unittest discover -s tests -p test_designrepair_export.py -v
-```
+## DesignRepair
 
-Sources: `reports/stage-2.md`, `reports/stage-3.md`, `reports/stage-4.md`, stage 2
-strict/fence summaries, stage 3 v2 smoke results, and stage 4 training metrics.
-Saved Direct metrics are newer than the stage 4 narrative: 125 optimizer steps
-completed. Feedback-mixed has partial training evidence but no completion
-metrics at export. Formal comparison remains in progress; no selected
-checkpoint, held-out score or improvement claim is displayed. BF16 20-case
-baseline and NF4 6-case engineering smoke are separate tables.
+The current page reads `public/designrepair/designrepair-study.json`: 119 scored frozen cases, with 35 passes for the original NF4, 87 for Direct and 99 for Feedback-mixed. The figures are saved outputs, not inference performed in the browser. Three paired comparisons, the training conditions, limitations and reproducibility links use the same frozen data. `study-report.html` is the supplied full report. The confirmed source commit is `15e379c5991a0ad8793a4e5619a2dbfe560706fe` in `woaiwuzehe/designrepair`.
+
+The earlier BF16 and smoke results remain in Development history, separate from the frozen test. `designrepair-final.json` and its final-cases assets are preserved, alongside the current study-cases assets. The production build checks row agreement between snapshots and checks every referenced image before deployment.
 
 ## Movie2Song preview
 

@@ -1,0 +1,137 @@
+{
+  "dataset_version": "designrepair-data-v2",
+  "eligible_cases": 119,
+  "rows": [
+    {
+      "group": "base",
+      "n": 119,
+      "success": 35,
+      "strict": 0,
+      "schema": 103,
+      "cases_with_changes": 21
+    },
+    {
+      "group": "direct",
+      "n": 119,
+      "success": 87,
+      "strict": 115,
+      "schema": 115,
+      "cases_with_changes": 0
+    },
+    {
+      "group": "feedback-mixed",
+      "n": 119,
+      "success": 99,
+      "strict": 119,
+      "schema": 119,
+      "cases_with_changes": 0
+    }
+  ],
+  "examples": [
+    {
+      "case_id": "v2-test-seen-0000",
+      "task": "move",
+      "request": "Move e081ce right by 13 SVG units.",
+      "original_image": "final-cases/v2-test-seen-0000-original.png",
+      "groups": {
+        "direct": {
+          "success": true,
+          "failure_reasons": [],
+          "image": "final-cases/v2-test-seen-0000-direct.png"
+        },
+        "feedback-mixed": {
+          "success": true,
+          "failure_reasons": [],
+          "image": "final-cases/v2-test-seen-0000-feedback-mixed.png"
+        }
+      }
+    },
+    {
+      "case_id": "v2-test-seen-0004",
+      "task": "spacing",
+      "request": "Place e21c6c to the right of e300e1 with an edge-to-edge gap of 17 SVG units.",
+      "original_image": "final-cases/v2-test-seen-0004-original.png",
+      "groups": {
+        "direct": {
+          "success": false,
+          "failure_reasons": [
+            "relation mismatch: x_gap"
+          ],
+          "image": "final-cases/v2-test-seen-0004-direct.png"
+        },
+        "feedback-mixed": {
+          "success": false,
+          "failure_reasons": [
+            "relation mismatch: x_gap"
+          ],
+          "image": "final-cases/v2-test-seen-0004-feedback-mixed.png"
+        }
+      }
+    },
+    {
+      "case_id": "v2-test-seen-0006",
+      "task": "bounds",
+      "request": "Bring ec426a completely within the canvas by changing only its x coordinate.",
+      "original_image": "final-cases/v2-test-seen-0006-original.png",
+      "groups": {
+        "direct": {
+          "success": true,
+          "failure_reasons": [],
+          "image": "final-cases/v2-test-seen-0006-direct.png"
+        },
+        "feedback-mixed": {
+          "success": false,
+          "failure_reasons": [
+            "layout violation"
+          ],
+          "image": "final-cases/v2-test-seen-0006-feedback-mixed.png"
+        }
+      }
+    },
+    {
+      "case_id": "v2-test-seen-0008",
+      "task": "text_move",
+      "request": "Set the baseline of text efc5dd to y=58. Keep its x coordinate.",
+      "original_image": "final-cases/v2-test-seen-0008-original.png",
+      "groups": {
+        "direct": {
+          "success": false,
+          "failure_reasons": [
+            "attribute mismatch: efc5dd.y"
+          ],
+          "image": "final-cases/v2-test-seen-0008-direct.png"
+        },
+        "feedback-mixed": {
+          "success": true,
+          "failure_reasons": [],
+          "image": "final-cases/v2-test-seen-0008-feedback-mixed.png"
+        }
+      }
+    }
+  ],
+  "unresolved_cases": [
+    {
+      "case_id": "v2-test-unseen_layout-0040"
+    }
+  ],
+  "training": {
+    "direct": {
+      "all_tokens": 651769,
+      "input_tokens": 617026,
+      "supervised_tokens": 34743,
+      "steps": 125,
+      "seed": 42,
+      "data_seed": 42
+    },
+    "mixed": {
+      "all_tokens": 651746,
+      "input_tokens": 621563,
+      "supervised_tokens": 30183,
+      "steps": 105,
+      "seed": 42,
+      "data_seed": 42
+    }
+  },
+  "infrastructure_error_attempts": 0,
+  "mixed_minus_direct_pp": 10.084033613445378
+}
