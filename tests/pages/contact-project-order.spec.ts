@@ -1,13 +1,13 @@
 import {openAboutIfMobile} from './navigation-helpers';
 import {test,expect} from '@playwright/test';
-const titles=['DesignRepair','Goal Mode','Little Orbits','Movie2Song'];
-const slugs=['project-01','project-02','project-05','project-04'];
-test('Five index slots keep four readable projects and stable routes',async({page},info)=>{
- await page.goto('./');await expect(page.locator('.project-index .index-link')).toHaveText([...titles,'Design into Motion']);
- await expect(page.locator('.project-index tbody td:first-child')).toHaveText([...Array(4).fill('2026'),'—']);
+const titles=['DesignRepair','Goal Mode','Little Orbits','Movie2Song','Design into Motion'];
+const slugs=['project-01','project-02','project-05','project-04','future-project-05'];
+test('Five readable projects keep their stable routes',async({page},info)=>{
+ await page.goto('./');await expect(page.locator('.project-index .index-link')).toHaveText(titles);
+ await expect(page.locator('.project-index tbody td:first-child')).toHaveText([...Array(4).fill('2026'),'2024']);
  await expect(page.locator('#index-project-03,#island-project-03')).toHaveCount(0);
  await expect(page.locator('.islands>.island')).toHaveCount(5);await expect(page.locator('.mobile-map-node')).toHaveCount(5);
- await expect(page.locator('.project-slot-count')).toHaveText('5 project slots · 4 write-ups');
+ await expect(page.locator('.project-slot-count')).toHaveText('5 project slots · 5 write-ups');
  await expect(page.locator('.island-4 .window-type')).toHaveText('AI / Full-stack');
  await expect(page.locator('.map-footer')).not.toContainText('ZW');
  await expect(page.locator('.island-0 [data-device="designrepair-workbench"] [data-editing-stylus]')).toHaveCount(1);
@@ -15,9 +15,9 @@ test('Five index slots keep four readable projects and stable routes',async({pag
  await page.screenshot({path:`artifacts/four-projects-${info.project.name}-home.png`,fullPage:true});
  for(let i=0;i<slugs.length;i++){
   await page.goto(`./projects/${slugs[i]}/`);await page.reload();await expect(page.getByRole('heading',{level:1})).toHaveText(titles[i]);
-  await expect(page.locator('.project-top .project-count')).toHaveText(`0${i+1} / 04`);
-  await expect(page.locator('.next-project')).toHaveAttribute('href',new RegExp(`/projects/${slugs[(i+1)%4]}$`));
-  await expect(page.locator('.previous-project')).toHaveAttribute('href',new RegExp(`/projects/${slugs[(i+3)%4]}$`));
+  await expect(page.locator('.project-top .project-count')).toHaveText(`0${i+1} / 05`);
+  await expect(page.locator('.next-project')).toHaveAttribute('href',new RegExp(`/projects/${slugs[(i+1)%5]}$`));
+  await expect(page.locator('.previous-project')).toHaveAttribute('href',new RegExp(`/projects/${slugs[(i+4)%5]}$`));
   if(i===2)await expect(page.locator('.project-opening .lo-label')).toContainText('AI / Full-stack');
  }
  await page.goto('./projects/project-03/');await expect(page.getByText('This project is not published.',{exact:true})).toBeVisible();

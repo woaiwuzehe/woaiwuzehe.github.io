@@ -80,4 +80,7 @@ await readFile(path.join(root,'designrepair/study-report.html'));
 const walkthrough=JSON.parse(await readFile(path.join(root,'goal-mode/walkthrough.json'),'utf8'));
 const walkthroughCode=JSON.parse(await readFile(path.join(root,'goal-mode/walkthrough-code.json'),'utf8'));
 if(walkthrough.steps.length!==5||walkthrough.api_calls!==0||!walkthrough.verification_accepted||walkthroughCode.source_commit!==walkthrough.source_commit||!/[a-f0-9]{64}/.test(walkthroughCode.source_sha256))throw new Error('Goal walkthrough code and recorded evidence must match');
+const motion=JSON.parse(await readFile(path.join(root,'design-into-motion/replay.json'),'utf8'));
+if(motion.schema_version!==1||motion.provenance!=='Simulated execution trace'||!motion.runs.length)throw Error('Design into Motion snapshot missing');
+for(const run of motion.runs){const ids=new Set(run.events.map(e=>e.id));if(!run.simulated||!run.checks.length||!run.checks.every(check=>check.event_ids.every(id=>ids.has(id))))throw Error('Invalid workflow evidence references');}
 console.log(`Pages output ready at ${base}: ${projectSlots.length} index slots, ${projects.length} readable projects, ${routeProjects.length} stable direct-entry routes; previews verified; no environment files, credential patterns or local absolute paths.`);

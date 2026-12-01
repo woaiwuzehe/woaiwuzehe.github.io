@@ -53,10 +53,11 @@ Object.assign(catalog[4], {
 });
 
 // Stable slugs identify projects; this list controls public display order only.
-export const projects: Project[] = [catalog[0],catalog[1],catalog[4],catalog[3]].filter(project=>project.published);
+const motion:Project={...catalog[2],slug:'future-project-05',title:'Design into Motion',summary:'Replaying robotic workflows to see what incomplete logs can verify.',illustration:8,illustrationAlt:'Design into Motion — conceptual isometric studies of a jointed robotic arm and a separate curved soft actuator on a thin display base.',published:true,placeholder:false,year:'2024',type:'Robotics / Research'};
+export const projects: Project[] = [catalog[0],catalog[1],catalog[4],catalog[3],motion].filter(project=>project.published);
 export const unpublishedProjects = catalog.filter(project=>!project.published);
-// A display-only fifth slot: deliberately distinct from Little Orbits' project-05 URL.
-export const projectSlots:Project[]=[...projects,{...catalog[2],slug:'future-project-05',title:'Design into Motion',summary:'Robotic fabrication and soft actuation',illustration:8,illustrationAlt:'Design into Motion — conceptual isometric studies of a jointed robotic arm and a separate curved soft actuator on a thin display base.',placeholder:true,year:undefined,type:undefined}];
+// Keep the fifth project's existing URL distinct from Little Orbits' project-05.
+export const projectSlots:Project[]=[...projects];
 projectSlots[4].conceptImage={src:'/images/projects/designintomotion-concept.jpg',alt:'Historical visual collage of control apparatus, machine operation and mechanical diagrams beside patterned paper.',width:2400,height:1051,caption:'Visual references bring together early control apparatus, machine operation, and mechanical diagrams to frame the relationship between instructions and physical movement.'};
-// A collage-only page is available without adding an unwritten project to the write-up loop.
+// Retained for any future collage-only entries.
 export const collageProjects=projectSlots.filter(project=>project.placeholder&&project.conceptImage);

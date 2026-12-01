@@ -10,6 +10,7 @@ const selectors:Record<string,string>={
  'project-02':'.gm-section>h2',
  'project-04':'.movie-hero h1,.relationship-module>header>h2,#pipeline-title,#judgments-title,#transitions-title,.under-the-hood h2',
  'project-05':'.lo-hero h1,.lo-demo-guide>h2,.lo-section>h2',
+ 'future-project-05':'.dim-section>h2',
 };
 export function ProjectContentsSlot(){return <div className="project-contents-slot" data-contents-slot=""/>;}
 export function ProjectSections({slug}:{slug:string}){

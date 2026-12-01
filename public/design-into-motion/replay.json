@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "validator_version": "1.0.0",
+  "input_sha256": "db605a5ca25af759566a3787cf0c5c1605ce3c2b1d3f7ae04c329f609b06b898",
+  "provenance": "Simulated execution trace",
+  "runs": [
+    {
+      "id": "pressure-on-time",
+      "name": "Feedback received",
+      "case_id": "soft-jiggly-breathing",
+      "case_name": "Soft, Jiggly, Breathing",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 6000,
+        "scope": "Inflation commands and corresponding pressure sample receipt only.",
+        "streams": {
+          "pressure": true
+        }
+      },
+      "events": [
+        {
+          "id": "inflate-1",
+          "at_ms": 1000,
+          "step": "inflate",
+          "type": "inflate_command",
+          "source": "simulated-controller",
+          "payload": {
+            "chamber": "chamber-A",
+            "wait_ms": 3000
+          }
+        },
+        {
+          "id": "sample-1",
+          "at_ms": 2800,
+          "step": "observe",
+          "type": "pressure_sample",
+          "source": "simulated-controller",
+          "payload": {
+            "chamber": "chamber-A",
+            "command_id": "inflate-1",
+            "pressure_kpa": 2.4
+          }
+        }
+      ],
+      "verdict": "pass",
+      "checks": [
+        {
+          "verdict": "pass",
+          "reason_code": "feedback_received",
+          "reason": "A corresponding pressure sample was received within the inclusive waiting window.",
+          "event_ids": [
+            "inflate-1",
+            "sample-1"
+          ],
+          "window": {
+            "start_ms": 1000,
+            "deadline_ms": 4000,
+            "deadline_inclusive": true,
+            "record_end_ms": 6000
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure-timeout",
+      "name": "Complete record · no sample",
+      "case_id": "soft-jiggly-breathing",
+      "case_name": "Soft, Jiggly, Breathing",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 6000,
+        "scope": "Inflation commands and corresponding pressure sample receipt only.",
+        "streams": {
+          "pressure": true
+        }
+      },
+      "events": [
+        {
+          "id": "inflate-1",
+          "at_ms": 1000,
+          "step": "inflate",
+          "type": "inflate_command",
+          "source": "simulated-controller",
+          "payload": {
+            "chamber": "chamber-A",
+            "wait_ms": 3000
+          }
+        }
+      ],
+      "verdict": "fail",
+      "checks": [
+        {
+          "verdict": "fail",
+          "reason_code": "feedback_timeout",
+          "reason": "Feedback timed out: the complete pressure stream covers the entire window with no corresponding sample.",
+          "event_ids": [
+            "inflate-1"
+          ],
+          "window": {
+            "start_ms": 1000,
+            "deadline_ms": 4000,
+            "deadline_inclusive": true,
+            "record_end_ms": 6000
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure-truncated",
+      "name": "Record ends before deadline",
+      "case_id": "soft-jiggly-breathing",
+      "case_name": "Soft, Jiggly, Breathing",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 2500,
+        "scope": "Inflation commands and corresponding pressure sample receipt only.",
+        "streams": {
+          "pressure": true
+        }
+      },
+      "events": [
+        {
+          "id": "inflate-1",
+          "at_ms": 1000,
+          "step": "inflate",
+          "type": "inflate_command",
+          "source": "simulated-controller",
+          "payload": {
+            "chamber": "chamber-A",
+            "wait_ms": 3000
+          }
+        }
+      ],
+      "verdict": "inconclusive",
+      "checks": [
+        {
+          "verdict": "inconclusive",
+          "reason_code": "insufficient_coverage",
+          "reason": "No corresponding sample is recorded, but the record ends early or pressure-stream completeness is not established.",
+          "event_ids": [
+            "inflate-1"
+          ],
+          "window": {
+            "start_ms": 1000,
+            "deadline_ms": 4000,
+            "deadline_inclusive": true,
+            "record_end_ms": 2500
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure-unknown",
+      "name": "Stream completeness unknown",
+      "case_id": "soft-jiggly-breathing",
+      "case_name": "Soft, Jiggly, Breathing",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 6000,
+        "scope": "Inflation commands and corresponding pressure sample receipt only.",
+        "streams": {
+          "pressure": null
+        }
+      },
+      "events": [
+        {
+          "id": "inflate-1",
+          "at_ms": 1000,
+          "step": "inflate",
+          "type": "inflate_command",
+          "source": "simulated-controller",
+          "payload": {
+            "chamber": "chamber-A",
+            "wait_ms": 3000
+          }
+        }
+      ],
+      "verdict": "inconclusive",
+      "checks": [
+        {
+          "verdict": "inconclusive",
+          "reason_code": "insufficient_coverage",
+          "reason": "No corresponding sample is recorded, but the record ends early or pressure-stream completeness is not established.",
+          "event_ids": [
+            "inflate-1"
+          ],
+          "window": {
+            "start_ms": 1000,
+            "deadline_ms": 4000,
+            "deadline_inclusive": true,
+            "record_end_ms": 6000
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure-at-deadline",
+      "name": "Sample exactly at deadline",
+      "case_id": "soft-jiggly-breathing",
+      "case_name": "Soft, Jiggly, Breathing",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 6000,
+        "scope": "Inflation commands and corresponding pressure sample receipt only.",
+        "streams": {
+          "pressure": true
+        }
+      },
+      "events": [
+        {
+          "id": "inflate-1",
+          "at_ms": 1000,
+          "step": "inflate",
+          "type": "inflate_command",
+          "source": "simulated-controller",
+          "payload": {
+            "chamber": "chamber-A",
+            "wait_ms": 3000
+          }
+        },
+        {
+          "id": "sample-1",
+          "at_ms": 4000,
+          "step": "observe",
+          "type": "pressure_sample",
+          "source": "simulated-controller",
+          "payload": {
+            "chamber": "chamber-A",
+            "command_id": "inflate-1",
+            "pressure_kpa": 2.4
+          }
+        }
+      ],
+      "verdict": "pass",
+      "checks": [
+        {
+          "verdict": "pass",
+          "reason_code": "feedback_received",
+          "reason": "A corresponding pressure sample was received within the inclusive waiting window.",
+          "event_ids": [
+            "inflate-1",
+            "sample-1"
+          ],
+          "window": {
+            "start_ms": 1000,
+            "deadline_ms": 4000,
+            "deadline_inclusive": true,
+            "record_end_ms": 6000
+          }
+        }
+      ]
+    },
+    {
+      "id": "tool-ready",
+      "name": "Scraper confirmed ready",
+      "case_id": "whale-chair",
+      "case_name": "Whale Chair",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 5000,
+        "scope": "Recorded print, tool-change, tool-readiness and scrape-start events only.",
+        "streams": {
+          "tool": true
+        }
+      },
+      "events": [
+        {
+          "id": "print-1",
+          "at_ms": 500,
+          "step": "print",
+          "type": "print_complete",
+          "source": "simulated-controller",
+          "payload": {}
+        },
+        {
+          "id": "change-1",
+          "at_ms": 1500,
+          "step": "change_tool",
+          "type": "change_tool",
+          "source": "simulated-controller",
+          "payload": {
+            "requested_tool": "scraper"
+          }
+        },
+        {
+          "id": "state-1",
+          "at_ms": 2500,
+          "step": "change_tool",
+          "type": "tool_state",
+          "source": "simulated-controller",
+          "payload": {
+            "tool": "scraper",
+            "ready": true
+          }
+        },
+        {
+          "id": "scrape-1",
+          "at_ms": 4000,
+          "step": "scrape",
+          "type": "scrape_start",
+          "source": "simulated-controller",
+          "payload": {
+            "required_tool": "scraper"
+          }
+        }
+      ],
+      "verdict": "pass",
+      "checks": [
+        {
+          "verdict": "pass",
+          "reason_code": "tool_ready",
+          "reason": "Print and tool change are recorded; the required tool is confirmed ready before scraping.",
+          "event_ids": [
+            "print-1",
+            "change-1",
+            "state-1",
+            "scrape-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tool-wrong",
+      "name": "Extruder still installed",
+      "case_id": "whale-chair",
+      "case_name": "Whale Chair",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 5000,
+        "scope": "Recorded print, tool-change, tool-readiness and scrape-start events only.",
+        "streams": {
+          "tool": true
+        }
+      },
+      "events": [
+        {
+          "id": "print-1",
+          "at_ms": 500,
+          "step": "print",
+          "type": "print_complete",
+          "source": "simulated-controller",
+          "payload": {}
+        },
+        {
+          "id": "change-1",
+          "at_ms": 1500,
+          "step": "change_tool",
+          "type": "change_tool",
+          "source": "simulated-controller",
+          "payload": {
+            "requested_tool": "scraper"
+          }
+        },
+        {
+          "id": "state-1",
+          "at_ms": 2500,
+          "step": "change_tool",
+          "type": "tool_state",
+          "source": "simulated-controller",
+          "payload": {
+            "tool": "extruder",
+            "ready": true
+          }
+        },
+        {
+          "id": "scrape-1",
+          "at_ms": 4000,
+          "step": "scrape",
+          "type": "scrape_start",
+          "source": "simulated-controller",
+          "payload": {
+            "required_tool": "scraper"
+          }
+        }
+      ],
+      "verdict": "fail",
+      "checks": [
+        {
+          "verdict": "fail",
+          "reason_code": "tool_not_ready",
+          "reason": "The latest recorded tool state before scraping is wrong or explicitly not ready.",
+          "event_ids": [
+            "change-1",
+            "state-1",
+            "scrape-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tool-not-ready",
+      "name": "Scraper is not ready",
+      "case_id": "whale-chair",
+      "case_name": "Whale Chair",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 5000,
+        "scope": "Recorded print, tool-change, tool-readiness and scrape-start events only.",
+        "streams": {
+          "tool": true
+        }
+      },
+      "events": [
+        {
+          "id": "print-1",
+          "at_ms": 500,
+          "step": "print",
+          "type": "print_complete",
+          "source": "simulated-controller",
+          "payload": {}
+        },
+        {
+          "id": "change-1",
+          "at_ms": 1500,
+          "step": "change_tool",
+          "type": "change_tool",
+          "source": "simulated-controller",
+          "payload": {
+            "requested_tool": "scraper"
+          }
+        },
+        {
+          "id": "state-1",
+          "at_ms": 2500,
+          "step": "change_tool",
+          "type": "tool_state",
+          "source": "simulated-controller",
+          "payload": {
+            "tool": "scraper",
+            "ready": false
+          }
+        },
+        {
+          "id": "scrape-1",
+          "at_ms": 4000,
+          "step": "scrape",
+          "type": "scrape_start",
+          "source": "simulated-controller",
+          "payload": {
+            "required_tool": "scraper"
+          }
+        }
+      ],
+      "verdict": "fail",
+      "checks": [
+        {
+          "verdict": "fail",
+          "reason_code": "tool_not_ready",
+          "reason": "The latest recorded tool state before scraping is wrong or explicitly not ready.",
+          "event_ids": [
+            "change-1",
+            "state-1",
+            "scrape-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tool-missing",
+      "name": "Tool state not recorded",
+      "case_id": "whale-chair",
+      "case_name": "Whale Chair",
+      "simulated": true,
+      "coverage": {
+        "start_ms": 0,
+        "end_ms": 5000,
+        "scope": "Recorded print, tool-change, tool-readiness and scrape-start events only.",
+        "streams": {
+          "tool": true
+        }
+      },
+      "events": [
+        {
+          "id": "print-1",
+          "at_ms": 500,
+          "step": "print",
+          "type": "print_complete",
+          "source": "simulated-controller",
+          "payload": {}
+        },
+        {
+          "id": "change-1",
+          "at_ms": 1500,
+          "step": "change_tool",
+          "type": "change_tool",
+          "source": "simulated-controller",
+          "payload": {
+            "requested_tool": "scraper"
+          }
+        },
+        {
+          "id": "scrape-1",
+          "at_ms": 4000,
+          "step": "scrape",
+          "type": "scrape_start",
+          "source": "simulated-controller",
+          "payload": {
+            "required_tool": "scraper"
+          }
+        }
+      ],
+      "verdict": "inconclusive",
+      "checks": [
+        {
+          "verdict": "inconclusive",
+          "reason_code": "missing_tool_state",
+          "reason": "The required tool is not confirmed ready before scraping.",
+          "event_ids": [
+            "change-1",
+            "scrape-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

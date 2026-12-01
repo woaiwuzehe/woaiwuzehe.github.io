@@ -5,6 +5,7 @@ import {SettingsButton,SettingIcon} from './SettingsButton';
 import {OpenProjectIcon} from './ActionIcons';
 import {ProjectSections,ProjectContentsSlot} from './ProjectSections';
 import {ProjectOpening} from './ProjectOpening';
+import {DesignIntoMotion} from './DesignIntoMotion';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Device } from './Device';
@@ -87,7 +88,7 @@ function Atlas() {
       <header className="profile-heading"><h1>Zeheng Wu<span>.</span></h1>{hasPortrait&&!avatarMissing&&<img className="avatar" src={siteUrl(profile.avatar)} alt={profile.avatarAlt} width="150" height="150" onError={() => setAvatarMissing(true)} />}</header>
       <Biography onLaunch={()=>setLaunch(value=>value+1)}/>
       <div className="personal-actions"><button className="system-button" onClick={()=>openPersonal('contact')}>Contact me</button><button className="system-button" onClick={()=>openPersonal('resume')}>Resume</button></div>
-      <nav aria-label="Project index"><table className="project-index"><caption className="project-slot-count">{projectSlots.length} project slots · {projects.length} write-ups</caption><colgroup><col className="date-col"/><col className="name-col"/><col className="type-col"/></colgroup><thead><tr><th scope="col">#date</th><th scope="col">#name</th><th scope="col">#type</th></tr></thead><tbody>{projectSlots.map((p, i) => <tr key={p.slug} className={active === i ? 'highlight' : ''} {...interaction(i)}><td>{p.year || '—'}</td><td>{p.placeholder?<button type="button" id={`index-${p.slug}`} className={`index-link placeholder-index ${active===i?'highlight':''}`} onClick={()=>selectPlaceholder(i)}>{p.title}</button>:<Link id={`index-${p.slug}`} href={projectUrl(p)} className={`index-link ${active === i ? 'highlight' : ''}`} aria-describedby={`intro-${p.slug}`}>{p.title}</Link>}</td><td><span className={p.type ? `type-tag has-type ${['project-01','project-02'].includes(p.slug)?'research-type':''}` : 'type-tag'}>{p.type || '—'}</span></td></tr>)}</tbody></table></nav>
+      <nav aria-label="Project index"><table className="project-index"><caption className="project-slot-count">{projectSlots.length} project slots · {projects.length} write-ups</caption><colgroup><col className="date-col"/><col className="name-col"/><col className="type-col"/></colgroup><thead><tr><th scope="col">#date</th><th scope="col">#name</th><th scope="col">#type</th></tr></thead><tbody>{projectSlots.map((p, i) => <tr key={p.slug} className={active === i ? 'highlight' : ''} {...interaction(i)}><td>{p.year || '—'}</td><td>{p.placeholder?<button type="button" id={`index-${p.slug}`} className={`index-link placeholder-index ${active===i?'highlight':''}`} onClick={()=>selectPlaceholder(i)}>{p.title}</button>:<Link id={`index-${p.slug}`} href={projectUrl(p)} className={`index-link ${active === i ? 'highlight' : ''}`} aria-describedby={`intro-${p.slug}`}>{p.title}</Link>}</td><td><span className={p.type ? `type-tag has-type ${['project-01','project-02','future-project-05'].includes(p.slug)?'research-type':''}` : 'type-tag'}>{p.type || '—'}</span></td></tr>)}</tbody></table></nav>
       <PunchTape active={active}/>
       <div className="sidebar-bottom"><div className="mini-axis"><svg viewBox="0 0 80 65" fill="none" stroke="currentColor" aria-hidden="true"><path d="M35 36V7m0 29L8 51m27-15 29 15M32 12l3-5 3 5M13 46l-5 5 7 0m43 0h6l-3-5" /><circle cx="35" cy="36" r="3" fill="#df0069" stroke="none" /></svg><span>ALWAYS UNDER CONSTRUCTION</span></div></div>
     </aside>
@@ -119,14 +120,15 @@ function ProjectPage({ project, index }: { project: Project; index: number }) {
   const little = project.slug === 'project-05';
   const repair = project.slug === 'project-01';
   const goal = project.slug === 'project-02';
+  const motion = project.slug === 'future-project-05';
   const next = projects[(index + 1) % projects.length];
   const previous = projects[(index - 1 + projects.length) % projects.length];
-  return <div className={`project-page ${movie ? 'movie-project' : little ? 'little-project' : repair || goal ? 'research-project' : 'placeholder-project'}`}><div className="project-layout">
-    <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal ? '← Back to Constellation' : '← Back to Atlas'}</Link><span className="project-navigation-title">{project.title}</span><ProjectContentsSlot/><div className="project-top-actions"><span className="project-count">{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span><ThemeToggle/></div></nav><div className="project-top-rule" aria-hidden="true"/>
+  return <div className={`project-page ${movie ? 'movie-project' : little ? 'little-project' : repair || goal || motion ? 'research-project' : 'placeholder-project'}`}><div className="project-layout">
+    <nav className="project-top" aria-label="Project navigation"><Link href="/">{movie || little || repair || goal || motion ? '← Back to Constellation' : '← Back to Atlas'}</Link><span className="project-navigation-title">{project.title}</span><ProjectContentsSlot/><div className="project-top-actions"><span className="project-count">{projectNumber(index)} / {String(projects.length).padStart(2,'0')}</span><ThemeToggle/></div></nav><div className="project-top-rule" aria-hidden="true"/>
     <ProjectSections slug={project.slug}/>
     <main id="main-content" tabIndex={-1}>
 
-      {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : goal ? <GoalMode/> : <ProjectOpening slug={project.slug} heroClass="project-hero" subtitleClass="project-summary" subtitle={project.summary}><Link className="system-button" href="/">Back to Atlas</Link></ProjectOpening>}
+      {movie ? <Movie2Song/> : little ? <LittleOrbits/> : repair ? <DesignRepair/> : goal ? <GoalMode/> : motion ? <DesignIntoMotion/> : <ProjectOpening slug={project.slug} heroClass="project-hero" subtitleClass="project-summary" subtitle={project.summary}><Link className="system-button" href="/">Back to Atlas</Link></ProjectOpening>}
     </main>
     <footer className="project-bottom"><Link className="previous-project" href={projectUrl(previous)}>← Previous: {previous.title}</Link><Link className="next-project" href={projectUrl(next)}>Next: {next.title} →</Link></footer>
   </div></div>;

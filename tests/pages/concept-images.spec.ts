@@ -19,7 +19,8 @@ test('Concept collages use the original full frame and deployment base',async({p
   expect(await image.evaluate(e=>getComputedStyle(e).filter)).toBe('none');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const header=await page.locator('.project-opening').boundingBox();expect(r!.y).toBeGreaterThanOrEqual(header!.y+header!.height);
-  expect(await page.locator('.project-opening').evaluate(e=>e.nextElementSibling?.classList.contains('project-concept'))).toBe(true);
+  if(project.slug==='future-project-05'){await expect(page.locator('.dim-lead')).toContainText('Replay a run');expect((await page.locator('.dim-lead').boundingBox())!.y).toBeLessThan(r!.y);}
+  else expect(await page.locator('.project-opening').evaluate(e=>e.nextElementSibling?.classList.contains('project-concept'))).toBe(true);
   const prose=await page.locator(project.placeholder?'.concept-project-device':number==='04'?'.results-entry':'.project-introduction').boundingBox();
   expect(prose!.y).toBeGreaterThanOrEqual((await figure.boundingBox())!.y+(await figure.boundingBox())!.height);
   if(!project.placeholder&&await page.locator('.section-fold-button').isVisible()){const contents=(await page.locator('.section-fold-button').boundingBox())!,nav=(await page.locator('.project-top').boundingBox())!;expect(contents.y).toBeGreaterThanOrEqual(nav.y);expect(contents.y+contents.height).toBeLessThanOrEqual(nav.y+nav.height);}
