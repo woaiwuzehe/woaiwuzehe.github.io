@@ -1,3 +1,5 @@
+// Add only verified public deployment/source URLs here.
+export const littleOrbitsLinks:{appUrl?:string;sourceUrl?:string}={sourceUrl:'https://github.com/woaiwuzehe/little-orbits'};
 export interface Project {
   slug: string;
   title: string;
@@ -45,7 +47,7 @@ catalog[4].conceptImage={src:'/images/projects/littleorbits-concept.jpg',alt:'Hi
 catalog[1].conceptImage={src:'/images/projects/goalmode-concept.jpg',alt:'Historical visual collage of handwritten notebook pages, a wired device and marbled paper.',width:2400,height:1051,caption:[{text:'Visual reference: W. Ross Ashby’s '},{text:'notebook, pp. 2521–2522',href:'https://ashby.info/journal/page/2521.html'},{text:', considering how computing machines might work as a homeostat.'}]};
 Object.assign(catalog[1], {title:'Goal Mode',sourceUrl:'https://github.com/woaiwuzehe/goal-mode',year:'2026',type:'Agent Engineering / Developer Tools',summary:'A coding-agent runtime with goal controls and completion checks.',illustration:7,illustrationAlt:'Goal Mode — an isometric retro terminal on a connected stand and thin base, with task records and illustrated pause and resume keys.'});
 Object.assign(catalog[4], {
-  title: 'Little Orbits', year: '2026', type: 'AI / Full-stack',
+  title: 'Little Orbits', year: '2026', type: 'AI / Full-stack', sourceUrl:littleOrbitsLinks.sourceUrl,
   summary: 'A shared space for two people to post how they’re doing.', illustration: 5,
   illustrationAlt: 'Little Orbits — two solid miniature planets hovering above a thin isometric reference grid, with pale shadows and a shared orbit.',
 });

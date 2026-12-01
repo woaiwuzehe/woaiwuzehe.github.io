@@ -1,13 +1,21 @@
-import {test,expect} from '@playwright/test';
-test('Vicky remains consistent in initial demo, interaction, reset and restored state',async({page},info)=>{
+﻿import {test,expect} from '@playwright/test';
+test('preset demo supports independent reply and publish paths without API calls',async({page},info)=>{
+ const api:string[]=[];page.on('request',r=>{if(/\/api\/|typesafe\.ai/.test(r.url()))api.push(r.url());});
  await page.goto('./projects/project-05/');const demo=page.locator('.lo-demo-screen');
  const friend=demo.getByRole('button',{name:'View Vicky’s latest update',exact:true});
- await expect(demo.locator('.shared-sky-name')).toHaveText(['You','Vicky']);await expect(demo.getByLabel('Vicky’s fictional planet',{exact:true})).toBeVisible();
- await friend.click();await expect(demo.getByRole('dialog')).toContainText('Vicky’s latest update');await page.keyboard.press('Escape');
- await demo.getByRole('button',{name:'Update my planet',exact:true}).click();await demo.getByRole('combobox',{name:'Your update',exact:true}).selectOption('rest');await demo.getByRole('button',{name:'Preview my planet',exact:true}).click();await demo.getByRole('button',{name:'Publish',exact:true}).click();
- await expect(friend).toBeVisible();await demo.getByRole('button',{name:'Send a satellite',exact:true}).click();await expect(demo.getByRole('button',{name:'Satellite sent',exact:true})).toHaveAttribute('aria-disabled','true');
- await page.getByRole('button',{name:'Reset demo',exact:true}).click();await expect(demo.locator('.shared-sky-name')).toHaveText(['You','Vicky']);await expect(demo.getByRole('button',{name:'Send a satellite',exact:true})).toBeVisible();
- await page.reload();await friend.click();await expect(demo.getByRole('heading',{name:'Vicky’s latest update',exact:true})).toBeVisible();await expect(demo).not.toContainText('Robin');
- expect(await demo.locator('[aria-label*="Robin"]').count()).toBe(0);await page.keyboard.press('Escape');
- await page.locator('.lo-demo-phone').screenshot({path:`artifacts/vicky-demo-${info.project.name}.png`});
+ await expect(demo.locator('.shared-sky-name')).toHaveText(['You','Vicky']);
+ await expect(demo.getByRole('button',{name:'Send a satellite',exact:true})).toHaveCount(0);
+ await friend.click();await expect(demo.getByRole('dialog')).toContainText('Vicky’s latest update');
+ await demo.getByRole('button',{name:'Send a satellite',exact:true}).click();
+ await expect(demo.getByRole('dialog')).toHaveCount(0);await expect(demo).toContainText('Satellite sent to Vicky’s update.');
+ await friend.click();await expect(demo.getByRole('button',{name:'Satellite sent',exact:true})).toHaveAttribute('aria-disabled','true');await page.keyboard.press('Escape');
+ await demo.getByRole('button',{name:'Update my planet',exact:true}).click();await demo.getByRole('combobox',{name:'Your update',exact:true}).selectOption('rest');await demo.getByRole('button',{name:'Preview my planet',exact:true}).click();
+ await demo.getByRole('button',{name:'Standing',exact:true}).click();await demo.getByRole('button',{name:'Publish',exact:true}).click();
+ await expect(demo).toContainText('Published to this demo only.');
+ await demo.getByRole('button',{name:'View your latest update',exact:true}).click();await expect(demo.getByRole('dialog')).not.toContainText('Vicky’s latest update');await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'Reset demo',exact:true}).click();await friend.click();await expect(demo.getByRole('button',{name:'Send a satellite',exact:true})).toBeVisible();await page.keyboard.press('Escape');
+ await page.reload();await friend.click();await expect(demo.getByRole('heading',{name:'Vicky’s latest update',exact:true})).toBeVisible();await expect(demo).not.toContainText('Robin');await page.keyboard.press('Escape');
+ expect(api).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.locator('.lo-demo-phone').screenshot({path:`artifacts/little-orbits-preset-${info.project.name}.png`});
+ await page.screenshot({path:`artifacts/little-orbits-page-${info.project.name}.png`,fullPage:true});
 });

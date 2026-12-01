@@ -1,0 +1,22 @@
+{
+  "scope": "Read-only product UI inspection; no private data or credentials copied",
+  "web_brand": {
+    "jsx": "frontend/main.tsx: brand-symbol span",
+    "css": [
+      "frontend/style.css: .brand-symbol",
+      "frontend/sky-product.css: .brand-symbol"
+    ],
+    "native_icon_not_used_by_web": "native/assets/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+  },
+  "files": {
+    "frontend/main.tsx": "8536ab499817135979e6a7833d4d99858b9170bbf54b24601b55212e1de747dc",
+    "frontend/style.css": "45d8e0543b0e24aa5f8be065e529948adfffc8cb86360292e7e4520fbdddfb91",
+    "frontend/sky-product.css": "650f63ff63fd7c9f013621120b0564c6ce3e54dc858d747bb9eab001c0eae6ef",
+    "frontend/SharedSky.tsx": "58a0eff043f6a0226d02e81ba02de36c072740bad32bd1723b5a95bbe4218d93",
+    "frontend/shared-sky.css": "0abddca7b3296a19252bcec422ca38da16c1ff63f9d954b930b3a3faf4ff8bf3",
+    "frontend/Planet.tsx": "4f342a508681d707ec65a1bde137c59106d931ba46b78104817be30cccf0f745",
+    "frontend/Resident.tsx": "0701767cca1b0dd4780ebadb61aa4c661565f22df7224d45ca992dc7edd14285",
+    "frontend/ResidentShape.tsx": "3f53368b07d39493da5101e66ecfa450d9dc4bd51d6208454fb0cd093bff5e19",
+    "frontend/LyingResident.tsx": "80f85fb5b21cbc3bfd2cba168e619a352a32783a802dfd0a0d85c8e37f30e78a"
+  }
+}

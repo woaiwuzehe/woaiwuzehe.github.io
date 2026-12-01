@@ -48,6 +48,7 @@ export function DesignRepair() {
     <ProjectOpening slug="project-01" heroClass="dr-hero" labelClass="dr-label" subtitleClass="dr-subtitle" subtitle="Training a model to make precise SVG edits.">
       <section className="dr-section dr-overview"><p className="dr-label">01</p><h2 id="dr-overview">Overview</h2>
         <p>I tested whether training on checker feedback and corrections helps a model make precise edits to SVG code.</p>
+        <p>An SVG describes shapes in text. In the alignment example below, changing the target rectangle’s <code>y</code> from <code>45</code> to <code>60</code> moves its top edge down to match the reference rectangle’s top edge.</p>
         {study && <p>In this single-seed study on procedurally generated SVG tasks, <strong>Feedback-mixed passed {study.rows['feedback-mixed'].success} of {study.n} edits, compared with {study.rows.direct.success} for Direct</strong>. The complete training runs used nearly the same total number of non-padding tokens.</p>}
       </section>
     </ProjectOpening>

@@ -29,3 +29,10 @@ No credentials, database, invitations or private sessions were copied.
 Limitations: single-instance SQLite, polling, no account recovery.
 iOS: Capacitor/native bridge preparation only; Xcode, simulator, physical
 device, signing and TestFlight remain unverified. See source docs/ios.md.
+
+Public source snapshot: https://github.com/woaiwuzehe/little-orbits
+Commit: ec1096acedd70d4760aae228ae87c2dd0fd0f387
+Original project directory remains unchanged; publication excludes private data.
+Current portfolio demo: original product artwork and shared-sky component;
+preset-only browser session state. No private API or live provider calls.
+Complete web app hosting is deferred.
