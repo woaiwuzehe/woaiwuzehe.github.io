@@ -15,6 +15,9 @@ test('Homepage metadata and project actions share the published motion record',a
   expect(button.x+button.width).toBeCloseTo(status.x+status.width,0);expect(type.x+type.width).toBeLessThanOrEqual(button.x);
   expect(await tag.evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgb(23, 23, 23)');
   expect(await tag.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+ }else{
+  const footer=(await card.locator('.motion-preview-status').boundingBox())!,button=(await action.boundingBox())!;
+  expect(button.x+button.width).toBeCloseTo(footer.x+footer.width,0);
  }
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`artifacts/design-motion-home-${info.project.name}.png`,fullPage:true});

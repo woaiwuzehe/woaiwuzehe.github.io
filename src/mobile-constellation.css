@@ -36,3 +36,6 @@
  .mobile-project-preview p{margin:0 0 12px}.mobile-project-preview .preview-type{font-size:14px;color:var(--theme-ink-595959)}.preview-link{clear:both}.preview-link>a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media(max-width:760px) and (orientation:landscape){.mobile-map-viewport{height:calc(100svh - 140px);min-height:300px;--node-fit-height:118px}.mobile-map-node .device{height:60px}}
+.mobile-project-preview .motion-preview-status{clear:both;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mobile-project-preview .motion-preview-status .preview-type{margin:0;min-width:0}
+.mobile-project-preview .motion-preview-status .preview-link{flex:none}
