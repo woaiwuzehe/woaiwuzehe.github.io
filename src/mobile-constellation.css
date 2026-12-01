@@ -35,4 +35,4 @@
  .preview-project-art{float:left;width:88px;height:80px;margin:0 12px 8px 0}.preview-project-art .device{width:100%;height:100%}
  .mobile-project-preview p{margin:0 0 12px}.mobile-project-preview .preview-type{font-size:14px;color:var(--theme-ink-595959)}.preview-link{clear:both}.preview-link>a{display:inline-flex;align-items:center;min-height:44px}
 }
-@media(max-width:760px) and (orientation:landscape){.mobile-map-viewport{height:calc(100svh - 140px);min-height:300px}.mobile-map-node .device{height:60px}}
+@media(max-width:760px) and (orientation:landscape){.mobile-map-viewport{height:calc(100svh - 140px);min-height:300px;--node-fit-height:118px}.mobile-map-node .device{height:60px}}
