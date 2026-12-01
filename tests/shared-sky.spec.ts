@@ -39,7 +39,8 @@ test(`${target}: complete sky and sheet flow at small mobile sizes`,async({page}
     await sheet.getByRole('button',{name:/^Publish to my planet/}).click();
   }
   await expect(area.getByRole('dialog')).toHaveCount(0);
-  await sky.getByRole('button',{name:'Send a satellite',exact:true}).click();
+  if(target==='portfolio')await sky.locator('.shared-sky-planet').last().click();
+  await area.getByRole('button',{name:'Send a satellite',exact:true}).click();
   await expect(sky.locator('[role="status"]')).not.toBeEmpty();
   await expect(area.locator('.satellite-flight,.lo-flight')).toHaveCSS('visibility','hidden');
   await page.getByRole('button',{name:'Reset demo',exact:true}).click();
