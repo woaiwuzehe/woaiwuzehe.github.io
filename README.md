@@ -13,7 +13,7 @@ Node.js 22.12+ and npm are required. Run `npm.cmd install`, `npm.cmd run dev`, a
 ## Editable data
 
 - `src/projects.ts`: five entries, slugs, descriptions, illustration alternatives, coordinates and fixed tape patterns. Movie2Song keeps Project 04's slug and placement, with a miniature isometric screening stage (one screen, two vinyl records), date `2026` and type `AI / Retrieval`. Unspecified dates/types display `—`. Each route is `/projects/project-01` through `/projects/project-05`.
-- `src/personal.ts`: supplied biography, contact addresses and resume data. Email, GitHub, LinkedIn and the meeting link are configured; resume history, education, skills and PDF are still not supplied. No fake links are displayed.
+- `src/personal.ts`: supplied biography, contact addresses and resume data. Email, GitHub, LinkedIn and the meeting link are configured; Resume is a Google Drive file preview configured by a single file ID; its text and PDF are not copied into this repository. No fake links are displayed.
 - `src/profile.ts`: actual portrait URL `/images/30ecc5b4-c0f5-459b-9c6b-fb82025fbf26.png`. The configured file is currently absent. No portrait request or placeholder is rendered unless a real supported image exists in public/images.
 
 The four write-ups retain previous/next navigation. Design into Motion has only its supplied title, subtitle, drawing, collage and source note; it is outside the write-up loop.
@@ -97,7 +97,7 @@ run in `examples/walkthrough.py`, not an autonomous model success. Reproduce it 
 `python -B examples/walkthrough.py --output .goal-agent/walkthrough.json` and pass
 `--walkthrough .goal-agent/walkthrough.json` to the sync command for a new export.
 The default uses `evidence/walkthrough-2026-11-30/walkthrough.json`.
-Only the public evidence JSON, walkthrough JSON and two reviewed diffs are copied. Validation occurs before
+Only the public evidence JSON, walkthrough JSON, committed-code excerpts and two reviewed diffs are copied. Validation occurs before
 replacement; a copy failure restores the earlier files. The snapshot records the
 source commit and pinned implementation URL. `export-goal-mode.py` remains a
 compatibility entry point for the same schema-2 sync, without the old `--fake` option.
@@ -107,3 +107,9 @@ Raw logs, conversations, environment files and ZIP archives stay local.
 Readable project order is DesignRepair, Goal Mode, Little Orbits, Movie2Song. The index has five slots: Design into Motion has a collage-only page at `/projects/future-project-05` and is excluded from the four-write-up navigation loop. Stable slugs and `mapSlot` are independent of display numbering. The unpublished Project 03 record is retained outside the public list; its legacy URL shows an unpublished message. Contact addresses and the external Google meeting link are configured in `src/personal.ts`; no meeting backend or embedded calendar is used.
 
 The five concept collages use the final JPEGs unchanged under `public/images/projects/`. Their actual sizes are 2400 × 1051, except Little Orbits at 2400 × 951. `src/projects.ts` stores caption text and source links as structured data for the shared `ProjectConceptImage` component. Earlier image bytes are retained under `public/images/projects/archive/`. Captions describe visual references; they are not complete attribution for every collage element.
+
+## Goal walkthrough and resume
+
+Goal Mode's interactive steps read saved results from `public/goal-mode/walkthrough.json`. `walkthrough-code.json` contains excerpts and diffs extracted from the matching committed `examples/walkthrough.py`, not invented model output. Regenerate it with `python scripts/goal_walkthrough.py --source "E:\coding agent"`; the existing sync command also exports it. The UI only browses static data.
+
+`src/personal.ts` stores one `resume.driveFileId` and derives the Drive view and preview URLs. The Resume window always provides a direct Open resume link, independent of the embedded viewer. There is no automatic cross-origin load-success detection, copied CV text or local PDF. Sharing permissions are managed by the file owner in Drive.

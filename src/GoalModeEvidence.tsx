@@ -1,3 +1,4 @@
+import {GoalWalkthrough,type Walkthrough} from './GoalWalkthrough';
 import {ProjectOpening} from './ProjectOpening';
 import {useEffect,useMemo,useState} from 'react';
 import {siteUrl} from './site-paths';
@@ -13,7 +14,6 @@ const resource=(file:string)=>siteUrl(`/goal-mode/${file}`);
 const filters=[['all','All events'],['goal','Goal'],['tool','Tools'],['edit','File changes'],['test','Tests'],['review','Review'],['status','Final state']];
 const short=(value:string|null)=>value?value.slice(0,10):'not recorded';
 
-type Walkthrough={source_commit?:string;kind:string;task:string;source:string;basis:string;state:string;api_calls:number;current_tests:number;preserved_tests:number;steps:{title:string;command:string;result:string}[]};
 export function GoalMode(){
  const [data,setData]=useState<Evidence|null>(null),[walk,setWalk]=useState<Walkthrough|null>(null),[error,setError]=useState(false),[walkError,setWalkError]=useState(false),[active,setActive]=useState('goal'),[filter,setFilter]=useState('all'),[position,setPosition]=useState(0);
  useEffect(()=>{let alive=true;fetch(resource('goal-mode-preview.json')).then(r=>{if(!r.ok)throw Error();return r.json();}).then((value:Evidence)=>{if(value.schema_version!==2||value.scenarios.length!==3)throw Error();if(alive){setData(value);setPosition(value.scenarios[0].focus);}}).catch(()=>{if(alive)setError(true);});fetch(resource('walkthrough.json')).then(r=>{if(!r.ok)throw Error();return r.json();}).then((value:Walkthrough)=>{if(alive)setWalk(value);}).catch(()=>{if(alive)setWalkError(true);});return()=>{alive=false;};},[]);
@@ -26,12 +26,7 @@ export function GoalMode(){
   <section className="gm-section gm-overview project-introduction" aria-labelledby="gm-overview"><p className="gm-label">01 / WHAT IT DOES</p><h2 id="gm-overview">What it does</h2>
    <p>I built a local CLI for coding tasks that take more than one turn. You give it a goal; the configured language model reads and edits project files through a small tool set. The runtime manages revisions, limits and the evidence required to finish.</p>
    <p className="gm-tool-list"><span className="gm-meta">Available tools</span> <code>list · read · search · diff · write · test</code></p>
-   <div className="project-window gm-walkthrough"><h3 className="window-bar">{walk?.kind||'Deterministic demonstration'} · no model API</h3><div className="gm-recording-body">
-    <p>A small task, end to end: change a default value, keep the original test, add a regression test and document it.</p>
-    {walk?<ol className="gm-terminal-steps">{walk.steps.map((step,i)=><li key={step.title}><span className="gm-step-number" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><h3>{step.title}</h3><code>{step.command}</code><p>{step.result}</p></div></li>)}</ol>:<p role="status">{walkError?'The saved walkthrough could not be loaded.':'Loading recorded walkthrough…'}</p>}
-    <p className="gm-meta">Actions and the review verdict are scripted. The runtime, file edits and test subprocesses really execute in a temporary project. This is a mechanism demonstration, not an autonomous model success.</p>
-    <details><summary>Reproduce this walkthrough</summary><pre><code>python -B examples/walkthrough.py --output .goal-agent/walkthrough.json</code></pre><p>Python 3.10+, no API key. Use a new output path on repeat runs. <a href={`${repo}/blob/${walk?.source_commit||'main'}/examples/walkthrough.py`} target="_blank" rel="noopener noreferrer">Runnable script ↗</a> · <a href={resource('walkthrough.json')}>Saved output ↗</a></p><p className="gm-meta">Based on the existing VALUE-change acceptance fixture in tests/test_acceptance.py. It adds an initial read and enables preserved original tests.</p></details>
-   </div></div>
+   <GoalWalkthrough data={walk} error={walkError}/>
   </section>
   <section className="gm-section" aria-labelledby="gm-architecture"><p className="gm-label">02 / HOW IT WORKS</p><h2 id="gm-architecture">How it works</h2><p>The model proposes a tool call or asks to end a turn. The runtime checks whether that action still belongs to the current goal, executes permitted tools and returns their results to the next request.</p>
    <GoalModeArchitecture/>

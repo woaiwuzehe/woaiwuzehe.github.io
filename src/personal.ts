@@ -1,8 +1,7 @@
-export interface ResumeEntry { title: string; organization?: string; period?: string; description?: string }
 export interface PersonalData {
   biography: string[];
   contact: { email?: string; github?: string; linkedin?: string; meeting?:string };
-  resume: { summary: string; experience: ResumeEntry[]; education: ResumeEntry[]; skills: string[]; pdf?: string };
+  resume: { driveFileId: string };
 }
 export const personal: PersonalData = {
   biography: [
@@ -10,9 +9,9 @@ export const personal: PersonalData = {
     'I build things, follow questions,\nand occasionally return.\nA few findings are collected here.\nThe rest are still in orbit.',
   ],
   contact: {email:'zeheng_wu@berkeley.edu',github:'https://github.com/woaiwuzehe',linkedin:'https://www.linkedin.com/in/zeheng-w-5a2989210/',meeting:'https://calendar.app.google/NQrrngoZsfwJaPKx9'},
-  resume: {
-    summary: 'I studied architecture, then wandered into code.',
-    experience: [], education: [], skills: [],
-    // Add a real file under public/ and set pdf to its root-relative URL.
-  },
+  resume: {driveFileId:'1c4k7gY8Kn2QTWEb4jERwV_3wNxJCR49I'},
+};
+export const resumeUrls={
+ view:`https://drive.google.com/file/d/${personal.resume.driveFileId}/view`,
+ preview:`https://drive.google.com/file/d/${personal.resume.driveFileId}/preview`,
 };

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source_commit": "a8b54ad6f4e2ff70018c2fc7cb1211743b638d9d",
+  "source": "examples/walkthrough.py",
+  "source_sha256": "0b09f87dcaf52d2c2573e8f7f289c5eb3da48fbb27d5658759545aa59298f37e",
+  "inspected_files": [
+    {
+      "path": "app.py",
+      "content": "VALUE = 1\n"
+    },
+    {
+      "path": "tests/test_app.py",
+      "content": "import unittest\nfrom app import VALUE\nclass Test(unittest.TestCase):\n def test_positive(self): self.assertGreater(VALUE, 0)\n"
+    }
+  ],
+  "edits": [
+    {
+      "path": "app.py",
+      "diff": "--- a/app.py\n+++ b/app.py\n@@ -1 +1 @@\n-VALUE = 1\n+VALUE = 2\n"
+    },
+    {
+      "path": "tests/test_new.py",
+      "diff": "--- a/tests/test_new.py\n+++ b/tests/test_new.py\n@@ -0,0 +1,4 @@\n+import unittest\n+from app import VALUE\n+class Test(unittest.TestCase):\n+ def test_new(self): self.assertEqual(VALUE, 2)\n"
+    },
+    {
+      "path": "README.md",
+      "diff": "--- a/README.md\n+++ b/README.md\n@@ -0,0 +1 @@\n+VALUE defaults to 2.\n"
+    }
+  ]
+}

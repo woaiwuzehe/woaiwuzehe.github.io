@@ -1,0 +1,8 @@
+.personal-dialog.resume-dialog{width:min(1000px,calc(100vw - 32px));max-width:1000px}
+.resume-dialog .personal-dialog-body{height:min(78dvh,840px);display:flex;flex-direction:column;gap:12px;padding:16px;overflow:hidden;min-height:0}
+.resume-toolbar{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.resume-toolbar .system-button{min-height:44px;flex:none}
+.resume-dialog .resume-toolbar p{font:14px/1.4 Arial,sans-serif;color:var(--theme-ink-595959);margin:0;flex:1 1 240px}
+.resume-frame{display:block;width:100%;height:100%;flex:1;min-height:0;border:1px solid var(--line);background:#fff}
+.resume-frame:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:760px){.personal-dialog.resume-dialog{width:calc(100vw - 24px)}.resume-dialog .personal-dialog-body{height:78dvh;padding:12px}}

@@ -6,6 +6,7 @@ import re
 import subprocess
 import tempfile
 import os
+from goal_walkthrough import public_code
 
 def sync(source,destination,evidence,walkthrough=Path('evidence/walkthrough-2026-11-30/walkthrough.json')):
     folder=(source/evidence).resolve()
@@ -26,6 +27,7 @@ def sync(source,destination,evidence,walkthrough=Path('evidence/walkthrough-2026
     if walk.get('schema_version')!=1 or walk.get('state')!='complete' or walk.get('api_calls')!=0 or not walk.get('original_test_unchanged'):raise ValueError('Verified offline walkthrough required')
     walk['source_commit']=commit
     files['walkthrough.json']=(json.dumps(walk,ensure_ascii=False,indent=2)+'\n').encode()
+    files['walkthrough-code.json']=(json.dumps(public_code(source,commit),indent=2)+'\n').encode()
     for name,raw in files.items():
         if re.search(rb'\b[A-Za-z]:[\\/]|sk-(?:proj-)?[\w-]{16,}|Bearer\s+[\w-]{12,}',raw):raise ValueError('Unsafe public artifact: '+name)
     destination.mkdir(parents=True,exist_ok=True)
@@ -39,7 +41,7 @@ def sync(source,destination,evidence,walkthrough=Path('evidence/walkthrough-2026
             if raw is not None:(destination/name).write_bytes(raw)
             else:(destination/name).unlink(missing_ok=True)
         raise
-    print('Synced four public artifacts from committed Goal Mode source '+commit)
+    print('Synced five public artifacts from committed Goal Mode source '+commit)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',type=Path,required=True);parser.add_argument('--evidence',type=Path,default=Path('evidence/published-2026-11-30'));parser.add_argument('--destination',type=Path,default=Path('public/goal-mode'))

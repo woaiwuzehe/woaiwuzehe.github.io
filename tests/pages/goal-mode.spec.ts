@@ -15,7 +15,7 @@ test('Goal Mode static recording, filters, navigation and responsive layout',asy
   await expect(page.locator('.project-source-link')).toHaveAttribute('href','https://github.com/woaiwuzehe/goal-mode');
   await page.getByText('Explore recorded control checks',{exact:true}).click();
   await expect(page.locator('.gm-event h3')).toHaveText('Old response rejected');await page.getByText('Versions and evidence',{exact:true}).click();await expect(page.locator('.gm-event')).toContainText('Goal v2 · Request v1');
-  const previous=page.getByRole('button',{name:'Previous'}),next=page.getByRole('button',{name:'Next'});
+  const previous=page.locator('.gm-recording').getByRole('button',{name:'Previous'}),next=page.locator('.gm-recording').getByRole('button',{name:'Next'});
   await expect(previous).toBeEnabled();await previous.click();await next.click();await expect(page.locator('.gm-event h3')).toHaveText('Old response rejected');
   await page.getByRole('button',{name:'Evidence became stale',exact:true}).click();await expect(page.locator('.gm-event h3')).toHaveText('Completion rejected');await expect(page.locator('.gm-event')).toContainText('stale');
   await page.getByRole('button',{name:'Historical compatibility failure',exact:true}).click();await expect(page.locator('.gm-event')).toContainText('subsequent inspection');
